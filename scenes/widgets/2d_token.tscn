@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://u7tlxuafjmqf"]
+
+[ext_resource type="Texture2D" uid="uid://b0lkvw6q6o1ol" path="res://icon.svg" id="1_qyes5"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qyes5"]
+height = 0.20000002
+radius = 0.6
+
+[node name="2D Token" type="Node3D" unique_id=1753538114]
+
+[node name="TokenSprite" type="Sprite3D" parent="." unique_id=330877546]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+texture = ExtResource("1_qyes5")
+
+[node name="Selection" type="Area3D" parent="." unique_id=1694774758]
+
+[node name="Collider" type="CollisionShape3D" parent="Selection" unique_id=1727426721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000004, 0)
+shape = SubResource("CylinderShape3D_qyes5")
