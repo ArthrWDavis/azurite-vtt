@@ -11,6 +11,10 @@ config_version=5
 [application]
 
 config/name="Azurite"
+config/description="A custom-built, open source VTT."
+run/main_scene="uid://bkqo2qjeel3w"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="AzuriteVTT"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
