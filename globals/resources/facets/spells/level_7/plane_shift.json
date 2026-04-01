@@ -1,0 +1,29 @@
+{
+    "id": "spell:plane_shift",
+    "name": "Plane Shift",
+    "version": "dungeons_and_dragons:5.5e",
+    "level": 7,
+    "casting_time": {
+        "value": 1,
+        "unit": "action"
+    },
+    "range": {
+        "unit": "touch"
+    },
+    "components": {
+        "verbal": true,
+        "somatic": true,
+        "material": "a forked, metal rod worth 250+ GP and attuned to a plane of existence"
+    },
+    "duration": "instantaneous",
+    "concentration": false,
+    "ritual": false,
+    "school": "conjuration",
+    "classes": [
+        "class:cleric",
+        "class:druid",
+        "class:sorcerer",
+        "class:warlock",
+        "class:wizard"
+    ]
+}

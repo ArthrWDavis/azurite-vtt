@@ -1,0 +1,20 @@
+{
+    "id": "weapon:glaive",
+    "name": "Glaive",
+    "version": "dungeons_and_dragons:5.5e",
+    "type": "martial",
+    "damage": {
+        "type": "damage_type:slashing",
+        "dice": "1d10"
+    },
+    "weapon_properties": [
+        "weapon_property:heavy",
+        "weapon_property:reach",
+        "weapon_property:two_handed"
+    ],
+    "weapon_masteries": [
+        "weapon_mastery:graze"
+    ],
+    "weight": 6,
+    "cost": 20
+}

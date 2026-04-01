@@ -1,0 +1,79 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "anyOf": [
+        {
+            "$ref": "#/$defs/dice"
+        },
+        {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/dice"
+            }
+        }
+    ],
+    "$defs": {
+        "dice": {
+            "anyOf": [
+                {
+                    "description": "The dice to roll. Must be in the format `NdS`, where `N` is the number of dice and `S` is the number of sides.",
+                    "type": "string",
+                    "minLength": 1,
+                    "default": "1d4",
+                    "enum": [
+                        "1d4",
+                        "1d6",
+                        "1d8",
+                        "1d10",
+                        "1d12",
+                        "1d20",
+                        "2d4",
+                        "2d6",
+                        "2d8",
+                        "2d10",
+                        "2d12",
+                        "2d20",
+                        "3d4",
+                        "3d6",
+                        "3d8",
+                        "3d10",
+                        "3d12",
+                        "3d20",
+                        "4d4",
+                        "4d6",
+                        "4d8",
+                        "4d10",
+                        "4d12",
+                        "4d20",
+                        "5d4",
+                        "5d6",
+                        "5d8",
+                        "5d10",
+                        "5d12",
+                        "5d20"
+                    ],
+                    "pattern": "^\\d+d\\d+$"
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "sides",
+                        "count"
+                    ],
+                    "properties": {
+                        "sides": {
+                            "description": "The number of sides of the dice.",
+                            "type": "integer",
+                            "minimum": 1
+                        },
+                        "count": {
+                            "description": "The number of dice.",
+                            "type": "integer",
+                            "minimum": 1
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

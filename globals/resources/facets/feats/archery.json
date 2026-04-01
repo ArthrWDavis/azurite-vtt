@@ -1,0 +1,17 @@
+{
+    "id": "feat:archery",
+    "name": "Archery",
+    "version": "dungeons_and_dragons:5.5e",
+    "type": "general",
+    "prerequisites": [
+        {
+            "feature": "fighting_style"
+        }
+    ],
+    "benefits": {
+        "archery": {
+            "title": "Archery",
+            "description": "You gain a +2 bonus to attack rolls you make with Ranged weapons."
+        }
+    }
+}

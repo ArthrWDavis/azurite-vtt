@@ -1,0 +1,26 @@
+{
+    "id": "spell:acid_splash",
+    "name": "Acid Splash",
+    "version": "dungeons_and_dragons:5.5e",
+    "level": 0,
+    "casting_time": {
+        "value": 1,
+        "unit": "action"
+    },
+    "range": {
+        "value": 60,
+        "unit": "feet"
+    },
+    "components": {
+        "verbal": true,
+        "somatic": true
+    },
+    "duration": "instantaneous",
+    "concentration": false,
+    "ritual": false,
+    "school": "evocation",
+    "classes": [
+        "class:sorcerer",
+        "class:wizard"
+    ]
+}

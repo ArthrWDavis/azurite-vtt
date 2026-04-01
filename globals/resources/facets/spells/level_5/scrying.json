@@ -1,0 +1,32 @@
+{
+    "id": "spell:scrying",
+    "name": "Scrying",
+    "version": "dungeons_and_dragons:5.5e",
+    "level": 5,
+    "casting_time": {
+        "value": 10,
+        "unit": "minute"
+    },
+    "range": {
+        "unit": "self"
+    },
+    "components": {
+        "verbal": true,
+        "somatic": true,
+        "material": "a focus worth 1,000+ GP, such as a crystal ball, mirror, or water-filled font"
+    },
+    "duration": {
+        "value": 1,
+        "unit": "minute"
+    },
+    "concentration": true,
+    "ritual": false,
+    "school": "divination",
+    "classes": [
+        "class:bard",
+        "class:cleric",
+        "class:druid",
+        "class:warlock",
+        "class:wizard"
+    ]
+}

@@ -1,0 +1,217 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "examples": [
+        {
+            "id": "weapon:simple_melee_weapon",
+            "name": "Simple Melee Weapon",
+            "version": "dungeons_and_dragons:5.5e",
+            "type": "simple",
+            "damage": {
+                "type": "damage_type:bludgeoning",
+                "die": "1d4"
+            },
+            "weapon_properties": [
+                "weapon_property:light"
+            ],
+            "weapon_masteries": [
+                "mastery:slow"
+            ],
+            "weight": 2,
+            "cost": 0.1
+        },
+        {
+            "id": "weapon:martial_melee_weapon",
+            "name": "Martial Melee Weapon",
+            "version": "dungeons_and_dragons:5.5e",
+            "type": "martial",
+            "damage": {
+                "type": "damage_type:slashing",
+                "die": "1d8"
+            },
+            "properties": [
+                {
+                    "weapon_property": "weapon_property:versatile",
+                    "die": "1d10"
+                }
+            ],
+            "masteries": [
+                "mastery:topple"
+            ],
+            "weight": 4,
+            "cost": 10
+        }
+    ],
+    "default": {
+        "id": "weapon:new_weapon",
+        "name": "New Weapon",
+        "version": "dungeons_and_dragons:5.5e",
+        "type": "simple",
+        "damage": {
+            "type": "damage_type:bludgeoning",
+            "die": "1d4"
+        },
+        "properties": [],
+        "masteries": [],
+        "weight": 0,
+        "cost": 0
+    },
+    "required": [
+        "id",
+        "name",
+        "version",
+        "type",
+        "damage",
+        "weapon_properties",
+        "weapon_masteries",
+        "weight",
+        "cost"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "minLength": 1,
+            "default": "weapon:new_weapon",
+            "pattern": "^weapon:[a-z0-9_]+$"
+        },
+        "name": {
+            "type": "string",
+            "minLength": 1,
+            "default": "New Weapon",
+            "pattern": "^[a-zA-Z0-9 ]+$"
+        },
+        "version": {
+            "type": "string",
+            "minLength": 1,
+            "default": "dungeons_and_dragons:5.5e",
+            "pattern": "^.+:.+$"
+        },
+        "type": {
+            "type": "string",
+            "description": "The type of weapon. Must be one of \"simple\" or \"martial\".",
+            "minLength": 1,
+            "default": "simple",
+            "enum": [
+                "simple",
+                "martial"
+            ]
+        },
+        "damage": {
+            "description": "The damage of the weapon.",
+            "$ref": "../_common/damage.json"
+        },
+        "weapon_properties": {
+            "type": "array",
+            "description": "The weapon properties of the weapon.",
+            "uniqueItems": true,
+            "items": {
+                "description": "The weapon property of the weapon.",
+                "anyOf": [
+                    {
+                        "$ref": "../_common/weapon_property.json"
+                    },
+                    {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [ "id" ],
+                        "allOf": [
+                            {
+                                "if": {
+                                    "properties": {
+                                        "id": {
+                                            "const": "weapon_property:versatile"
+                                        }
+                                    }
+                                },
+                                "then": {
+                                    "required": [
+                                        "dice"
+                                    ]
+                                },
+                                "else": {
+                                    "not": {
+                                        "required": [
+                                            "dice"
+                                        ]
+                                    }
+                                }
+                            },
+                            {
+                                "if": {
+                                    "properties": {
+                                        "id": {
+                                            "const": "weapon_property:thrown"
+                                        }
+                                    }
+                                },
+                                "then": {
+                                    "required": [
+                                        "range"
+                                    ]
+                                },
+                                "else": {
+                                    "not": {
+                                        "required": [
+                                            "range"
+                                        ]
+                                    }
+                                }
+                            }
+                        ],
+                        "properties": {
+                            "id": {
+                                "description": "The weapon property of the weapon.",
+                                "$ref": "../_common/weapon_property.json"
+                            },
+                            "dice": {
+                                "description": "The weapon property's damage dice.",
+                                "$ref": "../_common/dice.json"
+                            },
+                            "range": {
+                                "description": "The weapon property's range.",
+                                "$ref": "../_common/numbers/range.json"
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "weapon_masteries": {
+            "type": "array",
+            "items": {
+                "anyOf": [
+                    {
+                        "type": "string",
+                        "minLength": 1,
+                        "default": "mastery:slow",
+                        "enum": [
+                            "weapon_mastery:cleave",
+                            "weapon_mastery:graze",
+                            "weapon_mastery:nick",
+                            "weapon_mastery:push",
+                            "weapon_mastery:sap",
+                            "weapon_mastery:slow",
+                            "weapon_mastery:topple",
+                            "weapon_mastery:vex"
+                        ]
+                    },
+                    {
+                        "type": "string",
+                        "minLength": 1,
+                        "default": "weapon_mastery:slow",
+                        "pattern": "^weapon_mastery:[a-z0-9_]+$"
+                    }
+                ]
+            }
+        },
+        "weight": {
+            "type": "number",
+            "minimum": 0
+        },
+        "cost": {
+            "type": "number",
+            "minimum": 0
+        }
+    }
+}

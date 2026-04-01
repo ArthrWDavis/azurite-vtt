@@ -1,0 +1,18 @@
+{
+    "id": "armor:ring_mail",
+    "name": "Ring Mail",
+    "version": "dungeons_and_dragons:5.5e",
+    "category": "heavy",
+    "armor_class": {
+        "base": 14
+    },
+    "requirements": [],
+    "skill_interactions": [
+        {
+            "skill": "skill:stealth",
+            "interaction": "interaction:disadvantage"
+        }
+    ],
+    "weight": 40,
+    "cost": 30
+}

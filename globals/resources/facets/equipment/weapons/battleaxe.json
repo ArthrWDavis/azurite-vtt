@@ -1,0 +1,27 @@
+{
+    "id": "weapon:battleaxe",
+    "name": "Battleaxe",
+    "version": "dungeons_and_dragons:5.5e",
+    "type": "martial",
+    "damage": {
+        "type": "damage_type:slashing",
+        "dice": {
+            "count": 1,
+            "sides": 8
+        }
+    },
+    "weapon_properties": [
+        {
+            "id": "weapon_property:versatile",
+            "dice": {
+                "count": 1,
+                "sides": 10
+            }
+        }
+    ],
+    "weapon_masteries": [
+        "weapon_mastery:topple"
+    ],
+    "weight": 4,
+    "cost": 10
+}

@@ -1,0 +1,24 @@
+{
+    "id": "armor:chain_mail",
+    "name": "Chain Mail",
+    "version": "dungeons_and_dragons:5.5e",
+    "category": "heavy",
+    "armor_class": {
+        "base": 16
+    },
+    "requirements": [
+        {
+            "type": "ability_score",
+            "ability": "ability:strength",
+            "min": 13
+        }
+    ],
+    "skill_interactions": [
+        {
+            "skill": "skill:stealth",
+            "interaction": "interaction:disadvantage"
+        }
+    ],
+    "weight": 55,
+    "cost": 75
+}

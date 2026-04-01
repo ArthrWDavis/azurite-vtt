@@ -1,0 +1,18 @@
+{
+    "id": "armor:chain_shirt",
+    "name": "Chain Shirt",
+    "version": "dungeons_and_dragons:5.5e",
+    "category": "medium",
+    "armor_class": {
+        "base": 13,
+        "bonus": {
+            "type": "ability_modifier",
+            "ability": "ability:dexterity",
+            "max_bonus": 2
+        }
+    },
+    "requirements": [],
+    "skill_interactions": [],
+    "weight": 20,
+    "cost": 50
+}

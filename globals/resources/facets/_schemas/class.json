@@ -1,0 +1,126 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "id",
+        "name",
+        "core_traits",
+        "features"
+    ],
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string"
+        },
+        "core_traits": {
+            "type": "object",
+            "description": "The core traits of the class.",
+            "additionalProperties": false,
+            "required": [
+                "primary_ability",
+                "hit_dice",
+                "proficiencies",
+                "saving_throws",
+                "starting_equipment"
+            ],
+            "properties": {
+                "primary_ability": {
+                    "type": "array",
+                    "description": "The primary ability of the class.",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^ability:[a-z0-9_]+$"
+                    }
+                },
+                "hit_dice": {
+                    "type": "string",
+                    "description": "The hit dice of the class.",
+                    "pattern": "^\\d*d\\d+$"
+                },
+                "saving_throws": {
+                    "type": "array",
+                    "description": "The saving throws of the class.",
+                    "items": {
+                        "type": "string",
+                        "pattern": "^ability:[a-z0-9_]+$"
+                    }
+                },
+                "proficiencies": {
+                    "description": "The proficiencies of the class.",
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "proficiency_bonus",
+                        "skills",
+                        "weapons",
+                        "tools",
+                        "armor"
+                    ],
+                    "properties": {
+                        "proficiency_bonus": true,
+                        "skills": true,
+                        "weapons": {
+                            "type": "array",
+                            "uniqueItems": true,
+                            "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "enum": [
+                                    "weapons:simple",
+                                    "weapons:martial"
+                                ]
+                            }
+                        },
+                        "tools": true,
+                        "armor": true
+                    }
+                },
+                "starting_equipment": {
+                    "type": "array",
+                    "description": "The starting equipment options for this class.",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "array",
+                        "description": "A starting equipment option for this class.",
+                        "uniqueItems": true,
+                        "minItems": 1,
+                        "items": {
+                            "description": "An item to include in this starting equipment option. If using the string form, enter only the item ID; the amount is assumed to be 1. If using the object form, both the ID and amount are required.",
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "description": "The ID of this item.",
+                                    "pattern": "^.+:.+$"
+                                },
+                                {
+                                    "type": "object",
+                                    "description": "The item to include in this starting equipment option.",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "id",
+                                        "amount"
+                                    ],
+                                    "properties": {
+                                        "id": {
+                                            "type": "string",
+                                            "description": "The ID of this item.",
+                                            "pattern": "^.+:.+$"
+                                        },
+                                        "amount": {
+                                            "description": "The amount of this item to include.",
+                                            "$ref": "./_common/numbers/nonzero_int.json"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "features": true
+    }
+}

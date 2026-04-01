@@ -1,0 +1,30 @@
+{
+    "id": "spell:charm_person",
+    "name": "Charm Person",
+    "version": "dungeons_and_dragons:5.5e",
+    "level": 2,
+    "casting_time": {
+        "value": 1,
+        "unit": "action"
+    },
+    "range": {
+        "unit": "self"
+    },
+    "components": {
+        "verbal": true,
+        "somatic": true,
+        "material": "1 copper piece"
+    },
+    "duration": {
+        "value": 1,
+        "unit": "minute"
+    },
+    "concentration": true,
+    "ritual": false,
+    "school": "enchantment",
+    "classes": [
+        "class:bard",
+        "class:sorcerer",
+        "class:wizard"
+    ]
+}

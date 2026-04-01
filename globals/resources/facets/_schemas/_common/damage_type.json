@@ -1,0 +1,22 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "string",
+    "minLength": 1,
+    "examples": [
+        "damage_type:acid",
+        "damage_type:bludgeoning",
+        "damage_type:cold",
+        "damage_type:fire",
+        "damage_type:force",
+        "damage_type:lightning",
+        "damage_type:necrotic",
+        "damage_type:piercing",
+        "damage_type:poison",
+        "damage_type:psychic",
+        "damage_type:radiant",
+        "damage_type:slashing",
+        "damage_type:thunder"
+    ],
+    "default": "damage_type:bludgeoning",
+    "pattern": "^damage_type:[a-z0-9_]+$"
+}

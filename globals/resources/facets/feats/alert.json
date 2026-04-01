@@ -1,0 +1,17 @@
+{
+    "id": "feat:alert",
+    "name": "Alert",
+    "version": "dungeons_and_dragons:5.5e",
+    "type": "origin",
+    "prerequisites": {},
+    "benefits": {
+        "initiative_proficiency": {
+            "title": "Initiative Proficiency",
+            "description": "When you roll Initiative, you can add your Proficiency Bonus to the roll."
+        },
+        "initiative_swap": {
+            "title": "Initiative Swap",
+            "description": "Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can't make this swap if you or the ally has the Incapacitated condition."
+        }
+    }
+}

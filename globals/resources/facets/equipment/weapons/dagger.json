@@ -1,0 +1,26 @@
+{
+    "id": "weapon:dagger",
+    "name": "Dagger",
+    "version": "dungeons_and_dragons:5.5e",
+    "type": "simple",
+    "damage": {
+        "type": "damage_type:piercing",
+        "dice": "1d4"
+    },
+    "weapon_properties": [
+        "weapon_property:finesse",
+        "weapon_property:light",
+        {
+            "id": "weapon_property:thrown",
+            "range": {
+                "min": 20,
+                "max": 60
+            }
+        }
+    ],
+    "weapon_masteries": [
+        "mastery:nick"
+    ],
+    "weight": 1,
+    "cost": 2
+}

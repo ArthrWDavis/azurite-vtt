@@ -1,0 +1,24 @@
+{
+    "id": "spell:wish",
+    "name": "Wish",
+    "version": "dungeons_and_dragons:5.5e",
+    "level": 9,
+    "casting_time": {
+        "value": 1,
+        "unit": "action"
+    },
+    "range": {
+        "unit": "self"
+    },
+    "components": {
+        "verbal": true
+    },
+    "duration": "instantaneous",
+    "concentration": true,
+    "ritual": true,
+    "school": "enchantment",
+    "classes": [
+        "class:sorcerer",
+        "class:wizard"
+    ]
+}

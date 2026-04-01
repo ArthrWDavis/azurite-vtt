@@ -1,0 +1,18 @@
+{
+    "id": "armor:hide_armor",
+    "name": "Hide Armor",
+    "version": "dungeons_and_dragons:5.5e",
+    "category": "medium",
+    "armor_class": {
+        "base": 12,
+        "bonus": {
+            "type": "ability_modifier",
+            "ability": "ability:dexterity",
+            "max_bonus": 2
+        }
+    },
+    "requirements": [],
+    "skill_interactions": [],
+    "weight": 12,
+    "cost": 10
+}

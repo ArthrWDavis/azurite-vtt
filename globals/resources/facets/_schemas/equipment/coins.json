@@ -1,0 +1,45 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [ "id", "name", "version", "value", "weight", "abbreviation" ],
+    "properties": {
+        "id": {
+            "description": "The id of the coin.",
+            "type": "string",
+            "minLength": 1,
+            "default": "coin:new_coin",
+            "pattern": "^coin:.+$"
+        },
+        "name": {
+            "description": "The name of the coin.",
+            "type": "string",
+            "minLength": 1,
+            "default": "New Coin",
+            "pattern": "^[a-zA-Z0-9 ]+$"
+        },
+        "version": {
+            "description": "The version of the game this coin exists in.",
+            "type": "string",
+            "minLength": 1,
+            "default": "dungeons_and_dragons:5.5e",
+            "pattern": "^.+:.+$"
+        },
+        "value": {
+            "description": "The value of the coin.",
+            "type": "number",
+            "minimum": 0
+        },
+        "weight": {
+            "description": "The weight of the coin.",
+            "type": "number",
+            "minimum": 0
+        },
+        "abbreviation": {
+            "description": "The abbreviation of the coin.",
+            "type": "string",
+            "minLength": 1,
+            "default": "CP"
+        }
+    }
+}

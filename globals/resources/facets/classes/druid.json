@@ -1,0 +1,50 @@
+{
+    "id": "class:druid",
+    "name": "Druid",
+    "core_traits": {
+        "primary_ability": [
+            "ability:wisdom"
+        ],
+        "hit_dice": "d8",
+        "saving_throws": [
+            "ability:intelligence",
+            "ability:wisdom"
+        ],
+        "proficiencies": {
+            "proficiency_bonus": {},
+            "skills": {},
+            "weapons": [],
+            "tools": [],
+            "armor": []
+        },
+        "starting_equipment": [
+            [
+                "armor:leather_armor",
+                "shield:shield",
+                "weapon:sickle",
+                "weapon:quarterstaff",
+                {
+                    "id": "equipment:explorers_pack",
+                    "amount": 1,
+                    "contents": []
+                },
+                {
+                    "id": "equipment:herbalism_kit",
+                    "amount": 1,
+                    "contents": []
+                },
+                {
+                    "id": "coin:gold_piece",
+                    "amount": 9
+                }
+            ],
+            [
+                {
+                    "id": "coin:gold_piece",
+                    "amount": 50
+                }
+            ]
+        ]
+    },
+    "features": true
+}

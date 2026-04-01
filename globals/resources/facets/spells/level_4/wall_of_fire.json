@@ -1,0 +1,31 @@
+{
+    "id": "spell:wall_of_fire",
+    "name": "Wall of Fire",
+    "version": "dungeons_and_dragons:5.5e",
+    "level": 4,
+    "casting_time": {
+        "value": 1,
+        "unit": "action"
+    },
+    "range": {
+        "value": 120,
+        "unit": "feet"
+    },
+    "components": {
+        "verbal": true,
+        "somatic": true,
+        "material": "a piece of charcoal"
+    },
+    "duration": {
+        "value": 1,
+        "unit": "minute"
+    },
+    "concentration": true,
+    "ritual": false,
+    "school": "evocation",
+    "classes": [
+        "class:druid",
+        "class:sorcerer",
+        "class:wizard"
+    ]
+}

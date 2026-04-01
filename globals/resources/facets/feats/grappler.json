@@ -1,0 +1,40 @@
+{
+    "id": "feat:grappler",
+    "name": "Grappler",
+    "version": "dungeons_and_dragons:5.5e",
+    "type": "general",
+    "prerequisites": [
+        {
+            "level": 4,
+            "ability_score": {
+                "ability": "ability:strength",
+                "min": 13
+            }
+        },
+        {
+            "level": 4,
+            "ability_score": {
+                "ability": "ability:dexterity",
+                "min": 13
+            }
+        }
+    ],
+    "benefits": {
+        "ability_score_increase": {
+            "title": "Ability Score Increase",
+            "description": "Increase your Strength or Dexterity score by 1, to a maximum of 20."
+        },
+        "punch_and_grab": {
+            "title": "Punch and Grab",
+            "description": "When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn."
+        },
+        "attack_advantage": {
+            "title": "Attack Advantage",
+            "description": "You have Advantage on attack rolls against a creature Grappled by you."
+        },
+        "fast_wrestler": {
+            "title": "Fast Wrestler",
+            "description": "You don’t have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller."
+        }
+    }
+}

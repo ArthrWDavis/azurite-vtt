@@ -1,0 +1,210 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "id": {
+            "description": "The id of the spell.",
+            "type": "string",
+            "minLength": 1,
+            "default": "spell:new_spell",
+            "pattern": "^spell:.+$"
+        },
+        "name": {
+            "description": "The name of the spell.",
+            "type": "string",
+            "minLength": 1,
+            "default": "New Spell",
+            "pattern": "^[a-zA-Z0-9 ']+$"
+        },
+        "version": {
+            "description": "The version of the game this spell exists in.",
+            "type": "string",
+            "minLength": 1,
+            "default": "dungeons_and_dragons:5.5e",
+            "pattern": "^.+:.+$"
+        },
+        "level": {
+            "description": "The level of the spell.",
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 9
+        },
+        "casting_time": {
+            "description": "The casting time of the spell.",
+            "type": "object",
+            "properties": {
+                "value": {
+                    "description": "The value of the casting time.",
+                    "type": "integer",
+                    "minLength": 1
+                },
+                "unit": {
+                    "description": "The unit of the casting time.",
+                    "type": "string",
+                    "minLength": 1,
+                    "enum": [
+                        "action",
+                        "bonus_action",
+                        "day",
+                        "hour",
+                        "minute",
+                        "month",
+                        "reaction",
+                        "round",
+                        "turn",
+                        "week",
+                        "year"
+                    ]
+                }
+            }
+        },
+        "range": {
+            "description": "The range of the spell.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "unit"
+            ],
+            "if": {
+                "properties": {
+                    "unit": {
+                        "pattern": "self|touch"
+                    }
+                }
+            },
+            "then": {
+                "not": {
+                    "required": [
+                        "value"
+                    ]
+                }
+            },
+            "else": {
+                "required": [
+                    "value"
+                ]
+            },
+            "properties": {
+                "value": {
+                    "description": "The value of the range.",
+                    "type": "integer",
+                    "minLength": 1
+                },
+                "unit": {
+                    "description": "The unit of the range.",
+                    "type": "string",
+                    "minLength": 1,
+                    "enum": [
+                        "feet",
+                        "miles",
+                        "self",
+                        "touch"
+                    ]
+                }
+            }
+        },
+        "duration": {
+            "description": "The duration of the spell.",
+            "anyOf": [
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "unit",
+                        "value"
+                    ],
+                    "properties": {
+                        "value": {
+                            "description": "The value of the duration.",
+                            "type": "integer",
+                            "minLength": 1
+                        },
+                        "unit": {
+                            "description": "The unit of the duration.",
+                            "type": "string",
+                            "minLength": 1,
+                            "enum": [
+                                "hour",
+                                "minute",
+                                "round",
+                                "turn"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "type": "string",
+                    "minLength": 1,
+                    "enum": [
+                        "instantaneous",
+                        "until dispelled"
+                    ]
+                }
+            ]
+        },
+        "components": {
+            "description": "The components of the spell.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "verbal": {
+                    "description": "Whether the spell has a verbal component.",
+                    "type": "boolean"
+                },
+                "somatic": {
+                    "description": "Whether the spell has a somatic component.",
+                    "type": "boolean"
+                },
+                "material": {
+                    "description": "Whether the spell has a material component.",
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        },
+        "concentration": {
+            "description": "Whether the spell is a concentration spell.",
+            "type": "boolean"
+        },
+        "ritual": {
+            "description": "Whether the spell is a ritual spell.",
+            "type": "boolean"
+        },
+        "school": {
+            "description": "The school of the spell.",
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+                "abjuration",
+                "conjuration",
+                "divination",
+                "enchantment",
+                "evocation",
+                "illusion",
+                "necromancy",
+                "transmutation"
+            ]
+        },
+        "classes": {
+            "description": "The classes that can cast the spell.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                    "class:bard",
+                    "class:cleric",
+                    "class:druid",
+                    "class:paladin",
+                    "class:ranger",
+                    "class:sorcerer",
+                    "class:warlock",
+                    "class:wizard"
+                ]
+            }
+        }
+    }
+}

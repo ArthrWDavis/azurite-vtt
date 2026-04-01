@@ -1,0 +1,32 @@
+{
+    "id": "spell:charm_person",
+    "name": "Charm Person",
+    "version": "dungeons_and_dragons:5.5e",
+    "level": 1,
+    "casting_time": {
+        "value": 1,
+        "unit": "action"
+    },
+    "range": {
+        "value": 30,
+        "unit": "feet"
+    },
+    "components": {
+        "verbal": true,
+        "somatic": true
+    },
+    "duration": {
+        "value": 1,
+        "unit": "hour"
+    },
+    "concentration": false,
+    "ritual": false,
+    "school": "enchantment",
+    "classes": [
+        "class:bard",
+        "class:druid",
+        "class:sorcerer",
+        "class:warlock",
+        "class:wizard"
+    ]
+}

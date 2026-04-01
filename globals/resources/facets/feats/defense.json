@@ -1,0 +1,17 @@
+{
+    "id": "feat:defense",
+    "name": "Defense",
+    "version": "dungeons_and_dragons:5.5e",
+    "type": "fighting_style",
+    "prerequisites": [
+        {
+            "feature": "fighting_style"
+        }
+    ],
+    "benefits": {
+        "defense": {
+            "title": "Defense",
+            "description": "While you’re wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class."
+        }
+    }
+}

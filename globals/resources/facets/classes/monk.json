@@ -1,0 +1,177 @@
+{
+    "id": "class:monk",
+    "name": "Monk",
+    "core_traits": {
+        "primary_ability": [
+            "ability:dexterity",
+            "ability:wisdom"
+        ],
+        "hit_dice": "d8",
+        "saving_throws": [
+            "ability:strength",
+            "ability:dexterity"
+        ],
+        "proficiencies": {
+            "proficiency_bonus": {
+                "1": 2,
+                "5": 3,
+                "9": 4,
+                "13": 5,
+                "17": 6
+            },
+            "skills": {
+                "max": 2,
+                "options": [
+                    "skill:acrobatics",
+                    "skill:athletics",
+                    "skill:history",
+                    "skill:insight",
+                    "skill:religion",
+                    "skill:stealth"
+                ]
+            },
+            "weapons": [
+                "weapons:simple",
+                "weapons:martial"
+            ],
+            "tools": {},
+            "armor": {}
+        },
+        "starting_equipment": [
+            [
+                {
+                    "id": "weapon:spear",
+                    "amount": 1
+                },
+                {
+                    "id": "weapon:dagger",
+                    "amount": 5
+                },
+                {
+                    "id": "#tools:artisans_tools",
+                    "amount": 1
+                },
+                {
+                    "id": "equipment:explorers_pack",
+                    "amount": 1
+                },
+                {
+                    "id": "coin:gold_piece",
+                    "amount": 11
+                }
+            ]
+        ]
+    },
+    "features": {
+        "martial_arts": {
+            "title": "Martial Arts",
+            "description": "TODO",
+            "unlock_at": 1
+        },
+        "unarmored_defense": {
+            "title": "Unarmored Defense",
+            "description": "TODO",
+            "unlock_at": 1
+        },
+        "monks_focus": {
+            "title": "Monk's Focus",
+            "description": "TODO",
+            "unlock_at": 2
+        },
+        "unarmored_movement": {
+            "title": "Unarmored Movement",
+            "description": "TODO",
+            "unlock_at": 2
+        },
+        "uncanny_metabolism": {
+            "title": "Uncanny Metabolism",
+            "description": "TODO",
+            "unlock_at": 2
+        },
+        "deflect_attacks": {
+            "title": "Deflect Attacks",
+            "description": "TODO",
+            "unlock_at": 3
+        },
+        "monk_subclass": {
+            "title": "Monk Subclass",
+            "description": "TODO",
+            "unlock_at": 3
+        },
+        "ability_score_improvement": {
+            "title": "Ability Score Improvement",
+            "description": "TODO",
+            "unlock_at": [4, 8, 12, 16]
+        },
+        "slow_fall": {
+            "title": "Slow Fall",
+            "description": "TODO",
+            "unlock_at": 4
+        },
+        "extra_attack": {
+            "title": "Extra Attack",
+            "description": "TODO",
+            "unlock_at": 5
+        },
+        "stunning_strike": {
+            "title": "Stunning Strike",
+            "description": "TODO",
+            "unlock_at": 5
+        },
+        "empowered_strikes": {
+            "title": "Empowered Strikes",
+            "description": "TODO",
+            "unlock_at": 6
+        },
+        "evasion": {
+            "title": "Evasion",
+            "description": "TODO",
+            "unlock_at": 7
+        },
+        "acrobatic_movement": {
+            "title": "Acrobatic Movement",
+            "description": "TODO",
+            "unlock_at": 9
+        },
+        "heightened_focus": {
+            "title": "Heightened Focus",
+            "description": "TODO",
+            "unlock_at": 10
+        },
+        "self_restoration": {
+            "title": "Self Restoration",
+            "description": "TODO",
+            "unlock_at": 10
+        },
+        "deflect_energy": {
+            "title": "Deflect Energy",
+            "description": "TODO",
+            "unlock_at": 13
+        },
+        "disciplined_survivor": {
+            "title": "Disciplined Survivor",
+            "description": "TODO",
+            "unlock_at": 14
+        },
+        "perfect_focus": {
+            "title": "Perfect Focus",
+            "description": "TODO",
+            "unlock_at": 15
+        },
+        "superior_defense": {
+            "title": "Superior Defense",
+            "description": "TODO",
+            "unlock_at": 18
+        },
+        "epic_boon": {
+            "title": "Epic Boon",
+            "description": "TODO",
+            "unlock_at": 19
+        },
+        "body_and_mind": {
+            "title": "Body and Mind",
+            "description": "TODO",
+            "unlock_at": 20
+        }
+    }
+}

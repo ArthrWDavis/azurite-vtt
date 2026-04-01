@@ -1,0 +1,32 @@
+{
+    "json.schemas": [
+        {
+            "fileMatch": [ "**/classes/*.json" ],
+            "url": "/globals/resources/facets/_schemas/class.json"
+        },
+        {
+            "fileMatch": [ "**/subclasses/*.json" ],
+            "url": "/globals/resources/facets/_schemas/subclass.json"
+        },
+        {
+            "fileMatch": [ "**/equipment/weapons/*.json" ],
+            "url": "/globals/resources/facets/_schemas/equipment/weapons.json"
+        },
+        {
+            "fileMatch": [ "**/equipment/coins/*.json" ],
+            "url": "/globals/resources/facets/_schemas/equipment/coins.json"
+        },
+        {
+            "fileMatch": [ "**/equipment/armor/*.json" ],
+            "url": "/globals/resources/facets/_schemas/equipment/armor.json"
+        },
+        {
+            "fileMatch": [ "**/feats/*.json" ],
+            "url": "/globals/resources/facets/_schemas/feat.json"
+        },
+        {
+            "fileMatch": [ "**/spells/**/*.json" ],
+            "url": "/globals/resources/facets/_schemas/spell.json"
+        }
+    ]
+}

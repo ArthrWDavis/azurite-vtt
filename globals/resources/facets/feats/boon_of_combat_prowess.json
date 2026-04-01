@@ -1,0 +1,21 @@
+{
+    "id": "feat:boon_of_combat_prowess",
+    "name": "Boon of Combat Prowess",
+    "version": "dungeons_and_dragons:5.5e",
+    "type": "epic_boon",
+    "prerequisites": [
+        {
+            "level": 19
+        }
+    ],
+    "benefits": {
+        "ability_score_increase": {
+            "title": "Ability Score Increase",
+            "description": "Increase one ability score of your choice by 1, to a maximum of 30."
+        },
+        "peerless_aim": {
+            "title": "Peerless Aim",
+            "description": "When you miss with an attack roll, you can hit instead. Once you use this benefit, you can’t use it again until the start of your next turn."
+        }
+    }
+}

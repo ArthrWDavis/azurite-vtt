@@ -1,0 +1,19 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "string",
+    "minLength": 1,
+    "examples": [
+        "weapon_property:ammunition",
+        "weapon_property:finesse",
+        "weapon_property:heavy",
+        "weapon_property:light",
+        "weapon_property:loading",
+        "weapon_property:range",
+        "weapon_property:reach",
+        "weapon_property:thrown",
+        "weapon_property:two_handed",
+        "weapon_property:versatile"
+    ],
+    "default": "weapon_property:light",
+    "pattern": "^weapon_property:[a-z0-9_]+$"
+}
