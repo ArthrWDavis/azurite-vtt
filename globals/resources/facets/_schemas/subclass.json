@@ -2,87 +2,62 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "additionalProperties": false,
-    "required": [
-        "id",
-        "name",
-        "version",
-        "class",
-        "subclass_features"
-    ],
+    "required": ["id", "name", "class", "subclass_features"],
     "properties": {
         "id": {
             "description": "The id of the subclass.",
-            "type": "string",
-            "minLength": 1,
-            "default": "subclass:new_subclass",
-            "pattern": "^subclass:[a-z0-9_]+$"
+            "$ref": "#/$defs/id"
         },
         "name": {
             "description": "The name of the subclass.",
-            "type": "string",
-            "minLength": 1,
-            "default": "New Subclass",
-            "pattern": "^[a-zA-Z0-9 ]+$"
-        },
-        "version": {
-            "description": "The version of the game this subclass exists in.",
-            "type": "string",
-            "minLength": 1,
-            "default": "dungeons_and_dragons:5.5e",
-            "pattern": "^.+:.+$"
+            "$ref": "#/$defs/name"
         },
         "class": {
             "description": "The class this subclass belongs to.",
-            "type": "string",
-            "minLength": 1,
-            "examples": [
-                "class:barbarian",
-                "class:bard",
-                "class:cleric",
-                "class:druid",
-                "class:fighter",
-                "class:monk",
-                "class:paladin",
-                "class:ranger",
-                "class:rogue",
-                "class:sorcerer",
-                "class:warlock",
-                "class:wizard"
-            ],
-            "default": "class:barbarian",
-            "pattern": "^class:[a-z0-9_]+$"
+            "$ref": "./class.json#/$defs/id"
         },
         "subclass_features": {
             "description": "The features of the subclass.",
-            "type": "object",
-            "additionalProperties": false,
-            "patternProperties": {
-                "[a-z0-9_]+": {
-                    "type": "object",
-                    "required": [
-                        "title",
-                        "description",
-                        "unlock_at"
-                    ],
-                    "properties": {
-                        "title": {
-                            "description": "The name of the class feature. Supports Markdown or BBCode formatting.",
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "description": {
-                            "description": "The description of the class feature.",
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "unlock_at": {
-                            "description": "The class level this class feature is unlocked at.",
-                            "type": "integer",
-                            "minimum": 1
-                        }
-                    }
-                }
-            }
+            "$ref": "./feature.json"
+        }
+    },
+    "$defs": {
+        "id": {
+            "examples": [
+                "subclass:champion",
+                "subclass:circle_of_the_land",
+                "subclass:college_of_lore",
+                "subclass:draconic_sorcery",
+                "subclass:evoker",
+                "subclass:fiend_patron",
+                "subclass:hunter",
+                "subclass:life_domain",
+                "subclass:oath_of_devotion",
+                "subclass:path_of_the_berserker",
+                "subclass:thief",
+                "subclass:warrior_of_the_open_hand"
+            ],
+            "default": "subclass:path_of_the_berserker",
+            "pattern": "^subclass:[a-z0-9_]+$",
+            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+        },
+        "name": {
+            "examples": [
+                "Path of the Berserker",
+                "Circle of the Land",
+                "College of Lore",
+                "Draconic Sorcery",
+                "Evoker",
+                "Fiend Patron",
+                "Hunter",
+                "Life Domain",
+                "Oath of Devotion",
+                "Path of the Berserker",
+                "Thief",
+                "Warrior of the Open Hand"
+            ],
+            "default": "Path of the Berserker",
+            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
         }
     }
 }

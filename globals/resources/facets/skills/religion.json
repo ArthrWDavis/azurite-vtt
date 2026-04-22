@@ -1,0 +1,5 @@
+{
+    "id": "skill:religion",
+    "name": "Religion",
+    "ability": "ability:intelligence"
+}

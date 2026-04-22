@@ -1,0 +1,81 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "anyOf": [
+        { "$ref": "#/$defs/requirements" },
+        { "$ref": "#/$defs/requirements_array" },
+        {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/requirements_array" }
+        }
+    ],
+    "$defs": {
+        "requirements": {
+            "type": "object",
+            "additionalProperties": false,
+            "allOf": [
+                {
+                    "if": {
+                        "properties": { "type": { "const": "ability_score" } }
+                    },
+                    "then": { "required": ["ability", "min"] },
+                    "else": { "not": { "required": ["ability", "min"] } }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "type": {
+                                "anyOf": [
+                                    { "const": "player_level" },
+                                    { "const": "class_level" }
+                                ]
+                            }
+                        }
+                    },
+                    "then": { "required": ["level"] },
+                    "else": { "not": { "required": ["level"] } }
+                }
+            ],
+            "required": ["type"],
+            "properties": {
+                "type": {
+                    "description": "The type of the requirement.",
+                    "type": "string",
+                    "minLength": 1,
+                    "default": "ability_score",
+                    "enum": [
+                        "ability_score",
+                        "class_level",
+                        "player_level",
+                        "proficiency"
+                    ]
+                },
+                "ability": {
+                    "description": "The ability of the requirement.",
+                    "$ref": "../ability.json#/$defs/id"
+                },
+                "min": {
+                    "description": "The minimum value of the requirement.",
+                    "$ref": "../_common/numbers/nonnegative_int.json"
+                },
+                "level": {
+                    "description": "The level of the requirement.",
+                    "anyOf": [
+                        { "$ref": "../_common/numbers/positive_int.json" },
+                        {
+                            "type": "array",
+                            "items": {
+                                "$ref": "../_common/numbers/positive_int.json"
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        "requirements_array": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/requirements" }
+        }
+    }
+}

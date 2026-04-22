@@ -1,0 +1,30 @@
+{
+    "id": "species:human",
+    "name": "Human",
+    "creature_type": "creature_type:humanoid",
+    "size": [
+        { "category": "size:small", "height": { "min": 2, "max": 4 } },
+        { "category": "size:medium", "height": { "min": 4, "max": 7 } }
+    ],
+    "speed": { "walking": 30 },
+    "traits": [
+        {
+            "id": "trait:resourceful",
+            "name": "Resourceful",
+            "description": "TODO",
+            "data": true
+        },
+        {
+            "id": "trait:skillful",
+            "name": "Skillful",
+            "description": "TODO",
+            "data": true
+        },
+        {
+            "id": "trait:versatile",
+            "name": "Versatile",
+            "description": "TODO",
+            "data": true
+        }
+    ]
+}

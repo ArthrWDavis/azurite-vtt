@@ -6,7 +6,6 @@
         {
             "id": "armor:padded_armor",
             "name": "Padded Armor",
-            "version": "dungeons_and_dragons:5.5e",
             "category": "light",
             "armor_class": {
                 "base": 11,
@@ -28,7 +27,6 @@
         {
             "id": "armor:hide_armor",
             "name": "Hide Armor",
-            "version": "dungeons_and_dragons:5.5e",
             "category": "medium",
             "armor_class": {
                 "base": 12,
@@ -46,11 +44,8 @@
         {
             "id": "armor:chain_mail",
             "name": "Chain Mail",
-            "version": "dungeons_and_dragons:5.5e",
             "category": "heavy",
-            "armor_class": {
-                "base": 16
-            },
+            "armor_class": { "base": 16 },
             "requirements": [
                 {
                     "type": "ability_score",
@@ -71,7 +66,6 @@
     "default": {
         "id": "armor:new_armor",
         "name": "New Armor",
-        "version": "dungeons_and_dragons:5.5e",
         "category": "light",
         "armor_class": {
             "base": 11,
@@ -85,23 +79,9 @@
         "weight": 8,
         "cost": 5
     },
-    "required": [
-        "id",
-        "name",
-        "version",
-        "category",
-        "armor_class",
-        "weight",
-        "cost"
-    ],
+    "required": ["id", "name", "category", "armor_class", "weight", "cost"],
     "properties": {
-        "id": {
-            "description": "The id of the armor.",
-            "type": "string",
-            "minLength": 1,
-            "default": "armor:new_armor",
-            "pattern": "^armor:.+$"
-        },
+        "id": { "$ref": "#/$defs/id" },
         "name": {
             "description": "The name of the armor.",
             "type": "string",
@@ -109,65 +89,42 @@
             "default": "New Armor",
             "pattern": "^[a-zA-Z0-9 ]+$"
         },
-        "version": {
-            "description": "The version of the game this armor exists in.",
-            "type": "string",
-            "minLength": 1,
-            "default": "dungeons_and_dragons:5.5e",
-            "pattern": "^.+:.+$"
-        },
         "category": {
             "description": "The category of armor.",
             "type": "string",
             "minLength": 1,
             "default": "light",
-            "enum": [
-                "light",
-                "medium",
-                "heavy"
-            ]
+            "enum": ["light", "medium", "heavy"]
         },
         "armor_class": {
             "description": "The armor class of the armor.",
             "type": "object",
-            "required": [
-                "base"
-            ],
+            "required": ["base"],
             "properties": {
                 "base": {
                     "description": "The base armor class of the armor.",
-                    "type": "integer",
-                    "minimum": 0
+                    "$ref": "../_common/numbers/nonnegative_int.json"
                 },
                 "bonus": {
                     "description": "The bonus armor class of the armor.",
                     "type": "object",
-                    "required": [
-                        "type"
-                    ],
+                    "required": ["type"],
                     "properties": {
                         "type": {
                             "description": "The type of bonus to the armor class.",
                             "type": "string",
                             "minLength": 1,
                             "default": "ability_modifier",
-                            "enum": [
-                                "ability_modifier"
-                            ]
+                            "enum": ["ability_modifier"]
                         },
                         "ability": {
                             "description": "The ability of the bonus armor class.",
-                            "type": "string",
-                            "minLength": 1,
                             "default": "ability:dexterity",
-                            "enum": [
-                                "ability:dexterity"
-                            ]
+                            "$ref": "../ability.json#/$defs/id"
                         },
                         "max_bonus": {
                             "description": "The maximum bonus armor class.",
-                            "type": "number",
-                            "minimum": 0
+                            "$ref": "../_common/numbers/nonnegative_int.json"
                         }
                     }
                 }
@@ -177,41 +134,7 @@
             "description": "The requirements needed to don the armor.",
             "type": "array",
             "items": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                    "type"
-                ],
-                "properties": {
-                    "type": {
-                        "description": "The type of the requirement.",
-                        "type": "string",
-                        "minLength": 1,
-                        "default": "ability_score",
-                        "enum": [
-                            "ability_score"
-                        ]
-                    },
-                    "ability": {
-                        "description": "The ability of the requirement.",
-                        "type": "string",
-                        "minLength": 1,
-                        "default": "ability:dexterity",
-                        "enum": [
-                            "ability:strength",
-                            "ability:dexterity",
-                            "ability:constitution",
-                            "ability:intelligence",
-                            "ability:wisdom",
-                            "ability:charisma"
-                        ]
-                    },
-                    "min": {
-                        "description": "The at least of the requirement.",
-                        "type": "number",
-                        "minimum": 0
-                    }
-                }
+                "$ref": "../_common/requirements.json"
             }
         },
         "skill_interactions": {
@@ -219,41 +142,37 @@
             "type": "array",
             "items": {
                 "type": "object",
-                "required": [
-                    "skill",
-                    "interaction"
-                ],
+                "required": ["skill", "interaction"],
                 "properties": {
                     "skill": {
                         "description": "The skill of the skill interaction.",
-                        "type": "string",
-                        "minLength": 1,
-                        "default": "skill:stealth",
-                        "enum": [
-                            "skill:stealth"
-                        ]
+                        "$ref": "../skill.json#/$defs/id"
                     },
                     "interaction": {
                         "description": "The interaction of the skill interaction.",
                         "type": "string",
                         "minLength": 1,
                         "default": "interaction:disadvantage",
-                        "enum": [
-                            "interaction:disadvantage"
-                        ]
+                        "enum": ["interaction:disadvantage"]
                     }
                 }
             }
         },
         "weight": {
             "description": "The weight of the armor.",
-            "type": "number",
-            "minimum": 0
+            "$ref": "../_common/numbers/nonnegative_int.json"
         },
         "cost": {
             "description": "The cost of the armor.",
-            "type": "number",
-            "minimum": 0
+            "$ref": "../_common/numbers/nonnegative_int.json"
+        }
+    },
+    "$defs": {
+        "id": {
+            "description": "The id of the armor.",
+            "default": "armor:new_armor",
+            "pattern": "^armor:.+$",
+            "allOf": [{ "$ref": "../_common/strings/namespace.json" }]
         }
     }
 }

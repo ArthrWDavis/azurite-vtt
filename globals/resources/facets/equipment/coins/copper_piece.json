@@ -1,7 +1,6 @@
 {
     "id": "coin:copper_piece",
     "name": "Copper Piece",
-    "version": "dungeons_and_dragons:5.5e",
     "value": 0.01,
     "abbreviation": "CP",
     "weight": 0.02

@@ -1,0 +1,162 @@
+{
+    "id": "class:fighter",
+    "name": "Fighter",
+    "core_traits": {
+        "primary_ability": [["ability:strength", "ability:dexterity"]],
+        "hit_dice": "1d10",
+        "saving_throws": ["ability:strength", "ability:constitution"],
+        "proficiencies": {
+            "skills": {
+                "max": 2,
+                "options": [
+                    "skill:acrobatics",
+                    "skill:animal_handling",
+                    "skill:athletics",
+                    "skill:history",
+                    "skill:insight",
+                    "skill:intimidation",
+                    "skill:persuasion",
+                    "skill:perception",
+                    "skill:survival"
+                ]
+            },
+            "weapons": ["weapons:simple", "weapons:martial"],
+            "tools": [],
+            "armor": [
+                "armor:light_armor",
+                "armor:medium_armor",
+                "armor:heavy_armor",
+                "armor:shields"
+            ]
+        },
+        "starting_equipment": [
+            [
+                "armor:chain_mail",
+                "weapon:greatsword",
+                "weapon:flail",
+                { "id": "weapon:javelin", "amount": 8 },
+                "equipment:dungeoneers_pack",
+                { "id": "coin:gold_piece", "amount": 4 }
+            ],
+            [
+                "armor:studded_leather",
+                "weapon:scimitar",
+                "weapon:shortsword",
+                "weapon:longbow",
+                { "id": "weapon:arrow", "amount": 20 },
+                "equipment:quiver",
+                "equipment:dungeoneers_pack",
+                { "id": "coin:gold_piece", "amount": 11 }
+            ],
+            [{ "id": "coin:gold_piece", "amount": 155 }]
+        ]
+    },
+    "features": [
+        {
+            "id": "feature:proficiency_bonus",
+            "title": "Proficiency Bonus",
+            "description": "TODO",
+            "requirements": {
+                "type": "player_level",
+                "level": [1, 5, 9, 13, 17]
+            },
+            "data": { "value": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 } }
+        },
+        {
+            "id": "feature:fighting_style",
+            "title": "Fighting Style",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:second_wind",
+            "title": "Second Wind",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:weapon_mastery",
+            "title": "Weapon Mastery",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:action_surge",
+            "title": "Action Surge",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:tactical_mind",
+            "title": "Tactical Mind",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:fighter_subclass",
+            "title": "Fighter Subclass",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 3 }
+        },
+        {
+            "id": "feature:ability_score_improvement",
+            "title": "Ability Score Improvement",
+            "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+            "requirements": {
+                "type": "class_level",
+                "level": [4, 6, 8, 12, 14, 16]
+            }
+        },
+        {
+            "id": "feature:extra_attack",
+            "title": "Extra Attack",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 5 }
+        },
+        {
+            "id": "feature:tactical_shift",
+            "title": "Tactical Shift",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 5 }
+        },
+        {
+            "id": "feature:indomitable",
+            "title": "Indomitable",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 9 }
+        },
+        {
+            "id": "feature:tactical_master",
+            "title": "Tactical Master",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 9 }
+        },
+        {
+            "id": "feature:two_extra_attacks",
+            "title": "Two Extra Attacks",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 11 }
+        },
+        {
+            "id": "feature:studied_attacks",
+            "title": "Studied Attacks",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 13 }
+        },
+        {
+            "id": "feature:epic_boon",
+            "title": "Epic Boon",
+            "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+            "requirements": [
+                { "type": "class_level", "level": 19 },
+                { "type": "player_level", "level": 19 }
+            ]
+        },
+        {
+            "id": "feature:three_extra_attacks",
+            "title": "Three Extra Attacks",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 20 }
+        }
+    ]
+}

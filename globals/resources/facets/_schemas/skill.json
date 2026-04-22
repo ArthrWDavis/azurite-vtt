@@ -1,0 +1,74 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "examples": [
+        {
+            "id": "skill:athletics",
+            "name": "Athletics",
+            "ability": "ability:strength"
+        }
+    ],
+    "default": {
+        "id": "skill:new_skill",
+        "name": "New Skill",
+        "ability": "ability:name"
+    },
+    "required": ["id", "name", "ability"],
+    "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "ability": { "$ref": "./ability.json#/$defs/id" }
+    },
+    "$defs": {
+        "id": {
+            "examples": [
+                "skill:acrobatics",
+                "skill:animal_handling",
+                "skill:arcana",
+                "skill:athletics",
+                "skill:deception",
+                "skill:history",
+                "skill:insight",
+                "skill:intimidation",
+                "skill:investigation",
+                "skill:medicine",
+                "skill:nature",
+                "skill:perception",
+                "skill:performance",
+                "skill:persuasion",
+                "skill:religion",
+                "skill:sleight_of_hand",
+                "skill:stealth",
+                "skill:survival"
+            ],
+            "default": "skill:acrobatics",
+            "pattern": "^skill:[a-z0-9_]+$",
+            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+        },
+        "name": {
+            "examples": [
+                "Acrobatics",
+                "Animal Handling",
+                "Arcana",
+                "Athletics",
+                "Deception",
+                "History",
+                "Insight",
+                "Intimidation",
+                "Investigation",
+                "Medicine",
+                "Nature",
+                "Perception",
+                "Performance",
+                "Persuasion",
+                "Religion",
+                "Sleight of Hand",
+                "Stealth",
+                "Survival"
+            ],
+            "default": "Acrobatics",
+            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+        }
+    }
+}

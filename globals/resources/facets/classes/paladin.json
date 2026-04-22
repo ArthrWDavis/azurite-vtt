@@ -1,0 +1,220 @@
+{
+    "id": "class:new_class",
+    "name": "New Class",
+    "core_traits": {
+        "primary_ability": ["ability:strength", "ability:charisma"],
+        "hit_dice": "1d10",
+        "saving_throws": ["ability:charisma", "ability:wisdom"],
+        "proficiencies": {
+            "skills": {
+                "max": 2,
+                "options": [
+                    "skill:athletics",
+                    "skill:insight",
+                    "skill:intimidation",
+                    "skill:medicine",
+                    "skill:persuasion",
+                    "skill:religion"
+                ]
+            },
+            "weapons": ["weapons:simple", "weapons:martial"],
+            "tools": [],
+            "armor": [
+                "armor:light_armor",
+                "armor:medium_armor",
+                "armor:heavy_armor",
+                "armor:shields"
+            ]
+        },
+        "starting_equipment": [
+            [
+                "armor:chain_mail",
+                "armor:shield",
+                "weapon:longsword",
+                { "id": "weapon:javelin", "amount": 6 },
+                "equipment:holy_symbol",
+                "equipment:priests_pack",
+                { "id": "coin:gold_piece", "amount": 9 }
+            ],
+            [{ "id": "coin:gold_piece", "amount": 150 }]
+        ]
+    },
+    "features": [
+        {
+            "id": "feature:proficiency_bonus",
+            "title": "Proficiency Bonus",
+            "description": "TODO",
+            "requirements": {
+                "type": "player_level",
+                "level": [1, 5, 9, 13, 17]
+            },
+            "data": { "value": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 } }
+        },
+        {
+            "id": "feature:lay_on_hands",
+            "title": "Lay on Hands",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:spellcasting",
+            "title": "Spellcasting",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 },
+            "data": {
+                "spell_list": [
+                    {
+                        "level": 1,
+                        "spells": [
+                            "spell:bless",
+                            "spell:command",
+                            "spell:cure_wounds",
+                            "spell:detect_evil_and_good",
+                            "spell:detect_magic",
+                            "spell:detect_poison_and_disease",
+                            "spell:divine_favor",
+                            "spell:divine_smite",
+                            "spell:heroism",
+                            "spell:protection_from_evil_and_good",
+                            "spell:purify_food_and_drink",
+                            "spell:searing_smite",
+                            "spell:shield_of_faith"
+                        ]
+                    },
+                    {
+                        "level": 2,
+                        "spells": [
+                            "spell:aid",
+                            "spell:find_steed",
+                            "spell:gentle_repose",
+                            "spell:lesser_restoration",
+                            "spell:locate_object",
+                            "spell:magic_weapon",
+                            "spell:prayer_of_healing",
+                            "spell:protection_from_poison",
+                            "spell:shining_smite",
+                            "spell:warding_bond",
+                            "spell:zone_of_truth"
+                        ]
+                    },
+                    {
+                        "level": 3,
+                        "spells": [
+                            "spell:create_food_and_water",
+                            "spell:daylight",
+                            "spell:dispel_magic",
+                            "spell:magic_circle",
+                            "spell:remove_curse",
+                            "spell:revivify"
+                        ]
+                    },
+                    {
+                        "level": 4,
+                        "spells": [
+                            "spell:aura_of_life",
+                            "spell:banishment",
+                            "spell:death_ward",
+                            "spell:locate_creature"
+                        ]
+                    },
+                    {
+                        "level": 5,
+                        "spells": [
+                            "spell:dispel_evil_and_good",
+                            "spell:geas",
+                            "spell:greater_restoration",
+                            "spell:raise_dead"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "feature:fighting_style",
+            "title": "Fighting Style",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:paladins_smite",
+            "title": "Paladin's Smite",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:channel_divinity",
+            "title": "Channel Divinity",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 3 }
+        },
+        {
+            "id": "feature:paladin_subclass",
+            "title": "Paladin Subclass",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 3 }
+        },
+        {
+            "id": "feature:ability_score_improvement",
+            "title": "Ability Score Improvement",
+            "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+            "requirements": { "type": "class_level", "level": [4, 8, 12, 16] }
+        },
+        {
+            "id": "feature:extra_attack",
+            "title": "Extra Attack",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 5 }
+        },
+        {
+            "id": "feature:faithful_steed",
+            "title": "Faithful Steed",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 5 }
+        },
+        {
+            "id": "feature:aura_of_protection",
+            "title": "Aura of Protection",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 6 }
+        },
+        {
+            "id": "feature:abjure_foes",
+            "title": "Abjure Foes",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 9 }
+        },
+        {
+            "id": "feature:aura_of_courage",
+            "title": "Aura of Courage",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 10 }
+        },
+        {
+            "id": "feature:radiant_strikes",
+            "title": "Radiant Strikes",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 11 }
+        },
+        {
+            "id": "feature:restoring_touch",
+            "title": "Restoring Touch",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 14 }
+        },
+        {
+            "id": "feature:aura_expansion",
+            "title": "Aura Expansion",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 18 }
+        },
+        {
+            "id": "feature:epic_boon",
+            "title": "Epic Boon",
+            "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+            "requirements": [
+                { "type": "class_level", "level": 19 },
+                { "type": "player_level", "level": 19 }
+            ]
+        }
+    ]
+}

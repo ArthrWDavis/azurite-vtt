@@ -1,13 +1,8 @@
 {
     "id": "feat:ability_score_improvement",
     "name": "Ability Score Improvement",
-    "version": "dungeons_and_dragons:5.5e",
     "type": "origin",
-    "prerequisites": [
-        {
-            "level": 4
-        }
-    ],
+    "prerequisites": [{ "level": 4 }],
     "benefits": {
         "ability_score_improvement": {
             "title": "Ability Score Improvement",

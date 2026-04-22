@@ -1,25 +1,13 @@
 {
     "id": "weapon:handaxe",
     "name": "Handaxe",
-    "version": "dungeons_and_dragons:5.5e",
     "type": "simple",
-    "damage": {
-        "type": "damage_type:slashing",
-        "dice": "1d6"
-    },
+    "damage": { "type": "damage_type:slashing", "dice": "1d6" },
     "weapon_properties": [
         "weapon_property:light",
-        {
-            "id": "weapon_property:thrown",
-            "range": {
-                "min": 20,
-                "max": 60
-            }
-        }
+        { "id": "weapon_property:thrown", "range": { "min": 20, "max": 60 } }
     ],
-    "weapon_masteries": [
-        "weapon_mastery:vex"
-    ],
+    "weapon_masteries": ["weapon_mastery:vex"],
     "weight": 2,
     "cost": 5
 }

@@ -1,30 +1,13 @@
 {
     "id": "spell:incendiary_cloud",
     "name": "Incendiary Cloud",
-    "version": "dungeons_and_dragons:5.5e",
     "level": 8,
-    "casting_time": {
-        "value": 1,
-        "unit": "action"
-    },
-    "range": {
-        "value": 150,
-        "unit": "feet"
-    },
-    "components": {
-        "verbal": true,
-        "somatic": true
-    },
-    "duration": {
-        "value": 1,
-        "unit": "minute"
-    },
+    "casting_time": { "value": 1, "unit": "action" },
+    "range": { "value": 150, "unit": "feet" },
+    "components": { "verbal": true, "somatic": true },
+    "duration": { "value": 1, "unit": "minute" },
     "concentration": true,
     "ritual": false,
     "school": "conjuration",
-    "classes": [
-        "class:druid",
-        "class:sorcerer",
-        "class:wizard"
-    ]
+    "classes": ["class:druid", "class:sorcerer", "class:wizard"]
 }

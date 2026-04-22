@@ -1,0 +1,169 @@
+{
+    "id": "class:new_class",
+    "name": "New Class",
+    "core_traits": {
+        "primary_ability": ["ability:dexterity"],
+        "hit_dice": "1d8",
+        "saving_throws": ["ability:dexterity", "ability:intelligence"],
+        "proficiencies": {
+            "skills": {
+                "max": 4,
+                "options": [
+                    "skill:acrobatics",
+                    "skill:athletics",
+                    "skill:deception",
+                    "skill:insight",
+                    "skill:intimidation",
+                    "skill:investigation",
+                    "skill:perception",
+                    "skill:persuasion",
+                    "skill:sleight_of_hand",
+                    "skill:stealth"
+                ]
+            },
+            "weapons": ["weapons:simple"],
+            "tools": ["tools:thieves_tools"],
+            "armor": ["armor:light_armor"]
+        },
+        "starting_equipment": [
+            [
+                "armor:leather",
+                { "id": "weapon:dagger", "amount": 2 },
+                "weapon:shortsword",
+                "weapon:shortbow",
+                { "id": "weapon:arrow", "amount": 20 },
+                "equipment:quiver",
+                "tool:thieves_tools",
+                "equipment:burglars_pack",
+                { "id": "coin:gold_piece", "amount": 10 }
+            ],
+            [{ "id": "coin:gold_piece", "amount": 100 }]
+        ]
+    },
+    "features": [
+        {
+            "id": "feature:proficiency_bonus",
+            "title": "Proficiency Bonus",
+            "description": "TODO",
+            "requirements": {
+                "type": "player_level",
+                "level": [1, 5, 9, 13, 17]
+            },
+            "data": { "value": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 } }
+        },
+        {
+            "id": "feature:expertise",
+            "title": "Expertise",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:sneak_attack",
+            "title": "Sneak Attack",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:thieves_cant",
+            "title": "Thieves' Cant",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:weapon_mastery",
+            "title": "Weapon Mastery",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:cunning_action",
+            "title": "Cunning Action",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:rogue_subclass",
+            "title": "Rogue Subclass",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 3 }
+        },
+        {
+            "id": "feature:steady_aim",
+            "title": "Steady Aim",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 3 }
+        },
+        {
+            "id": "feature:ability_score_improvement",
+            "title": "Ability Score Improvement",
+            "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+            "requirements": {
+                "type": "class_level",
+                "level": [4, 8, 10, 12, 16]
+            }
+        },
+        {
+            "id": "feature:cunning_strike",
+            "title": "Cunning Strike",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 5 }
+        },
+        {
+            "id": "feature:uncanny_dodge",
+            "title": "Uncanny Dodge",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 5 }
+        },
+        {
+            "id": "feature:evasion",
+            "title": "Evasion",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 7 }
+        },
+        {
+            "id": "feature:reliable_talent",
+            "title": "Reliable Talent",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 7 }
+        },
+        {
+            "id": "feature:improved_cunning_strike",
+            "title": "Improved Cunning Strike",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 11 }
+        },
+        {
+            "id": "feature:devious_strikes",
+            "title": "Devious Strikes",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 14 }
+        },
+        {
+            "id": "feature:slippery_mind",
+            "title": "Slippery Mind",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 15 }
+        },
+        {
+            "id": "feature:elusive",
+            "title": "Elusive",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 18 }
+        },
+        {
+            "id": "feature:epic_boon",
+            "title": "Epic Boon",
+            "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+            "requirements": [
+                { "type": "class_level", "level": 19 },
+                { "type": "player_level", "level": 19 }
+            ]
+        },
+        {
+            "id": "feature:stroke_of_luck",
+            "title": "Stroke of Luck",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 20 }
+        }
+    ]
+}

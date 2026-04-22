@@ -1,7 +1,6 @@
 {
     "id": "coin:electrum_piece",
     "name": "Electrum Piece",
-    "version": "dungeons_and_dragons:5.5e",
     "value": 0.5,
     "abbreviation": "EP",
     "weight": 0.02

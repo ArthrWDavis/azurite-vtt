@@ -1,16 +1,10 @@
 {
     "id": "weapon:flail",
     "name": "Flail",
-    "version": "dungeons_and_dragons:5.5e",
     "type": "martial",
-    "damage": {
-        "type": "damage_type:bludgeoning",
-        "dice": "1d8"
-    },
+    "damage": { "type": "damage_type:bludgeoning", "dice": "1d8" },
     "weapon_properties": [],
-    "weapon_masteries": [
-        "weapon_mastery:sap"
-    ],
+    "weapon_masteries": ["weapon_mastery:sap"],
     "weight": 2,
     "cost": 10
 }

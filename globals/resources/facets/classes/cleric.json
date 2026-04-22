@@ -1,0 +1,282 @@
+{
+    "id": "class:cleric",
+    "name": "Cleric",
+    "core_traits": {
+        "primary_ability": ["ability:wisdom"],
+        "hit_dice": "1d8",
+        "saving_throws": ["ability:charisma", "ability:wisdom"],
+        "proficiencies": {
+            "skills": {
+                "max": 2,
+                "options": [
+                    "skill:history",
+                    "skill:insight",
+                    "skill:medicine",
+                    "skill:persuasion",
+                    "skill:religion"
+                ]
+            },
+            "weapons": ["weapons:simple"],
+            "tools": [],
+            "armor": [
+                "armor:light_armor",
+                "armor:medium_armor",
+                "armor:shields"
+            ]
+        },
+        "starting_equipment": [
+            [
+                "armor:chain_shirt",
+                "weapon:mace",
+                "equipment:holy_symbol",
+                "equipment:priests_pack",
+                { "id": "coin:gold_piece", "amount": 7 }
+            ],
+            [{ "id": "coin:gold_piece", "amount": 110 }]
+        ]
+    },
+    "features": [
+        {
+            "id": "feature:proficiency_bonus",
+            "title": "Proficiency Bonus",
+            "description": "TODO",
+            "requirements": {
+                "type": "player_level",
+                "level": [1, 5, 9, 13, 17]
+            },
+            "data": { "value": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 } }
+        },
+        {
+            "id": "feature:spellcasting",
+            "title": "Spellcasting",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 },
+            "data": {
+                "spell_list": [
+                    {
+                        "level": 0,
+                        "spells": [
+                            "spell:guidance",
+                            "spell:light",
+                            "spell:mending",
+                            "spell:resistance",
+                            "spell:sacred_flame",
+                            "spell:spare_the_dying",
+                            "spell:thaumaturgy"
+                        ]
+                    },
+                    {
+                        "level": 1,
+                        "spells": [
+                            "spell:bane",
+                            "spell:bless",
+                            "spell:command",
+                            "spell:create_or_destroy_water",
+                            "spell:cure_wounds",
+                            "spell:detect_evil_and_good",
+                            "spell:detect_magic",
+                            "spell:detect_poison_and_disease",
+                            "spell:guiding_bolt",
+                            "spell:healing_word",
+                            "spell:inflict_wounds",
+                            "spell:protection_from_evil_and_good",
+                            "spell:purify_food_and_drink",
+                            "spell:sanctuary",
+                            "spell:shield_of_faith"
+                        ]
+                    },
+                    {
+                        "level": 2,
+                        "spells": [
+                            "spell:aid",
+                            "spell:augury",
+                            "spell:blindness/deafness",
+                            "spell:calm_emotions",
+                            "spell:continual_flame",
+                            "spell:enhance_ability",
+                            "spell:find_traps",
+                            "spell:gentle_repose",
+                            "spell:hold_person",
+                            "spell:lesser_restoration",
+                            "spell:locate_object",
+                            "spell:prayer_of_healing",
+                            "spell:protection_from_poison",
+                            "spell:silence",
+                            "spell:spiritual_weapon",
+                            "spell:warding_bond",
+                            "spell:zone_of_truth"
+                        ]
+                    },
+                    {
+                        "level": 3,
+                        "spells": [
+                            "spell:animate_dead",
+                            "spell:beacon_of_hope",
+                            "spell:bestow_curse",
+                            "spell:clairvoyance",
+                            "spell:create_food_and_water",
+                            "spell:daylight",
+                            "spell:dispel_magic",
+                            "spell:glyph_of_warding",
+                            "spell:magic_circle",
+                            "spell:mass_healing_word",
+                            "spell:meld_into_stone",
+                            "spell:protection_from_energy",
+                            "spell:remove_curse",
+                            "spell:revivify",
+                            "spell:sending",
+                            "spell:speak_with_dead",
+                            "spell:spirit_guardians",
+                            "spell:tongues",
+                            "spell:water_walk"
+                        ]
+                    },
+                    {
+                        "level": 4,
+                        "spells": [
+                            "spell:aura_of_life",
+                            "spell:banishment",
+                            "spell:control_water",
+                            "spell:death_ward",
+                            "spell:divination",
+                            "spell:freedom_of_movement",
+                            "spell:guardian_of_faith",
+                            "spell:locate_creature",
+                            "spell:stone_shape"
+                        ]
+                    },
+                    {
+                        "level": 5,
+                        "spells": [
+                            "spell:commune",
+                            "spell:contagion",
+                            "spell:dispel_evil_and_good",
+                            "spell:flame_strike",
+                            "spell:geas",
+                            "spell:greater_restoration",
+                            "spell:hallow",
+                            "spell:insect_plague",
+                            "spell:legend_lore",
+                            "spell:mass_cure_wounds",
+                            "spell:planar_binding",
+                            "spell:raise_dead",
+                            "spell:scrying"
+                        ]
+                    },
+                    {
+                        "level": 6,
+                        "spells": [
+                            "spell:blade_barrier",
+                            "spell:create_undead",
+                            "spell:find_the_path",
+                            "spell:forbiddance",
+                            "spell:harm",
+                            "spell:heal",
+                            "spell:heroes_feast",
+                            "spell:planar_ally",
+                            "spell:sunbeam",
+                            "spell:true_seeing",
+                            "spell:word_of_recall"
+                        ]
+                    },
+                    {
+                        "level": 7,
+                        "spells": [
+                            "spell:conjure_celestial",
+                            "spell:divine_word",
+                            "spell:etherealness",
+                            "spell:fire_storm",
+                            "spell:plane_shift",
+                            "spell:regenerate",
+                            "spell:resurrection",
+                            "spell:symbol"
+                        ]
+                    },
+                    {
+                        "level": 8,
+                        "spells": [
+                            "spell:antimagic_field",
+                            "spell:control_weather",
+                            "spell:earthquake",
+                            "spell:holy_aura",
+                            "spell:sunburst"
+                        ]
+                    },
+                    {
+                        "level": 9,
+                        "spells": [
+                            "spell:astral_projection",
+                            "spell:gate",
+                            "spell:mass_heal",
+                            "spell:power_word_heal",
+                            "spell:true_resurrection"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "feature:divine_order",
+            "title": "Divine Order",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:channel_divinity",
+            "title": "Channel Divinity",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:cleric_subclass",
+            "title": "Cleric Subclass",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 3 }
+        },
+        {
+            "id": "feature:ability_score_improvement",
+            "title": "Ability Score Improvement",
+            "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+            "requirements": { "type": "class_level", "level": [4, 8, 12, 16] }
+        },
+        {
+            "id": "feature:sear_undead",
+            "title": "Sear Undead",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 5 }
+        },
+        {
+            "id": "feature:blessed_strikes",
+            "title": "Blessed Strikes",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 7 }
+        },
+        {
+            "id": "feature:divine_intervention",
+            "title": "Divine Intervention",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 10 }
+        },
+        {
+            "id": "feature:improved_blessed_strikes",
+            "title": "Improved Blessed Strikes",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 14 }
+        },
+        {
+            "id": "feature:epic_boon",
+            "title": "Epic Boon",
+            "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+            "requirements": [
+                { "type": "class_level", "level": 19 },
+                { "type": "player_level", "level": 19 }
+            ]
+        },
+        {
+            "id": "feature:greater_divine_intervention",
+            "title": "Greater Divine Intervention",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 20 }
+        }
+    ]
+}

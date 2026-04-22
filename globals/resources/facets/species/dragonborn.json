@@ -1,0 +1,33 @@
+{
+    "id": "species:dragonborn",
+    "name": "Dragonborn",
+    "creature_type": "creature_type:humanoid",
+    "size": { "category": "size:medium", "height": { "min": 5, "max": 7 } },
+    "speed": { "walking": 30 },
+    "traits": [
+        {
+            "id": "trait:breath_weapon",
+            "name": "Breath Weapon",
+            "description": "TODO",
+            "data": true
+        },
+        {
+            "id": "trait:darkvision",
+            "name": "",
+            "description": "TODO",
+            "data": true
+        },
+        {
+            "id": "trait:draconic_ancestry",
+            "name": "",
+            "description": "TODO",
+            "data": true
+        },
+        {
+            "id": "trait:dragonic_flight",
+            "name": "",
+            "description": "TODO",
+            "data": true
+        }
+    ]
+}

@@ -1,24 +1,12 @@
 {
     "id": "weapon:javelin",
     "name": "Javelin",
-    "version": "dungeons_and_dragons:5.5e",
     "type": "simple",
-    "damage": {
-        "type": "damage_type:piercing",
-        "dice": "1d6"
-    },
+    "damage": { "type": "damage_type:piercing", "dice": "1d6" },
     "weapon_properties": [
-        {
-            "id": "weapon_property:thrown",
-            "range": {
-                "min": 30,
-                "max": 120
-            }
-        }
+        { "id": "weapon_property:thrown", "range": { "min": 30, "max": 120 } }
     ],
-    "weapon_masteries": [
-        "weapon_mastery:slow"
-    ],
+    "weapon_masteries": ["weapon_mastery:slow"],
     "weight": 2,
     "cost": 0.5
 }

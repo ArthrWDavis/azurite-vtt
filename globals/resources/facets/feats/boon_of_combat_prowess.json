@@ -1,13 +1,8 @@
 {
     "id": "feat:boon_of_combat_prowess",
     "name": "Boon of Combat Prowess",
-    "version": "dungeons_and_dragons:5.5e",
     "type": "epic_boon",
-    "prerequisites": [
-        {
-            "level": 19
-        }
-    ],
+    "prerequisites": [{ "level": 19 }],
     "benefits": {
         "ability_score_increase": {
             "title": "Ability Score Increase",

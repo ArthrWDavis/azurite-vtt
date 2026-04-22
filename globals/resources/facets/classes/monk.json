@@ -2,23 +2,10 @@
     "id": "class:monk",
     "name": "Monk",
     "core_traits": {
-        "primary_ability": [
-            "ability:dexterity",
-            "ability:wisdom"
-        ],
-        "hit_dice": "d8",
-        "saving_throws": [
-            "ability:strength",
-            "ability:dexterity"
-        ],
+        "primary_ability": ["ability:dexterity", "ability:wisdom"],
+        "hit_dice": "1d8",
+        "saving_throws": ["ability:strength", "ability:dexterity"],
         "proficiencies": {
-            "proficiency_bonus": {
-                "1": 2,
-                "5": 3,
-                "9": 4,
-                "13": 5,
-                "17": 6
-            },
             "skills": {
                 "max": 2,
                 "options": [
@@ -30,148 +17,165 @@
                     "skill:stealth"
                 ]
             },
-            "weapons": [
-                "weapons:simple",
-                "weapons:martial"
-            ],
-            "tools": {},
-            "armor": {}
+            "weapons": ["weapons:simple", "weapons:martial"],
+            "tools": [],
+            "armor": []
         },
         "starting_equipment": [
             [
-                {
-                    "id": "weapon:spear",
-                    "amount": 1
-                },
-                {
-                    "id": "weapon:dagger",
-                    "amount": 5
-                },
-                {
-                    "id": "#tools:artisans_tools",
-                    "amount": 1
-                },
-                {
-                    "id": "equipment:explorers_pack",
-                    "amount": 1
-                },
-                {
-                    "id": "coin:gold_piece",
-                    "amount": 11
-                }
+                { "id": "weapon:spear", "amount": 1 },
+                { "id": "weapon:dagger", "amount": 5 },
+                { "id": "#tools:artisans_tools", "amount": 1 },
+                { "id": "equipment:explorers_pack", "amount": 1 },
+                { "id": "coin:gold_piece", "amount": 11 }
             ]
         ]
     },
-    "features": {
-        "martial_arts": {
+    "features": [
+        {
+            "id": "feature:proficiency_bonus",
+            "title": "Proficiency Bonus",
+            "description": "TODO",
+            "requirements": {
+                "type": "player_level",
+                "level": [1, 5, 9, 13, 17]
+            },
+            "data": { "value": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 } }
+        },
+        {
+            "id": "feature:martial_arts",
             "title": "Martial Arts",
             "description": "TODO",
-            "unlock_at": 1
+            "requirements": { "type": "class_level", "level": 1 }
         },
-        "unarmored_defense": {
+        {
+            "id": "feature:unarmored_defense",
             "title": "Unarmored Defense",
             "description": "TODO",
-            "unlock_at": 1
+            "requirements": { "type": "class_level", "level": 1 }
         },
-        "monks_focus": {
+        {
+            "id": "feature:monks_focus",
             "title": "Monk's Focus",
             "description": "TODO",
-            "unlock_at": 2
+            "requirements": { "type": "class_level", "level": 2 }
         },
-        "unarmored_movement": {
+        {
+            "id": "feature:unarmored_movement",
             "title": "Unarmored Movement",
             "description": "TODO",
-            "unlock_at": 2
+            "requirements": { "type": "class_level", "level": 2 }
         },
-        "uncanny_metabolism": {
+        {
+            "id": "feature:uncanny_metabolism",
             "title": "Uncanny Metabolism",
             "description": "TODO",
-            "unlock_at": 2
+            "requirements": { "type": "class_level", "level": 2 }
         },
-        "deflect_attacks": {
+        {
+            "id": "feature:deflect_attacks",
             "title": "Deflect Attacks",
             "description": "TODO",
-            "unlock_at": 3
+            "requirements": { "type": "class_level", "level": 3 }
         },
-        "monk_subclass": {
+        {
+            "id": "feature:monk_subclass",
             "title": "Monk Subclass",
             "description": "TODO",
-            "unlock_at": 3
+            "requirements": { "type": "class_level", "level": 3 }
         },
-        "ability_score_improvement": {
+        {
+            "id": "feature:ability_score_improvement",
             "title": "Ability Score Improvement",
-            "description": "TODO",
-            "unlock_at": [4, 8, 12, 16]
+            "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+            "requirements": { "type": "class_level", "level": [4, 8, 12, 16] }
         },
-        "slow_fall": {
+        {
+            "id": "feature:slow_fall",
             "title": "Slow Fall",
             "description": "TODO",
-            "unlock_at": 4
+            "requirements": { "type": "class_level", "level": 4 }
         },
-        "extra_attack": {
+        {
+            "id": "feature:extra_attack",
             "title": "Extra Attack",
             "description": "TODO",
-            "unlock_at": 5
+            "requirements": { "type": "class_level", "level": 5 }
         },
-        "stunning_strike": {
+        {
+            "id": "feature:stunning_strike",
             "title": "Stunning Strike",
             "description": "TODO",
-            "unlock_at": 5
+            "requirements": { "type": "class_level", "level": 5 }
         },
-        "empowered_strikes": {
+        {
+            "id": "feature:empowered_strikes",
             "title": "Empowered Strikes",
             "description": "TODO",
-            "unlock_at": 6
+            "requirements": { "type": "class_level", "level": 6 }
         },
-        "evasion": {
+        {
+            "id": "feature:evasion",
             "title": "Evasion",
             "description": "TODO",
-            "unlock_at": 7
+            "requirements": { "type": "class_level", "level": 7 }
         },
-        "acrobatic_movement": {
+        {
+            "id": "feature:acrobatic_movement",
             "title": "Acrobatic Movement",
             "description": "TODO",
-            "unlock_at": 9
+            "requirements": { "type": "class_level", "level": 9 }
         },
-        "heightened_focus": {
+        {
+            "id": "feature:heightened_focus",
             "title": "Heightened Focus",
             "description": "TODO",
-            "unlock_at": 10
+            "requirements": { "type": "class_level", "level": 10 }
         },
-        "self_restoration": {
+        {
+            "id": "feature:self_restoration",
             "title": "Self Restoration",
             "description": "TODO",
-            "unlock_at": 10
+            "requirements": { "type": "class_level", "level": 10 }
         },
-        "deflect_energy": {
+        {
+            "id": "feature:deflect_energy",
             "title": "Deflect Energy",
             "description": "TODO",
-            "unlock_at": 13
+            "requirements": { "type": "class_level", "level": 13 }
         },
-        "disciplined_survivor": {
+        {
+            "id": "feature:disciplined_survivor",
             "title": "Disciplined Survivor",
             "description": "TODO",
-            "unlock_at": 14
+            "requirements": { "type": "class_level", "level": 14 }
         },
-        "perfect_focus": {
+        {
+            "id": "feature:perfect_focus",
             "title": "Perfect Focus",
             "description": "TODO",
-            "unlock_at": 15
+            "requirements": { "type": "class_level", "level": 15 }
         },
-        "superior_defense": {
+        {
+            "id": "feature:superior_defense",
             "title": "Superior Defense",
             "description": "TODO",
-            "unlock_at": 18
+            "requirements": { "type": "class_level", "level": 18 }
         },
-        "epic_boon": {
+        {
+            "id": "feature:epic_boon",
             "title": "Epic Boon",
-            "description": "TODO",
-            "unlock_at": 19
+            "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+            "requirements": [
+                { "type": "class_level", "level": 19 },
+                { "type": "player_level", "level": 19 }
+            ]
         },
-        "body_and_mind": {
+        {
+            "id": "feature:body_and_mind",
             "title": "Body and Mind",
             "description": "TODO",
-            "unlock_at": 20
+            "requirements": { "type": "class_level", "level": 20 }
         }
-    }
+    ]
 }

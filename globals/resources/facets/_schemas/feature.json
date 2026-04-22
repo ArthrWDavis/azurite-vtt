@@ -1,0 +1,41 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "anyOf": [
+        { "$ref": "#/$defs/feature" },
+        {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/feature" }
+        }
+    ],
+    "$defs": {
+        "feature": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "title", "description"],
+            "properties": {
+                "id": {
+                    "description": "The id of the feature.",
+                    "pattern": "^feature:.+$",
+                    "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+                },
+                "title": {
+                    "description": "The title of the feature.",
+                    "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+                },
+                "description": {
+                    "description": "The description of the feature.",
+                    "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+                },
+                "requirements": {
+                    "description": "The requirements of the feature.",
+                    "allOf": [{ "$ref": "./_common/requirements.json" }]
+                },
+                "data": {
+                    "description": "Any data associated with the feature.",
+                    "type": "object"
+                }
+            }
+        }
+    }
+}

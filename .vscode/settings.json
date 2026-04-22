@@ -18,7 +18,7 @@
         },
         {
             "fileMatch": [ "**/equipment/armor/*.json" ],
-            "url": "/globals/resources/facets/_schemas/equipment/armor.json"
+            "url": "/globals/resources/facets/_schemas/equipment.json",
         },
         {
             "fileMatch": [ "**/feats/*.json" ],
@@ -27,6 +27,30 @@
         {
             "fileMatch": [ "**/spells/**/*.json" ],
             "url": "/globals/resources/facets/_schemas/spell.json"
+        },
+        {
+            "fileMatch": [ "**/abilities/*.json" ],
+            "url": "/globals/resources/facets/_schemas/ability.json"
+        },
+        {
+            "fileMatch": [ "**/conditions/*.json" ],
+            "url": "/globals/resources/facets/_schemas/condition.json"
+        },
+        {
+            "fileMatch": [ "**/skills/*.json" ],
+            "url": "/globals/resources/facets/_schemas/skill.json"
+        },
+        {
+            "fileMatch": [ "**/backgrounds/*.json" ],
+            "url": "/globals/resources/facets/_schemas/background.json"
+        },
+        {
+            "fileMatch": [ "**/species/*.json" ],
+            "url": "/globals/resources/facets/_schemas/species.json"
+        },
+        {
+            "fileMatch": [ "**/meta/character.json" ],
+            "url": "/globals/test_character.json"
         }
     ]
 }

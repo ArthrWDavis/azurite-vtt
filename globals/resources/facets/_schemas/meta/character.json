@@ -1,0 +1,42 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "character_name",
+        "player_name",
+        "class",
+        "level",
+        "ability_scores",
+        "experience_points",
+        "heroic_inspiration"
+    ],
+    "properties": {
+        "$schema": true,
+        "character_name": {
+            "description": "The name of the character.",
+            "allOf": [{ "$ref": "../_common/strings/natural_case.json" }]
+        },
+        "player_name": {
+            "description": "The name of the player.",
+            "type": "string",
+            "minLength": 1
+        },
+        "class": {
+            "description": "This character's class.",
+            "$ref": "../class.json#/$defs/id"
+        },
+        "level": {
+            "description": "This character's level.",
+            "$ref": "../_common/numbers/positive_int.json"
+        },
+        "ability_scores": true,
+        "experience_points": {
+            "anyOf": [
+                { "$ref": "../_common/numbers/nonnegative_int.json" },
+                { "type": "string", "enum": ["Milestone"] }
+            ]
+        },
+        "heroic_inspiration": { "type": "boolean", "default": false }
+    }
+}

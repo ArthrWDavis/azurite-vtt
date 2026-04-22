@@ -2,23 +2,74 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "additionalProperties": false,
-    "required": [
-        "id",
-        "name",
-        "core_traits",
-        "features"
-    ],
-    "properties": {
-        "id": {
-            "type": "string"
+    "default": {
+        "id": "class:new_class",
+        "name": "New Class",
+        "core_traits": {
+            "primary_ability": [],
+            "hit_dice": "1d6",
+            "saving_throws": [],
+            "proficiencies": {
+                "skills": { "max": 2, "options": [] },
+                "weapons": [],
+                "tools": [],
+                "armor": []
+            },
+            "starting_equipment": []
         },
+        "features": {
+            "proficiency_bonus": {
+                "title": "Proficiency Bonus",
+                "description": "TODO",
+                "requirements": {
+                    "type": "player_level",
+                    "level": [1, 5, 9, 13, 17]
+                },
+                "data": {
+                    "bonus": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 }
+                }
+            },
+            "ability_score_improvement": {
+                "title": "Ability Score Improvement",
+                "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+                "requirements": {
+                    "type": "class_level",
+                    "level": [4, 8, 12, 16]
+                }
+            },
+            "epic_boon": {
+                "title": "Epic Boon",
+                "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+                "requirements": [
+                    { "type": "class_level", "level": 19 },
+                    { "type": "player_level", "level": 19 }
+                ]
+            }
+        }
+    },
+    "required": ["id", "name", "core_traits", "features"],
+    "properties": {
+        "id": { "description": "The id of the class.", "$ref": "#/$defs/id" },
         "name": {
-            "type": "string"
+            "description": "The name of the class.",
+            "$ref": "#/$defs/name"
         },
         "core_traits": {
             "type": "object",
             "description": "The core traits of the class.",
             "additionalProperties": false,
+            "default": {
+                "primary_ability": [],
+                "hit_dice": "1d6",
+                "saving_throws": [],
+                "proficiencies": {
+                    "skills": { "max": 2, "options": [] },
+                    "weapons": [],
+                    "tools": [],
+                    "armor": []
+                },
+                "starting_equipment": []
+            },
             "required": [
                 "primary_ability",
                 "hit_dice",
@@ -29,53 +80,107 @@
             "properties": {
                 "primary_ability": {
                     "type": "array",
-                    "description": "The primary ability of the class.",
+                    "description": "The primary ability or abilities of the class.",
+                    "uniqueItems": true,
+                    "minItems": 1,
                     "items": {
-                        "type": "string",
-                        "pattern": "^ability:[a-z0-9_]+$"
+                        "anyOf": [
+                            { "$ref": "./ability.json#/$defs/id" },
+                            {
+                                "type": "array",
+                                "uniqueItems": true,
+                                "minItems": 1,
+                                "items": { "$ref": "./ability.json#/$defs/id" }
+                            }
+                        ]
                     }
                 },
                 "hit_dice": {
-                    "type": "string",
                     "description": "The hit dice of the class.",
-                    "pattern": "^\\d*d\\d+$"
+                    "$ref": "./_common/strings/dice.json"
                 },
                 "saving_throws": {
                     "type": "array",
                     "description": "The saving throws of the class.",
-                    "items": {
-                        "type": "string",
-                        "pattern": "^ability:[a-z0-9_]+$"
-                    }
+                    "uniqueItems": true,
+                    "items": { "$ref": "./ability.json#/$defs/id" }
                 },
                 "proficiencies": {
                     "description": "The proficiencies of the class.",
                     "type": "object",
                     "additionalProperties": false,
-                    "required": [
-                        "proficiency_bonus",
-                        "skills",
-                        "weapons",
-                        "tools",
-                        "armor"
-                    ],
+                    "required": ["skills", "weapons", "tools", "armor"],
                     "properties": {
-                        "proficiency_bonus": true,
-                        "skills": true,
+                        "skills": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "examples": [
+                                {
+                                    "max": 2,
+                                    "options": [
+                                        "skill:athletics",
+                                        "skill:acrobatics"
+                                    ]
+                                }
+                            ],
+                            "default": { "max": 2, "options": [] },
+                            "required": ["options"],
+                            "properties": {
+                                "max": {
+                                    "description": "The maximum number of skills this class can start with. Defaults to 2 if omitted.",
+                                    "default": 2,
+                                    "$ref": "./_common/numbers/positive_int.json"
+                                },
+                                "options": {
+                                    "type": "array",
+                                    "description": "The skills this class can start with.",
+                                    "items": {
+                                        "description": "A skill to start with.",
+                                        "$ref": "./skill.json#/$defs/id"
+                                    }
+                                }
+                            }
+                        },
                         "weapons": {
                             "type": "array",
                             "uniqueItems": true,
                             "items": {
-                                "type": "string",
-                                "minLength": 1,
-                                "enum": [
-                                    "weapons:simple",
-                                    "weapons:martial"
+                                "enum": ["weapons:simple", "weapons:martial"],
+                                "allOf": [
+                                    {
+                                        "$ref": "./_common/strings/namespace.json"
+                                    }
                                 ]
                             }
                         },
-                        "tools": true,
-                        "armor": true
+                        "tools": {
+                            "type": "array",
+                            "uniqueItems": true,
+                            "items": {
+                                "allOf": [
+                                    {
+                                        "$ref": "./_common/strings/namespace.json"
+                                    }
+                                ]
+                            }
+                        },
+                        "armor": {
+                            "type": "array",
+                            "uniqueItems": true,
+                            "items": {
+                                "enum": [
+                                    "armor:light_armor",
+                                    "armor:medium_armor",
+                                    "armor:heavy_armor",
+                                    "armor:shields"
+                                ],
+                                "allOf": [
+                                    {
+                                        "$ref": "./_common/strings/namespace.json"
+                                    }
+                                ]
+                            }
+                        }
                     }
                 },
                 "starting_equipment": {
@@ -91,27 +196,26 @@
                             "description": "An item to include in this starting equipment option. If using the string form, enter only the item ID; the amount is assumed to be 1. If using the object form, both the ID and amount are required.",
                             "anyOf": [
                                 {
-                                    "type": "string",
                                     "description": "The ID of this item.",
-                                    "pattern": "^.+:.+$"
+                                    "$ref": "./_common/strings/namespace.json"
                                 },
                                 {
                                     "type": "object",
                                     "description": "The item to include in this starting equipment option.",
                                     "additionalProperties": false,
-                                    "required": [
-                                        "id",
-                                        "amount"
-                                    ],
+                                    "required": ["id"],
                                     "properties": {
                                         "id": {
-                                            "type": "string",
                                             "description": "The ID of this item.",
-                                            "pattern": "^.+:.+$"
+                                            "$ref": "./_common/strings/namespace.json"
                                         },
                                         "amount": {
                                             "description": "The amount of this item to include.",
-                                            "$ref": "./_common/numbers/nonzero_int.json"
+                                            "$ref": "./_common/numbers/positive_int.json"
+                                        },
+                                        "contents": {
+                                            "type": "array",
+                                            "description": "The contents of this item."
                                         }
                                     }
                                 }
@@ -121,6 +225,77 @@
                 }
             }
         },
-        "features": true
+        "features": {
+            "description": "The features of this class. It's recommended to have at least one feature, but... you do you.",
+            "default": {
+                "proficiency_bonus": {
+                    "title": "Proficiency Bonus",
+                    "description": "TODO",
+                    "requirements": {
+                        "type": "class_level",
+                        "level": [1, 5, 9, 13, 17]
+                    },
+                    "data": {
+                        "bonus": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 }
+                    }
+                },
+                "ability_score_improvement": {
+                    "title": "Ability Score Improvement",
+                    "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+                    "requirements": {
+                        "type": "class_level",
+                        "level": [4, 8, 12, 16]
+                    }
+                },
+                "epic_boon": {
+                    "title": "Epic Boon",
+                    "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+                    "requirements": [
+                        { "type": "class_level", "level": 19 },
+                        { "type": "player_level", "level": 19 }
+                    ]
+                }
+            },
+            "$ref": "./feature.json"
+        }
+    },
+    "$defs": {
+        "id": {
+            "examples": [
+                "class:barbarian",
+                "class:bard",
+                "class:cleric",
+                "class:druid",
+                "class:fighter",
+                "class:monk",
+                "class:paladin",
+                "class:ranger",
+                "class:rogue",
+                "class:sorcerer",
+                "class:warlock",
+                "class:wizard"
+            ],
+            "default": "class:barbarian",
+            "pattern": "^class:[a-z0-9_]+$",
+            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+        },
+        "name": {
+            "examples": [
+                "Barbarian",
+                "Bard",
+                "Cleric",
+                "Druid",
+                "Fighter",
+                "Monk",
+                "Paladin",
+                "Ranger",
+                "Rogue",
+                "Sorcerer",
+                "Warlock",
+                "Wizard"
+            ],
+            "default": "New Class",
+            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+        }
     }
 }

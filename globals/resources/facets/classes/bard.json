@@ -1,0 +1,316 @@
+{
+    "id": "class:bard",
+    "name": "Bard",
+    "core_traits": {
+        "primary_ability": ["ability:charisma"],
+        "hit_dice": "1d6",
+        "saving_throws": [],
+        "proficiencies": {
+            "skills": {
+                "max": 2,
+                "options": [
+                    "skill:acrobatics",
+                    "skill:animal_handling",
+                    "skill:arcana",
+                    "skill:athletics",
+                    "skill:deception",
+                    "skill:history",
+                    "skill:insight",
+                    "skill:intimidation",
+                    "skill:investigation",
+                    "skill:medicine",
+                    "skill:nature",
+                    "skill:perception",
+                    "skill:performance",
+                    "skill:persuasion",
+                    "skill:religion",
+                    "skill:sleight_of_hand",
+                    "skill:stealth",
+                    "skill:survival"
+                ]
+            },
+            "weapons": ["weapons:simple"],
+            "tools": [],
+            "armor": ["armor:light_armor"]
+        },
+        "starting_equipment": [
+            [
+                "armor:leather_armor",
+                { "id": "weapon:dagger", "amount": 2 },
+                "equipment:entertainers_pack",
+                { "id": "coin:gold_piece", "amount": 19 }
+            ],
+            [{ "id": "coin:gold_piece", "amount": 90 }]
+        ]
+    },
+    "features": [
+        {
+            "id": "feature:proficiency_bonus",
+            "title": "Proficiency Bonus",
+            "description": "TODO",
+            "requirements": {
+                "type": "player_level",
+                "level": [1, 5, 9, 13, 17]
+            },
+            "data": { "value": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 } }
+        },
+        {
+            "id": "feature:bardic_inspiration",
+            "title": "Bardic Inspiration",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:spellcasting",
+            "title": "Spellcasting",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 },
+            "data": {
+                "spell_list": [
+                    {
+                        "level": 0,
+                        "spells": [
+                            "spell:dancing_lights",
+                            "spell:light",
+                            "spell:mage_hand",
+                            "spell:mending",
+                            "spell:message",
+                            "spell:minor_illusion",
+                            "spell:prestidigitation",
+                            "spell:starry_wisp",
+                            "spell:true_strike",
+                            "spell:vicious_mockery"
+                        ]
+                    },
+                    {
+                        "level": 1,
+                        "spells": [
+                            "spell:animal_friendship",
+                            "spell:bane",
+                            "spell:charm_person",
+                            "spell:color_spray",
+                            "spell:command",
+                            "spell:comprehend_languages",
+                            "spell:cure_wounds",
+                            "spell:detect_magic",
+                            "spell:disguise_self",
+                            "spell:dissonant_whispers",
+                            "spell:faerie_fire",
+                            "spell:feather_fall",
+                            "spell:healing_word",
+                            "spell:heroism",
+                            "spell:hideous_laughter",
+                            "spell:identify",
+                            "spell:illusory_script",
+                            "spell:longstrider",
+                            "spell:silent_image",
+                            "spell:sleep",
+                            "spell:speak_with_animals",
+                            "spell:thunderwave",
+                            "spell:unseen_servant"
+                        ]
+                    },
+                    {
+                        "level": 2,
+                        "spells": [
+                            "spell:aid",
+                            "spell:animal_messenger",
+                            "spell:blindness/deafness",
+                            "spell:calm_emotions",
+                            "spell:detect_thoughts",
+                            "spell:enhance_ability",
+                            "spell:enlarge/reduce",
+                            "spell:enthrall",
+                            "spell:heat_metal",
+                            "spell:hold_person",
+                            "spell:invisibility",
+                            "spell:knock",
+                            "spell:lesser_restoration",
+                            "spell:locate_animals_or_plants",
+                            "spell:locate_object",
+                            "spell:magic_mouth",
+                            "spell:mirror_image",
+                            "spell:see_invisibility",
+                            "spell:shatter",
+                            "spell:silence",
+                            "spell:suggestion",
+                            "spell:zone_of_truth"
+                        ]
+                    },
+                    {
+                        "level": 3,
+                        "spells": [
+                            "spell:bestow_curse",
+                            "spell:clairvoyance",
+                            "spell:dispel_magic",
+                            "spell:fear",
+                            "spell:glyph_of_warding",
+                            "spell:hypnotic_pattern",
+                            "spell:major_image",
+                            "spell:mass_healing_word",
+                            "spell:nondetection",
+                            "spell:plant_growth",
+                            "spell:sending",
+                            "spell:slow",
+                            "spell:speak_with_dead",
+                            "spell:speak_with_plants",
+                            "spell:stinking_cloud",
+                            "spell:tiny_hut",
+                            "spell:tongues"
+                        ]
+                    },
+                    {
+                        "level": 4,
+                        "spells": [
+                            "spell:charm_monster",
+                            "spell:compulsion",
+                            "spell:confusion",
+                            "spell:dimension_door",
+                            "spell:freedom_of_movement",
+                            "spell:greater_invisibility",
+                            "spell:hallucinatory_terrain",
+                            "spell:locate_creature",
+                            "spell:phantasmal_killer",
+                            "spell:polymorph"
+                        ]
+                    },
+                    {
+                        "level": 5,
+                        "spells": [
+                            "spell:animate_objects",
+                            "spell:awaken",
+                            "spell:dominate_person",
+                            "spell:dream",
+                            "spell:geas",
+                            "spell:greater_restoration",
+                            "spell:hold_monster",
+                            "spell:legend_lore",
+                            "spell:mass_cure_wounds",
+                            "spell:mislead",
+                            "spell:modify_memory",
+                            "spell:planar_binding",
+                            "spell:raise_dead",
+                            "spell:scrying",
+                            "spell:seeming",
+                            "spell:telepathic_bond",
+                            "spell:teleportation_circle"
+                        ]
+                    },
+                    {
+                        "level": 6,
+                        "spells": [
+                            "spell:eyebite",
+                            "spell:find_the_path",
+                            "spell:guards_and_wards",
+                            "spell:heroes_feast",
+                            "spell:irresistible_dance",
+                            "spell:mass_suggestion",
+                            "spell:programmed",
+                            "spell:true_seeing"
+                        ]
+                    },
+                    {
+                        "level": 7,
+                        "spells": [
+                            "spell:arcane_sword",
+                            "spell:etherealness",
+                            "spell:forcecage",
+                            "spell:magnificent_mansion",
+                            "spell:mirage_arcane",
+                            "spell:prismatic_spray",
+                            "spell:project_image",
+                            "spell:regenerate",
+                            "spell:resurrection",
+                            "spell:symbol",
+                            "spell:teleport"
+                        ]
+                    },
+                    {
+                        "level": 8,
+                        "spells": [
+                            "spell:antipathy_sympathy",
+                            "spell:befuddlement",
+                            "spell:dominate_monster",
+                            "spell:glibness",
+                            "spell:mind_blank",
+                            "spell:power_word_stun"
+                        ]
+                    },
+                    {
+                        "level": 9,
+                        "spells": [
+                            "spell:foresight",
+                            "spell:power_word_heal",
+                            "spell:power_word_kill",
+                            "spell:prismatic_wall",
+                            "spell:true_polymorph"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "feature:expertise",
+            "title": "Expertise",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:jack_of_all_trades",
+            "title": "Jack of All Trades",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:bard_subclass",
+            "title": "Bad Subclass",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 3 }
+        },
+        {
+            "id": "feature:ability_score_improvement",
+            "title": "Ability Score Improvement",
+            "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+            "requirements": { "type": "class_level", "level": [4, 8, 12, 16] }
+        },
+        {
+            "id": "feature:font_of_inspiration",
+            "title": "Font of Inspiration",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 5 }
+        },
+        {
+            "id": "feature:countercharm",
+            "title": "Countercharm",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 7 }
+        },
+        {
+            "id": "feature:magical_secrets",
+            "title": "Magical Secrets",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 10 }
+        },
+        {
+            "id": "feature:superior_inspiration",
+            "title": "Superior Inspiration",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 18 }
+        },
+        {
+            "id": "feature:epic_boon",
+            "title": "Epic Boon",
+            "description": "TODO",
+            "requirements": [
+                { "type": "class_level", "level": 19 },
+                { "type": "player_level", "level": 19 }
+            ]
+        },
+        {
+            "id": "feature:words_of_creation",
+            "title": "Words of Creation",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 20 }
+        }
+    ]
+}

@@ -1,7 +1,6 @@
 {
     "id": "armor:breastplate",
     "name": "Breastplate",
-    "version": "dungeons_and_dragons:5.5e",
     "category": "medium",
     "armor_class": {
         "base": 14,

@@ -1,29 +1,13 @@
 {
     "id": "spell:vampiric_touch",
     "name": "Vampiric Touch",
-    "version": "dungeons_and_dragons:5.5e",
     "level": 3,
-    "casting_time": {
-        "value": 1,
-        "unit": "action"
-    },
-    "range": {
-        "unit": "self"
-    },
-    "components": {
-        "verbal": true,
-        "somatic": true
-    },
-    "duration": {
-        "value": 1,
-        "unit": "minute"
-    },
+    "casting_time": { "value": 1, "unit": "action" },
+    "range": { "unit": "self" },
+    "components": { "verbal": true, "somatic": true },
+    "duration": { "value": 1, "unit": "minute" },
     "concentration": true,
     "ritual": false,
     "school": "necromancy",
-    "classes": [
-        "class:sorcerer",
-        "class:warlock",
-        "class:wizard"
-    ]
+    "classes": ["class:sorcerer", "class:warlock", "class:wizard"]
 }

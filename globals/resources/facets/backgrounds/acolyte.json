@@ -1,0 +1,25 @@
+{
+    "id": "background:acolyte",
+    "name": "Acolyte",
+    "ability_scores": [
+        "ability:charisma",
+        "ability:wisdom",
+        "ability:intelligence"
+    ],
+    "feat": "feat:magic_initiate_cleric",
+    "proficiencies": {
+        "skills": ["skill:insight", "skill:religion"],
+        "tools": ["tools:calligraphers_supplies"]
+    },
+    "starting_equipment": [
+        [
+            "tools:calligraphers_supplies",
+            "equipment:book",
+            "equipment:holy_symbol",
+            { "id": "equipment:parchment", "amount": 10 },
+            "equipment:robe",
+            { "id": "coin:gold_piece", "amount": 8 }
+        ],
+        [{ "id": "coin:gold_piece", "amount": 50 }]
+    ]
+}

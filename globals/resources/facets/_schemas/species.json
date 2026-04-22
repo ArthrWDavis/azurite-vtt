@@ -1,0 +1,122 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "name", "creature_type", "size", "traits"],
+    "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "creature_type": { "$ref": "#/$defs/creature_type" },
+        "size": {
+            "anyOf": [
+                { "$ref": "#/$defs/size" },
+                {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": { "$ref": "#/$defs/size" }
+                }
+            ]
+        },
+        "speed": { "$ref": "#/$defs/speed" },
+        "traits": { "$ref": "#/$defs/traits" }
+    },
+    "$defs": {
+        "id": {
+            "description": "The id of the species.",
+            "examples": [
+                "species:dragonborn",
+                "species:dwarf",
+                "species:elf",
+                "species:gnome",
+                "species:goliath",
+                "species:halfling",
+                "species:human",
+                "species:orc",
+                "species:tiefling"
+            ],
+            "pattern": "^species:[a-z0-9_]+$",
+            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+        },
+        "name": {
+            "description": "The name of the species.",
+            "examples": [
+                "Dragonborn",
+                "Dwarf",
+                "Elf",
+                "Gnome",
+                "Goliath",
+                "Halfling",
+                "Human",
+                "Orc",
+                "Tiefling"
+            ],
+            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+        },
+        "creature_type": {
+            "description": "The creature type of the species.",
+            "examples": [
+                "creature_type:humanoid",
+                "creature_type:monstrosity",
+                "creature_type:undead"
+            ],
+            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+        },
+        "size": {
+            "type": "object",
+            "description": "The size of this species.",
+            "examples": [
+                { "category": "size:medium", "height": { "min": 5, "max": 7 } }
+            ],
+            "properties": {
+                "category": {
+                    "description": "The category of this species.",
+                    "examples": [
+                        "size:tiny",
+                        "size:small",
+                        "size:medium",
+                        "size:large",
+                        "size:huge",
+                        "size:gargantuan"
+                    ],
+                    "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+                },
+                "height": {
+                    "description": "The height of this species in feet.",
+                    "allOf": [
+                        {
+                            "$ref": "./_common/numbers/range.json#/$defs/pos_int_pos_int"
+                        }
+                    ]
+                }
+            }
+        },
+        "speed": {
+            "type": "object",
+            "description": "The speed(s) of this species.",
+            "examples": [{ "walking": 30 }],
+            "properties": {
+                "burrowing": {
+                    "description": "The burrowing speed of this species.",
+                    "$ref": "./_common/numbers/nonnegative_int.json"
+                },
+                "climbing": {
+                    "description": "The climbing speed of this species.",
+                    "$ref": "./_common/numbers/nonnegative_int.json"
+                },
+                "flying": {
+                    "description": "The flying speed of this species.",
+                    "$ref": "./_common/numbers/nonnegative_int.json"
+                },
+                "swimming": {
+                    "description": "The swimming speed of this species.",
+                    "$ref": "./_common/numbers/nonnegative_int.json"
+                },
+                "walking": {
+                    "description": "The walking speed of this species.",
+                    "$ref": "./_common/numbers/nonnegative_int.json"
+                }
+            }
+        },
+        "traits": { "description": "The traits of this species." }
+    }
+}

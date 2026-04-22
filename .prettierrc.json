@@ -1,0 +1,13 @@
+{
+    "bracketSameLine": true,
+    "bracketSpacing": true,
+    "endOfLine": "crlf",
+    "experimentalOperatorPosition": "end",
+    "experimentalTernaries": true,
+    "objectWrap": "collapse",
+    "printWidth": 80,
+    "quoteProps": "preserve",
+    "singleQuote": false,
+    "tabWidth": 4,
+    "useTabs": false
+}

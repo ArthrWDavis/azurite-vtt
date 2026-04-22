@@ -1,22 +1,15 @@
 {
     "id": "feat:grappler",
     "name": "Grappler",
-    "version": "dungeons_and_dragons:5.5e",
     "type": "general",
     "prerequisites": [
         {
             "level": 4,
-            "ability_score": {
-                "ability": "ability:strength",
-                "min": 13
-            }
+            "ability_score": { "ability": "ability:strength", "min": 13 }
         },
         {
             "level": 4,
-            "ability_score": {
-                "ability": "ability:dexterity",
-                "min": 13
-            }
+            "ability_score": { "ability": "ability:dexterity", "min": 13 }
         }
     ],
     "benefits": {

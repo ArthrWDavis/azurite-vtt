@@ -1,13 +1,8 @@
 {
     "id": "feat:defense",
     "name": "Defense",
-    "version": "dungeons_and_dragons:5.5e",
     "type": "fighting_style",
-    "prerequisites": [
-        {
-            "feature": "fighting_style"
-        }
-    ],
+    "prerequisites": [{ "feature": "fighting_style" }],
     "benefits": {
         "defense": {
             "title": "Defense",

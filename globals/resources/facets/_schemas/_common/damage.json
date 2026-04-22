@@ -1,25 +1,18 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "anyOf": [
-        {
-            "$ref": "#/$defs/damage"
-        },
+        { "$ref": "#/$defs/damage" },
         {
             "type": "array",
             "uniqueItems": true,
-            "items": {
-                "$ref": "#/$defs/damage"
-            }
+            "items": { "$ref": "#/$defs/damage" }
         }
     ],
     "$defs": {
         "damage": {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-                "type",
-                "dice"
-            ],
+            "required": ["type", "dice"],
             "properties": {
                 "type": {
                     "description": "The damage type.",
@@ -27,7 +20,7 @@
                 },
                 "dice": {
                     "description": "The damage dice.",
-                    "$ref": "../_common/dice.json"
+                    "$ref": "../_common/strings/dice.json"
                 }
             }
         }

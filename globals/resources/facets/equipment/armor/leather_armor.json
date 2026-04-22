@@ -1,14 +1,10 @@
 {
     "id": "armor:leather_armor",
     "name": "Leather Armor",
-    "version": "dungeons_and_dragons:5.5e",
     "category": "light",
     "armor_class": {
         "base": 11,
-        "bonus": {
-            "type": "ability_modifier",
-            "ability": "ability:dexterity"
-        }
+        "bonus": { "type": "ability_modifier", "ability": "ability:dexterity" }
     },
     "requirements": [],
     "skill_interactions": [],

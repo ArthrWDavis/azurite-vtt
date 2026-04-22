@@ -1,7 +1,6 @@
 {
     "id": "coin:silver_piece",
     "name": "Silver Piece",
-    "version": "dungeons_and_dragons:5.5e",
     "value": 0.1,
     "abbreviation": "SP",
     "weight": 0.02

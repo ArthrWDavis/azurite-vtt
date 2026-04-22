@@ -1,0 +1,413 @@
+{
+    "id": "class:warlock",
+    "name": "Warlock",
+    "core_traits": {
+        "primary_ability": ["ability:charisma"],
+        "hit_dice": "1d6",
+        "saving_throws": ["ability:wisdom", "ability:charisma"],
+        "proficiencies": {
+            "skills": {
+                "max": 2,
+                "options": [
+                    "skill:arcana",
+                    "skill:deception",
+                    "skill:history",
+                    "skill:intimidation",
+                    "skill:investigation",
+                    "skill:nature",
+                    "skill:religion"
+                ]
+            },
+            "weapons": ["weapons:simple"],
+            "tools": [],
+            "armor": ["armor:light_armor"]
+        },
+        "starting_equipment": [
+            [
+                "armor:leather_armor",
+                "weapon:sickle",
+                { "id": "weapon:dagger", "amount": 2 },
+                "item:arcane_focus",
+                "item:book",
+                "equipment:scholars_pack",
+                { "id": "coin:gold_piece", "amount": 15 }
+            ],
+            [{ "id": "coin:gold_piece", "amount": 100 }]
+        ]
+    },
+    "features": [
+        {
+            "id": "feature:proficiency_bonus",
+            "title": "Proficiency Bonus",
+            "description": "TODO",
+            "requirements": {
+                "type": "player_level",
+                "level": [1, 5, 9, 13, 17]
+            },
+            "data": { "bonus": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 } }
+        },
+        {
+            "id": "feature:eldritch_invocations",
+            "title": "Eldritch Invocations",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 },
+            "data": {
+                "invocations": [
+                    {
+                        "id": "eldritch_invocation:agonizing_blast",
+                        "name": "Agonizing Blast",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 2 },
+                        "repeatable": true
+                    },
+                    {
+                        "id": "eldritch_invocation:armor_of_shadows",
+                        "name": "Armor of Shadows",
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "eldritch_invocation:ascendant_step",
+                        "name": "Ascendant Step",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 5 }
+                    },
+                    {
+                        "id": "eldritch_invocation:devils_sight",
+                        "name": "Devil's Sight",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 2 }
+                    },
+                    {
+                        "id": "eldritch_invocation:devouring_blade",
+                        "name": "Devouring Blade",
+                        "description": "TODO",
+                        "requirements": [
+                            { "type": "class_level", "level": 12 },
+                            {
+                                "type": "class_feature",
+                                "feature": "eldritch_invocations",
+                                "id": "eldritch_invocation:thirsting_blade"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "eldritch_invocation:eldritch_mind",
+                        "name": "Eldritch Mind",
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "eldritch_invocation:eldritch_smite",
+                        "name": "Eldritch Smite",
+                        "description": "TODO",
+                        "requirements": [
+                            { "type": "class_level", "level": 5 },
+                            {
+                                "type": "class_feature",
+                                "feature": "eldritch_invocations",
+                                "id": "eldritch_invocation:pact_of_the_blade"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "eldritch_invocation:eldritch_spear",
+                        "name": "Eldritch Spear",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 2 }
+                    },
+                    {
+                        "id": "eldritch_invocation:fiendish_vigor",
+                        "name": "Fiendish Vigor",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 2 }
+                    },
+                    {
+                        "id": "eldritch_invocation:gaze_of_two_minds",
+                        "name": "Gaze of Two Minds",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 5 }
+                    },
+                    {
+                        "id": "eldritch_invocation:gift_of_the_depths",
+                        "name": "Gift of the Depths",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 5 }
+                    },
+                    {
+                        "id": "eldritch_invocation:gift_of_the_protectors",
+                        "name": "Gift of the Protectors",
+                        "description": "TODO",
+                        "requirements": [
+                            { "type": "class_level", "level": 9 },
+                            {
+                                "type": "class_feature",
+                                "feature": "eldritch_invocations",
+                                "id": "eldritch_invocation:pact_of_the_tome"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "eldritch_invocation:investment_of_the_chain_master",
+                        "name": "Investment of the Chain Master",
+                        "description": "TODO",
+                        "requirements": [
+                            { "type": "class_level", "level": 5 },
+                            {
+                                "type": "class_feature",
+                                "feature": "eldritch_invocations",
+                                "id": "eldritch_invocation:pact_of_the_chain"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "eldritch_invocation:lessons_of_the_first_ones",
+                        "name": "Lessons of the First Ones",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 2 }
+                    },
+                    {
+                        "id": "eldritch_invocation:lifedrinker",
+                        "name": "Lifedrinker",
+                        "description": "TODO",
+                        "requirements": [
+                            { "type": "class_level", "level": 9 },
+                            {
+                                "type": "class_feature",
+                                "feature": "eldritch_invocations",
+                                "id": "eldritch_invocation:pact_of_the_blade"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "eldritch_invocation:mask_of_many_faces",
+                        "name": "Mask of Many Faces",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 2 }
+                    },
+                    {
+                        "id": "eldritch_invocation:master_of_myriad_forms",
+                        "name": "Master of Myriad Forms",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 5 }
+                    },
+                    {
+                        "id": "eldritch_invocation:misty_visions",
+                        "name": "Misty Visions",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 2 }
+                    },
+                    {
+                        "id": "eldritch_invocation:one_with_shadows",
+                        "name": "One with Shadows",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 5 }
+                    },
+                    {
+                        "id": "eldritch_invocation:otherworldly_leap",
+                        "name": "Otherworldly Leap",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 2 }
+                    },
+                    {
+                        "id": "eldritch_invocation:pact_of_the_blade",
+                        "name": "Pact of the Blade",
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "eldritch_invocation:pact_of_the_chain",
+                        "name": "Pact of the Chain",
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "eldritch_invocation:pact_of_the_tome",
+                        "name": "Pact of the Tome",
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "eldritch_invocation:repelling_blast",
+                        "name": "Repelling Blast",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 2 }
+                    },
+                    {
+                        "id": "eldritch_invocation:thirsting_blade",
+                        "name": "Thirsting Blade",
+                        "description": "TODO",
+                        "requirements": [
+                            { "type": "class_level", "level": 5 },
+                            {
+                                "type": "class_feature",
+                                "feature": "eldritch_invocations",
+                                "id": "eldritch_invocation:pact_of_the_blade"
+                            }
+                        ]
+                    },
+                    {
+                        "id": "eldritch_invocation:visions_of_distant_realms",
+                        "name": "Visions of Distant Realms",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 9 }
+                    },
+                    {
+                        "id": "eldritch_invocation:whispers_of_the_grave",
+                        "name": "Whispers of the Grave",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 7 }
+                    },
+                    {
+                        "id": "eldritch_invocation:witch_sight",
+                        "name": "Witch Sight",
+                        "description": "TODO",
+                        "requirements": { "type": "class_level", "level": 15 }
+                    }
+                ]
+            }
+        },
+        {
+            "id": "feature:pact_magic",
+            "title": "Pact Magic",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 },
+            "data": {
+                "spell_list": {
+                    "0": [
+                        "spell:chill_touch",
+                        "spell:eldritch_blast",
+                        "spell:mage_hand",
+                        "spell:minor",
+                        "spell:poison_spray",
+                        "spell:prestidigitation",
+                        "spell:true_strike"
+                    ],
+                    "1": [
+                        "spell:bane",
+                        "spell:charm_person",
+                        "spell:comprehend_languages",
+                        "spell:detect_magic",
+                        "spell:expeditious_retreat",
+                        "spell:hellish_rebuke",
+                        "spell:hex",
+                        "spell:hideous_laughter",
+                        "spell:illusory_script",
+                        "spell:protection_from_evil_and_good",
+                        "spell:speak_with_animals",
+                        "spell:unseen_servant"
+                    ],
+                    "2": [
+                        "spell:darkness",
+                        "spell:enthrall",
+                        "spell:hold_person",
+                        "spell:invisibility",
+                        "spell:mind_spike",
+                        "spell:mirror_image",
+                        "spell:misty_step",
+                        "spell:ray_of_enfeeblement",
+                        "spell:spider_climb",
+                        "spell:suggestion"
+                    ],
+                    "3": [
+                        "spell:counterspell",
+                        "spell:dispel_magic",
+                        "spell:fear",
+                        "spell:fly",
+                        "spell:gaseous_form",
+                        "spell:hypnotic_pattern",
+                        "spell:magic_circle",
+                        "spell:major_image",
+                        "spell:remove_curse",
+                        "spell:tongues",
+                        "spell:vampiric_touch"
+                    ],
+                    "4": [
+                        "spell:banishment",
+                        "spell:blight",
+                        "spell:charm_monster",
+                        "spell:dimension_door",
+                        "spell:hallucinatory_terrain"
+                    ],
+                    "5": [
+                        "spell:contact_other_plane",
+                        "spell:dream",
+                        "spell:hold_monster",
+                        "spell:mislead",
+                        "spell:planar_binding",
+                        "spell:scrying",
+                        "spell:teleportation_circle"
+                    ],
+                    "6": [
+                        "spell:circle_of_death",
+                        "spell:create_undead",
+                        "spell:eyebite",
+                        "spell:true_seeing"
+                    ],
+                    "7": [
+                        "spell:etherealness",
+                        "spell:finger_of_death",
+                        "spell:forcecage",
+                        "spell:plane_shift"
+                    ],
+                    "8": [
+                        "spell:befuddlement",
+                        "spell:demiplane",
+                        "spell:dominate_monster",
+                        "spell:glibness",
+                        "spell:power_word_stun"
+                    ],
+                    "9": [
+                        "spell:astral_projection",
+                        "spell:foresight",
+                        "spell:gate",
+                        "spell:imprisonment",
+                        "spell:power_word_kill",
+                        "spell:true_polymorph",
+                        "spell:weird"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "feature:magical_cunning",
+            "title": "Magical Cunning",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:warlock_subclass",
+            "title": "Warlock Subclass",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 3 }
+        },
+        {
+            "id": "feature:ability_score_improvement",
+            "title": "Ability Score Improvement",
+            "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+            "requirements": { "type": "class_level", "level": [4, 8, 12, 16] }
+        },
+        {
+            "id": "feature:contact_patron",
+            "title": "Contact Patron",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 9 }
+        },
+        {
+            "id": "feature:mystic_arcanum",
+            "title": "Mystic Arcanum",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 11 }
+        },
+        {
+            "id": "feature:epic_boon",
+            "title": "Epic Boon",
+            "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+            "requirements": [
+                { "type": "class_level", "level": 19 },
+                { "type": "player_level", "level": 19 }
+            ]
+        },
+        {
+            "id": "feature:eldritch_master",
+            "title": "Eldritch Master",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 20 }
+        }
+    ]
+}

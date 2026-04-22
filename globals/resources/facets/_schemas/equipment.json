@@ -1,0 +1,360 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$ref": "#/$defs/armor",
+    "$defs": {
+        "armor": {
+            "type": "object",
+            "additionalProperties": false,
+            "examples": [
+                {
+                    "id": "armor:padded_armor",
+                    "name": "Padded Armor",
+                    "category": "light",
+                    "armor_class": {
+                        "base": 11,
+                        "bonus": {
+                            "type": "ability_modifier",
+                            "ability": "ability:dexterity"
+                        }
+                    },
+                    "requirements": [],
+                    "skill_interactions": [
+                        {
+                            "skill": "skill:stealth",
+                            "interaction": "interaction:disadvantage"
+                        }
+                    ],
+                    "weight": 8,
+                    "cost": 5
+                },
+                {
+                    "id": "armor:hide_armor",
+                    "name": "Hide Armor",
+                    "category": "medium",
+                    "armor_class": {
+                        "base": 12,
+                        "bonus": {
+                            "type": "ability_modifier",
+                            "ability": "ability:dexterity",
+                            "max_bonus": 2
+                        }
+                    },
+                    "requirements": [],
+                    "skill_interactions": [],
+                    "weight": 12,
+                    "cost": 10
+                },
+                {
+                    "id": "armor:chain_mail",
+                    "name": "Chain Mail",
+                    "category": "heavy",
+                    "armor_class": { "base": 16 },
+                    "requirements": [
+                        {
+                            "type": "ability_score",
+                            "ability": "ability:strength",
+                            "min": 13
+                        }
+                    ],
+                    "skill_interactions": [
+                        {
+                            "skill": "skill:stealth",
+                            "interaction": "interaction:disadvantage"
+                        }
+                    ],
+                    "weight": 40,
+                    "cost": 75
+                }
+            ],
+            "default": {
+                "id": "armor:new_armor",
+                "name": "New Armor",
+                "category": "light",
+                "armor_class": {
+                    "base": 11,
+                    "bonus": {
+                        "type": "ability_modifier",
+                        "ability": "ability:dexterity"
+                    }
+                },
+                "requirements": [],
+                "skill_interactions": [],
+                "weight": 8,
+                "cost": 5
+            },
+            "required": [
+                "id",
+                "name",
+                "category",
+                "armor_class",
+                "weight",
+                "cost"
+            ],
+            "properties": {
+                "id": {
+                    "description": "The id of the armor.",
+                    "default": "armor:new_armor",
+                    "pattern": "^armor:.+$",
+                    "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+                },
+                "name": {
+                    "description": "The name of the armor.",
+                    "type": "string",
+                    "minLength": 1,
+                    "default": "New Armor",
+                    "pattern": "^[a-zA-Z0-9 ]+$"
+                },
+                "category": {
+                    "description": "The category of armor.",
+                    "default": "light",
+                    "enum": ["light", "medium", "heavy"]
+                },
+                "armor_class": {
+                    "description": "The armor class of the armor.",
+                    "type": "object",
+                    "required": ["base"],
+                    "properties": {
+                        "base": {
+                            "description": "The base armor class of the armor.",
+                            "$ref": "./_common/numbers/nonnegative_int.json"
+                        },
+                        "bonus": {
+                            "description": "The bonus armor class of the armor.",
+                            "type": "object",
+                            "required": ["type"],
+                            "properties": {
+                                "type": {
+                                    "description": "The type of bonus to the armor class.",
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "default": "ability_modifier",
+                                    "enum": ["ability_modifier"]
+                                },
+                                "ability": {
+                                    "description": "The ability of the bonus armor class.",
+                                    "default": "ability:dexterity",
+                                    "$ref": "./ability.json#/$defs/id"
+                                },
+                                "max_bonus": {
+                                    "description": "The maximum bonus armor class.",
+                                    "$ref": "./_common/numbers/nonnegative_int.json"
+                                }
+                            }
+                        }
+                    }
+                },
+                "requirements": {
+                    "description": "The requirements needed to don the armor.",
+                    "type": "array",
+                    "items": { "$ref": "./_common/requirements.json" }
+                },
+                "skill_interactions": {
+                    "description": "The skill interactions of the armor.",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["skill", "interaction"],
+                        "properties": {
+                            "skill": {
+                                "description": "The skill of the skill interaction.",
+                                "$ref": "./skill.json#/$defs/id"
+                            },
+                            "interaction": {
+                                "description": "The interaction of the skill interaction.",
+                                "default": "interaction:disadvantage",
+                                "enum": ["interaction:disadvantage"]
+                            }
+                        }
+                    }
+                },
+                "weight": {
+                    "description": "The weight of the armor.",
+                    "$ref": "./_common/numbers/nonnegative_int.json"
+                },
+                "cost": {
+                    "description": "The cost of the armor.",
+                    "$ref": "./_common/numbers/nonnegative_int.json"
+                }
+            }
+        },
+        "weapons": {
+            "type": "object",
+            "additionalProperties": false,
+            "examples": [
+                {
+                    "id": "weapon:simple_melee_weapon",
+                    "name": "Simple Melee Weapon",
+                    "type": "simple",
+                    "damage": {
+                        "type": "damage_type:bludgeoning",
+                        "die": "1d4"
+                    },
+                    "weapon_properties": ["weapon_property:light"],
+                    "weapon_masteries": ["mastery:slow"],
+                    "weight": 2,
+                    "cost": 0.1
+                },
+                {
+                    "id": "weapon:martial_melee_weapon",
+                    "name": "Martial Melee Weapon",
+                    "type": "martial",
+                    "damage": { "type": "damage_type:slashing", "die": "1d8" },
+                    "properties": [
+                        {
+                            "weapon_property": "weapon_property:versatile",
+                            "die": "1d10"
+                        }
+                    ],
+                    "masteries": ["mastery:topple"],
+                    "weight": 4,
+                    "cost": 10
+                }
+            ],
+            "default": {
+                "id": "weapon:new_weapon",
+                "name": "New Weapon",
+                "type": "simple",
+                "damage": { "type": "damage_type:bludgeoning", "die": "1d4" },
+                "properties": [],
+                "masteries": [],
+                "weight": 0,
+                "cost": 0
+            },
+            "required": [
+                "id",
+                "name",
+                "type",
+                "damage",
+                "weapon_properties",
+                "weapon_masteries",
+                "weight",
+                "cost"
+            ],
+            "properties": {
+                "id": {
+                    "default": "weapon:new_weapon",
+                    "pattern": "^weapon:.+$",
+                    "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+                },
+                "name": {
+                    "default": "New Weapon",
+                    "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+                },
+                "type": {
+                    "description": "The type of weapon. Must be one of \"simple\" or \"martial\".",
+                    "default": "simple",
+                    "enum": ["simple", "martial"]
+                },
+                "damage": {
+                    "description": "The damage of the weapon.",
+                    "$ref": "./_common/damage.json"
+                },
+                "weapon_properties": {
+                    "type": "array",
+                    "description": "The weapon properties of the weapon.",
+                    "uniqueItems": true,
+                    "items": {
+                        "description": "The weapon property of the weapon.",
+                        "anyOf": [
+                            { "$ref": "#/$defs/weapon_property" },
+                            {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": ["id"],
+                                "allOf": [
+                                    {
+                                        "if": {
+                                            "properties": {
+                                                "id": {
+                                                    "const": "weapon_property:versatile"
+                                                }
+                                            }
+                                        },
+                                        "then": { "required": ["dice"] },
+                                        "else": {
+                                            "not": { "required": ["dice"] }
+                                        }
+                                    },
+                                    {
+                                        "if": {
+                                            "properties": {
+                                                "id": {
+                                                    "const": "weapon_property:thrown"
+                                                }
+                                            }
+                                        },
+                                        "then": { "required": ["range"] },
+                                        "else": {
+                                            "not": { "required": ["range"] }
+                                        }
+                                    }
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "description": "The weapon property of the weapon.",
+                                        "$ref": "#/$defs/weapon_property"
+                                    },
+                                    "dice": {
+                                        "description": "The weapon property's damage dice.",
+                                        "$ref": "./_common/strings/dice.json"
+                                    },
+                                    "range": {
+                                        "description": "The weapon property's range.",
+                                        "allOf": [
+                                            {
+                                                "$ref": "./_common/numbers/range.json#/$defs/zero_zero"
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                "weapon_mastery": {
+                    "anyOf": [
+                        { "$ref": "#/$defs/weapon_mastery" },
+                        {
+                            "type": "array",
+                            "items": { "$ref": "#/$defs/weapon_mastery" }
+                        }
+                    ]
+                },
+                "weight": { "$ref": "./_common/numbers/nonnegative_int.json" },
+                "cost": { "$ref": "./_common/numbers/nonnegative_int.json" }
+            }
+        },
+        "weapon_mastery": {
+            "description": "The mastery or masteries of the weapon.",
+            "examples": [
+                "weapon_mastery:cleave",
+                "weapon_mastery:graze",
+                "weapon_mastery:nick",
+                "weapon_mastery:push",
+                "weapon_mastery:sap",
+                "weapon_mastery:slow",
+                "weapon_mastery:topple",
+                "weapon_mastery:vex"
+            ],
+            "pattern": "^weapon_mastery:.+$",
+            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+        },
+        "weapon_property": {
+            "description": "The property or properties of the weapon.",
+            "examples": [
+                "weapon_property:ammunition",
+                "weapon_property:finesse",
+                "weapon_property:heavy",
+                "weapon_property:light",
+                "weapon_property:loading",
+                "weapon_property:range",
+                "weapon_property:reach",
+                "weapon_property:thrown",
+                "weapon_property:two_handed",
+                "weapon_property:versatile"
+            ],
+            "pattern": "^weapon_property:.+$",
+            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+        }
+    }
+}

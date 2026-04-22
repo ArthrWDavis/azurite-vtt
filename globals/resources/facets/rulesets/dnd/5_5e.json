@@ -1,0 +1,22 @@
+{
+    "id": "ruleset:dnd5_5e",
+    "name": "Dungeons and Dragons 5.5e",
+    "rules": [
+        {
+            "id": "rule:attack",
+            "formula": "1d20",
+            "against": "@character.armor_class"
+        },
+        { "id": "rule:damage", "formula": "@damage" },
+        {
+            "id": "rule:initiative",
+            "formula": "@character.ability:dex.modifier + 1d20"
+        },
+        { "id": "rule:movement", "formula": "@character.speed:walking" },
+        {
+            "id": "rule:skill_check",
+            "formula": "1d20 + @skill.modifier",
+            "against": "@dc?"
+        }
+    ]
+}

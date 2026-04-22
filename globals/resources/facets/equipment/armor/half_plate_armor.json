@@ -1,7 +1,6 @@
 {
     "id": "armor:scale_mail",
     "name": "Scale Mail",
-    "version": "dungeons_and_dragons:5.5e",
     "category": "medium",
     "armor_class": {
         "base": 15,
@@ -13,10 +12,7 @@
     },
     "requirements": [],
     "skill_interactions": [
-        {
-            "skill": "skill:stealth",
-            "interaction": "interaction:disadvantage"
-        }
+        { "skill": "skill:stealth", "interaction": "interaction:disadvantage" }
     ],
     "weight": 40,
     "cost": 750

@@ -1,0 +1,5 @@
+{
+    "id": "skill:animal_handling",
+    "name": "Animal Handling",
+    "ability": "ability:wisdom"
+}

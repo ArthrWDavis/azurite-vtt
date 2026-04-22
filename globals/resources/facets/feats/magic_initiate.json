@@ -1,7 +1,6 @@
 {
     "id": "feat:magic_initiate",
     "name": "Magic Initiate",
-    "version": "dungeons_and_dragons:5.5e",
     "type": "origin",
     "prerequisites": {},
     "benefits": {

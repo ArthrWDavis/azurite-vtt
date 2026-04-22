@@ -17,13 +17,6 @@
             "default": "New Spell",
             "pattern": "^[a-zA-Z0-9 ']+$"
         },
-        "version": {
-            "description": "The version of the game this spell exists in.",
-            "type": "string",
-            "minLength": 1,
-            "default": "dungeons_and_dragons:5.5e",
-            "pattern": "^.+:.+$"
-        },
         "level": {
             "description": "The level of the spell.",
             "type": "integer",
@@ -37,8 +30,7 @@
             "properties": {
                 "value": {
                     "description": "The value of the casting time.",
-                    "type": "integer",
-                    "minLength": 1
+                    "allOf": [{ "$ref": "./_common/numbers/positive_int.json" }]
                 },
                 "unit": {
                     "description": "The unit of the casting time.",
@@ -64,28 +56,10 @@
             "description": "The range of the spell.",
             "type": "object",
             "additionalProperties": false,
-            "required": [
-                "unit"
-            ],
-            "if": {
-                "properties": {
-                    "unit": {
-                        "pattern": "self|touch"
-                    }
-                }
-            },
-            "then": {
-                "not": {
-                    "required": [
-                        "value"
-                    ]
-                }
-            },
-            "else": {
-                "required": [
-                    "value"
-                ]
-            },
+            "required": ["unit"],
+            "if": { "properties": { "unit": { "pattern": "self|touch" } } },
+            "then": { "not": { "required": ["value"] } },
+            "else": { "required": ["value"] },
             "properties": {
                 "value": {
                     "description": "The value of the range.",
@@ -96,12 +70,7 @@
                     "description": "The unit of the range.",
                     "type": "string",
                     "minLength": 1,
-                    "enum": [
-                        "feet",
-                        "miles",
-                        "self",
-                        "touch"
-                    ]
+                    "enum": ["feet", "miles", "self", "touch"]
                 }
             }
         },
@@ -111,36 +80,26 @@
                 {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": [
-                        "unit",
-                        "value"
-                    ],
+                    "required": ["unit", "value"],
                     "properties": {
                         "value": {
                             "description": "The value of the duration.",
-                            "type": "integer",
-                            "minLength": 1
+                            "allOf": [
+                                {
+                                    "$ref": "./_common/numbers/positive_int.json"
+                                }
+                            ]
                         },
                         "unit": {
                             "description": "The unit of the duration.",
-                            "type": "string",
-                            "minLength": 1,
-                            "enum": [
-                                "hour",
-                                "minute",
-                                "round",
-                                "turn"
-                            ]
+                            "enum": ["hour", "minute", "round", "turn"]
                         }
                     }
                 },
                 {
                     "type": "string",
                     "minLength": 1,
-                    "enum": [
-                        "instantaneous",
-                        "until dispelled"
-                    ]
+                    "enum": ["instantaneous", "until dispelled"]
                 }
             ]
         },
@@ -158,9 +117,14 @@
                     "type": "boolean"
                 },
                 "material": {
-                    "description": "Whether the spell has a material component.",
-                    "type": "string",
-                    "minLength": 1
+                    "anyOf": [
+                        { "$ref": "#/$defs/material_component" },
+                        {
+                            "type": "array",
+                            "uniqueItems": true,
+                            "items": { "$ref": "#/$defs/material_component" }
+                        }
+                    ]
                 }
             }
         },
@@ -204,6 +168,26 @@
                     "class:warlock",
                     "class:wizard"
                 ]
+            }
+        }
+    },
+    "$defs": {
+        "material_component": {
+            "type": "object",
+            "description": "Whether the spell has a material component.",
+            "properties": {
+                "value": {
+                    "description": "The value of the material component.",
+                    "allOf": [{ "$ref": "./_common/numbers/positive_int.json" }]
+                },
+                "material": {
+                    "description": "The ID of the material used.",
+                    "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+                },
+                "consumed": {
+                    "type": "boolean",
+                    "description": "Whether the material is consumed."
+                }
             }
         }
     }

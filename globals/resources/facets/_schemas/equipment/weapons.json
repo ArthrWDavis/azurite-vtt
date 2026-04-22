@@ -6,39 +6,25 @@
         {
             "id": "weapon:simple_melee_weapon",
             "name": "Simple Melee Weapon",
-            "version": "dungeons_and_dragons:5.5e",
             "type": "simple",
-            "damage": {
-                "type": "damage_type:bludgeoning",
-                "die": "1d4"
-            },
-            "weapon_properties": [
-                "weapon_property:light"
-            ],
-            "weapon_masteries": [
-                "mastery:slow"
-            ],
+            "damage": { "type": "damage_type:bludgeoning", "die": "1d4" },
+            "weapon_properties": ["weapon_property:light"],
+            "weapon_masteries": ["mastery:slow"],
             "weight": 2,
             "cost": 0.1
         },
         {
             "id": "weapon:martial_melee_weapon",
             "name": "Martial Melee Weapon",
-            "version": "dungeons_and_dragons:5.5e",
             "type": "martial",
-            "damage": {
-                "type": "damage_type:slashing",
-                "die": "1d8"
-            },
+            "damage": { "type": "damage_type:slashing", "die": "1d8" },
             "properties": [
                 {
                     "weapon_property": "weapon_property:versatile",
                     "die": "1d10"
                 }
             ],
-            "masteries": [
-                "mastery:topple"
-            ],
+            "masteries": ["mastery:topple"],
             "weight": 4,
             "cost": 10
         }
@@ -46,12 +32,8 @@
     "default": {
         "id": "weapon:new_weapon",
         "name": "New Weapon",
-        "version": "dungeons_and_dragons:5.5e",
         "type": "simple",
-        "damage": {
-            "type": "damage_type:bludgeoning",
-            "die": "1d4"
-        },
+        "damage": { "type": "damage_type:bludgeoning", "die": "1d4" },
         "properties": [],
         "masteries": [],
         "weight": 0,
@@ -60,7 +42,6 @@
     "required": [
         "id",
         "name",
-        "version",
         "type",
         "damage",
         "weapon_properties",
@@ -81,21 +62,12 @@
             "default": "New Weapon",
             "pattern": "^[a-zA-Z0-9 ]+$"
         },
-        "version": {
-            "type": "string",
-            "minLength": 1,
-            "default": "dungeons_and_dragons:5.5e",
-            "pattern": "^.+:.+$"
-        },
         "type": {
             "type": "string",
             "description": "The type of weapon. Must be one of \"simple\" or \"martial\".",
             "minLength": 1,
             "default": "simple",
-            "enum": [
-                "simple",
-                "martial"
-            ]
+            "enum": ["simple", "martial"]
         },
         "damage": {
             "description": "The damage of the weapon.",
@@ -108,13 +80,11 @@
             "items": {
                 "description": "The weapon property of the weapon.",
                 "anyOf": [
-                    {
-                        "$ref": "../_common/weapon_property.json"
-                    },
+                    { "$ref": "../_common/weapon_property.json" },
                     {
                         "type": "object",
                         "additionalProperties": false,
-                        "required": [ "id" ],
+                        "required": ["id"],
                         "allOf": [
                             {
                                 "if": {
@@ -124,18 +94,8 @@
                                         }
                                     }
                                 },
-                                "then": {
-                                    "required": [
-                                        "dice"
-                                    ]
-                                },
-                                "else": {
-                                    "not": {
-                                        "required": [
-                                            "dice"
-                                        ]
-                                    }
-                                }
+                                "then": { "required": ["dice"] },
+                                "else": { "not": { "required": ["dice"] } }
                             },
                             {
                                 "if": {
@@ -145,18 +105,8 @@
                                         }
                                     }
                                 },
-                                "then": {
-                                    "required": [
-                                        "range"
-                                    ]
-                                },
-                                "else": {
-                                    "not": {
-                                        "required": [
-                                            "range"
-                                        ]
-                                    }
-                                }
+                                "then": { "required": ["range"] },
+                                "else": { "not": { "required": ["range"] } }
                             }
                         ],
                         "properties": {
@@ -166,7 +116,7 @@
                             },
                             "dice": {
                                 "description": "The weapon property's damage dice.",
-                                "$ref": "../_common/dice.json"
+                                "$ref": "../_common/strings/dice.json"
                             },
                             "range": {
                                 "description": "The weapon property's range.",
@@ -205,13 +155,7 @@
                 ]
             }
         },
-        "weight": {
-            "type": "number",
-            "minimum": 0
-        },
-        "cost": {
-            "type": "number",
-            "minimum": 0
-        }
+        "weight": { "type": "number", "minimum": 0 },
+        "cost": { "type": "number", "minimum": 0 }
     }
 }

@@ -1,0 +1,5 @@
+{
+    "id": "skill:investigation",
+    "name": "Investigation",
+    "ability": "ability:intelligence"
+}

@@ -2,49 +2,322 @@
     "id": "class:druid",
     "name": "Druid",
     "core_traits": {
-        "primary_ability": [
-            "ability:wisdom"
-        ],
-        "hit_dice": "d8",
-        "saving_throws": [
-            "ability:intelligence",
-            "ability:wisdom"
-        ],
+        "primary_ability": ["ability:wisdom"],
+        "hit_dice": "1d8",
+        "saving_throws": ["ability:intelligence", "ability:wisdom"],
         "proficiencies": {
-            "proficiency_bonus": {},
-            "skills": {},
-            "weapons": [],
+            "skills": {
+                "max": 2,
+                "options": [
+                    "skill:animal_handling",
+                    "skill:insight",
+                    "skill:medicine",
+                    "skill:nature",
+                    "skill:perception",
+                    "skill:religion"
+                ]
+            },
+            "weapons": ["weapons:simple"],
             "tools": [],
-            "armor": []
+            "armor": ["armor:light_armor", "armor:shields"]
         },
         "starting_equipment": [
             [
                 "armor:leather_armor",
-                "shield:shield",
+                "armor:shield",
                 "weapon:sickle",
                 "weapon:quarterstaff",
                 {
                     "id": "equipment:explorers_pack",
                     "amount": 1,
-                    "contents": []
+                    "contents": [
+                        "equipment:backpack",
+                        "equipment:bedroll",
+                        "weapon:greataxe",
+                        { "id": "weapon:handaxe", "amount": 4 },
+                        { "id": "equipment:oil", "amount": 2 },
+                        { "id": "equipment:rations", "amount": 10 },
+                        "equipment:rope",
+                        "equipment:tinderbox",
+                        { "id": "equipment:torch", "amount": 10 },
+                        "equipment:waterskin"
+                    ]
                 },
-                {
-                    "id": "equipment:herbalism_kit",
-                    "amount": 1,
-                    "contents": []
-                },
-                {
-                    "id": "coin:gold_piece",
-                    "amount": 9
-                }
+                { "id": "equipment:herbalism_kit", "amount": 1 },
+                { "id": "coin:gold_piece", "amount": 9 }
             ],
-            [
-                {
-                    "id": "coin:gold_piece",
-                    "amount": 50
-                }
-            ]
+            [{ "id": "coin:gold_piece", "amount": 50 }]
         ]
     },
-    "features": true
+    "features": [
+        {
+            "id": "feature:proficiency_bonus",
+            "title": "Proficiency Bonus",
+            "description": "TODO",
+            "requirements": {
+                "type": "player_level",
+                "level": [1, 5, 9, 13, 17]
+            },
+            "data": { "value": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 } }
+        },
+        {
+            "id": "feature:spellcasting",
+            "title": "Spellcasting",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 },
+            "data": {
+                "spell_list": [
+                    {
+                        "level": 0,
+                        "spells": [
+                            "spell:druidcraft",
+                            "spell:elementalism",
+                            "spell:guidance",
+                            "spell:mending",
+                            "spell:message",
+                            "spell:poison_spray",
+                            "spell:produce_flame",
+                            "spell:resistance",
+                            "spell:shillelagh",
+                            "spell:spare_the_dying",
+                            "spell:starry_wisp"
+                        ]
+                    },
+                    {
+                        "level": 1,
+                        "spells": [
+                            "spell:animal_friendship",
+                            "spell:charm_person",
+                            "spell:create_or_destroy_water",
+                            "spell:cure_wounds",
+                            "spell:detect_magic",
+                            "spell:detect_poison_and_disease",
+                            "spell:entangle",
+                            "spell:faerie_fire",
+                            "spell:fog_cloud",
+                            "spell:goodberry",
+                            "spell:healing_word",
+                            "spell:ice_knife",
+                            "spell:jump",
+                            "spell:longstrider",
+                            "spell:protection_from_evil_and_good",
+                            "spell:purify_food_and_drink",
+                            "spell:speak_with_animals",
+                            "spell:thunderwave"
+                        ]
+                    },
+                    {
+                        "level": 2,
+                        "spells": [
+                            "spell:aid",
+                            "spell:animal_messenger",
+                            "spell:augury",
+                            "spell:barkskin",
+                            "spell:continual_flame",
+                            "spell:darkvision",
+                            "spell:enhance_ability",
+                            "spell:enlarge/reduce",
+                            "spell:find_traps",
+                            "spell:flame_blade",
+                            "spell:flaming_sphere",
+                            "spell:gust_of_wind",
+                            "spell:heat_metal",
+                            "spell:hold_person",
+                            "spell:lesser_restoration",
+                            "spell:locate_animals_or_plants",
+                            "spell:locate_object",
+                            "spell:moonbeam",
+                            "spell:pass_without_trace",
+                            "spell:protection_from_poison",
+                            "spell:spike_growth"
+                        ]
+                    },
+                    {
+                        "level": 3,
+                        "spells": [
+                            "spell:call_lightning",
+                            "spell:conjure_animals",
+                            "spell:daylight",
+                            "spell:dispel_magic",
+                            "spell:meld_into_stone",
+                            "spell:plant_growth",
+                            "spell:protection_from_energy",
+                            "spell:revivify_necromancy_m",
+                            "spell:sleet_storm",
+                            "spell:speak_with_plants",
+                            "spell:water_breathing",
+                            "spell:water_walk",
+                            "spell:wind_wall"
+                        ]
+                    },
+                    {
+                        "level": 4,
+                        "spells": [
+                            "spell:blight",
+                            "spell:charm_monster",
+                            "spell:confusion",
+                            "spell:conjure_minor_elementals",
+                            "spell:conjure_woodland_beings",
+                            "spell:control_water",
+                            "spell:divination",
+                            "spell:dominate_beast",
+                            "spell:fire_shield",
+                            "spell:freedom_of_movement",
+                            "spell:giant_insect",
+                            "spell:hallucinatory_terrain",
+                            "spell:ice_storm",
+                            "spell:locate_creature",
+                            "spell:polymorph",
+                            "spell:stone_shape",
+                            "spell:stoneskin",
+                            "spell:wall_of_fire"
+                        ]
+                    },
+                    {
+                        "level": 5,
+                        "spells": [
+                            "spell:antilife_shell",
+                            "spell:awaken",
+                            "spell:commune_with_nature",
+                            "spell:cone_of_cold",
+                            "spell:conjure_elemental",
+                            "spell:contagion",
+                            "spell:geas",
+                            "spell:greater_restoration",
+                            "spell:insect_plague",
+                            "spell:mass_cure_wounds",
+                            "spell:planar_binding",
+                            "spell:reincarnate",
+                            "spell:scrying",
+                            "spell:tree_stride",
+                            "spell:wall_of_stone"
+                        ]
+                    },
+                    {
+                        "level": 6,
+                        "spells": [
+                            "spell:conjure_fey",
+                            "spell:find_the_path",
+                            "spell:flesh_to_stone",
+                            "spell:heal",
+                            "spell:heroes_feast",
+                            "spell:move_earth",
+                            "spell:sunbeam",
+                            "spell:transport_via_plants",
+                            "spell:wall_of_thorns",
+                            "spell:wind_walk"
+                        ]
+                    },
+                    {
+                        "level": 7,
+                        "spells": [
+                            "spell:fire_storm",
+                            "spell:mirage_arcane",
+                            "spell:plane_shift",
+                            "spell:regenerate",
+                            "spell:reverse_gravity",
+                            "spell:symbol"
+                        ]
+                    },
+                    {
+                        "level": 8,
+                        "spells": [
+                            "spell:animal_shapes",
+                            "spell:antipathy/sympathy",
+                            "spell:befuddlement",
+                            "spell:control_weather",
+                            "spell:earthquake",
+                            "spell:incendiary_cloud",
+                            "spell:sunburst",
+                            "spell:tsunami"
+                        ]
+                    },
+                    {
+                        "level": 9,
+                        "spells": [
+                            "spell:foresight",
+                            "spell:shapechange",
+                            "spell:storm_of_vengeance",
+                            "spell:true_resurrection"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "feature:druidic",
+            "title": "Druidic",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:primal_order",
+            "title": "Primal Order",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:wild_shape",
+            "title": "Wild Shape",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:wild_companion",
+            "title": "Wild Companion",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:druid_subclass",
+            "title": "Druid Subclass",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 3 }
+        },
+        {
+            "id": "feature:ability_score_improvement",
+            "title": "Ability Score Improvement",
+            "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+            "requirements": { "type": "class_level", "level": [4, 8, 12, 16] }
+        },
+        {
+            "id": "feature:wild_resurgence",
+            "title": "Wild Resurgence",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 5 }
+        },
+        {
+            "id": "feature:elemental_fury",
+            "title": "Elemental Fury",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 7 }
+        },
+        {
+            "id": "feature:improved_elemental_fury",
+            "title": "Improved Elemental Fury",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 15 }
+        },
+        {
+            "id": "feature:beast_spells",
+            "title": "Beast Spells",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 18 }
+        },
+        {
+            "id": "feature:epic_boon",
+            "title": "Epic Boon",
+            "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+            "requirements": [
+                { "type": "class_level", "level": 19 },
+                { "type": "player_level", "level": 19 }
+            ]
+        },
+        {
+            "id": "feature:archdruid",
+            "title": "Archdruid",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 20 }
+        }
+    ]
 }

@@ -1,7 +1,6 @@
 {
     "id": "coin:gold_piece",
     "name": "Gold Piece",
-    "version": "dungeons_and_dragons:5.5e",
     "value": 1,
     "abbreviation": "GP",
     "weight": 0.02

@@ -1,0 +1,36 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" }
+    },
+    "$defs": {
+        "id": {
+            "examples": [
+                "ability:strength",
+                "ability:dexterity",
+                "ability:constitution",
+                "ability:intelligence",
+                "ability:wisdom",
+                "ability:charisma"
+            ],
+            "default": "ability:strength",
+            "pattern": "^ability:[a-z0-9_]+$",
+            "allOf": [{ "$ref": "../_common/strings/namespace.json" }]
+        },
+        "name": {
+            "examples": [
+                "Strength",
+                "Dexterity",
+                "Constitution",
+                "Intelligence",
+                "Wisdom",
+                "Charisma"
+            ],
+            "default": "Strength",
+            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+        }
+    }
+}

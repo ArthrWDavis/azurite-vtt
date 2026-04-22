@@ -1,0 +1,366 @@
+{
+    "id": "class:new_class",
+    "name": "New Class",
+    "core_traits": {
+        "primary_ability": ["ability:charisma"],
+        "hit_dice": "1d6",
+        "saving_throws": ["ability:constitution", "ability:charisma"],
+        "proficiencies": {
+            "skills": {
+                "max": 2,
+                "options": [
+                    "skill:arcana",
+                    "skill:deception",
+                    "skill:insight",
+                    "skill:intimidation",
+                    "skill:persuasion",
+                    "skill:religion"
+                ]
+            },
+            "weapons": ["weapons:simple"],
+            "tools": [],
+            "armor": []
+        },
+        "starting_equipment": [
+            [
+                "weapon:spear",
+                { "id": "weapon:dagger", "amount": 2 },
+                "equipment:arcane_focus",
+                "equipment:dungeoneers_pack",
+                { "id": "coin:gold_piece", "amount": 28 }
+            ],
+            [{ "id": "coin:gold_piece", "amount": 50 }]
+        ]
+    },
+    "features": [
+        {
+            "id": "feature:proficiency_bonus",
+            "title": "Proficiency Bonus",
+            "description": "TODO",
+            "requirements": {
+                "type": "player_level",
+                "level": [1, 5, 9, 13, 17]
+            },
+            "data": { "value": { "1": 2, "5": 3, "9": 4, "13": 5, "17": 6 } }
+        },
+        {
+            "id": "feature:spellcasting",
+            "title": "Spellcasting",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 },
+            "data": {
+                "spell_list": [
+                    {
+                        "level": 0,
+                        "spells": [
+                            "spell:acid_splash",
+                            "spell:chill_touch",
+                            "spell:dancing_lights",
+                            "spell:elementalism",
+                            "spell:fire_bolt",
+                            "spell:light",
+                            "spell:mage_hand",
+                            "spell:mending",
+                            "spell:message",
+                            "spell:minor",
+                            "spell:poison_spray",
+                            "spell:prestidigitation",
+                            "spell:ray_of_frost",
+                            "spell:shocking_grasp",
+                            "spell:sorcerous_burst",
+                            "spell:true_strike"
+                        ]
+                    },
+                    {
+                        "level": 1,
+                        "spells": [
+                            "spell:burning_hands",
+                            "spell:charm_person",
+                            "spell:chromatic_orb",
+                            "spell:color_spray",
+                            "spell:comprehend_languages",
+                            "spell:detect_magic",
+                            "spell:disguise_self",
+                            "spell:expeditious_retreat",
+                            "spell:false_life",
+                            "spell:feather_fall",
+                            "spell:fog_cloud",
+                            "spell:grease",
+                            "spell:ice_knife",
+                            "spell:jump",
+                            "spell:mage_armor",
+                            "spell:magic_missile",
+                            "spell:ray_of_sickness",
+                            "spell:shield",
+                            "spell:silent_image",
+                            "spell:sleep",
+                            "spell:thunderwave"
+                        ]
+                    },
+                    {
+                        "level": 2,
+                        "spells": [
+                            "spell:alter_self",
+                            "spell:blindness/deafness",
+                            "spell:blur",
+                            "spell:darkness",
+                            "spell:darkvision",
+                            "spell:detect_thoughts",
+                            "spell:dragon’s_breath",
+                            "spell:enhance_ability",
+                            "spell:enlarge/reduce",
+                            "spell:flame_blade",
+                            "spell:flaming_sphere",
+                            "spell:gust_of_wind",
+                            "spell:hold_person",
+                            "spell:invisibility",
+                            "spell:knock",
+                            "spell:levitate",
+                            "spell:magic_weapon",
+                            "spell:mirror_image",
+                            "spell:misty_step",
+                            "spell:scorching_ray",
+                            "spell:see_invisibility",
+                            "spell:shatter",
+                            "spell:spider_climb",
+                            "spell:suggestion",
+                            "spell:web"
+                        ]
+                    },
+                    {
+                        "level": 3,
+                        "spells": [
+                            "spell:blink",
+                            "spell:clairvoyance",
+                            "spell:counterspell",
+                            "spell:daylight",
+                            "spell:dispel_magic",
+                            "spell:fear",
+                            "spell:fireball",
+                            "spell:fly",
+                            "spell:gaseous_form",
+                            "spell:haste",
+                            "spell:hypnotic_pattern",
+                            "spell:lightning_bolt",
+                            "spell:major_image",
+                            "spell:protection_from_energy",
+                            "spell:sleet_storm",
+                            "spell:slow",
+                            "spell:stinking_cloud",
+                            "spell:tongues",
+                            "spell:vampiric_touch",
+                            "spell:water_breathing",
+                            "spell:water_walk"
+                        ]
+                    },
+                    {
+                        "level": 4,
+                        "spells": [
+                            "spell:banishment",
+                            "spell:blight",
+                            "spell:charm_monster",
+                            "spell:confusion",
+                            "spell:dimension_door",
+                            "spell:dominate_beast",
+                            "spell:fire_shield",
+                            "spell:greater_invisibility",
+                            "spell:ice_storm",
+                            "spell:polymorph",
+                            "spell:stoneskin",
+                            "spell:vitriolic_sphere",
+                            "spell:wall_of_fire"
+                        ]
+                    },
+                    {
+                        "level": 5,
+                        "spells": [
+                            "spell:animate_objects",
+                            "spell:arcane_hand",
+                            "spell:cloudkill",
+                            "spell:cone_of_cold",
+                            "spell:creation",
+                            "spell:dominate_person",
+                            "spell:hold_monster",
+                            "spell:insect_plague",
+                            "spell:seeming",
+                            "spell:telekinesis",
+                            "spell:teleportation_circle",
+                            "spell:wall_of_stone"
+                        ]
+                    },
+                    {
+                        "level": 6,
+                        "spells": [
+                            "spell:chain_lightning",
+                            "spell:circle_of_death",
+                            "spell:disintegrate",
+                            "spell:eyebite",
+                            "spell:flesh_to_stone",
+                            "spell:freezing_sphere",
+                            "spell:globe_of_invulnerability",
+                            "spell:mass_suggestion",
+                            "spell:move_earth",
+                            "spell:sunbeam",
+                            "spell:true_seeing"
+                        ]
+                    },
+                    {
+                        "level": 7,
+                        "spells": [
+                            "spell:delayed_blast_fireball",
+                            "spell:etherealness",
+                            "spell:finger_of_death",
+                            "spell:fire_storm",
+                            "spell:plane_shift",
+                            "spell:prismatic_spray",
+                            "spell:reverse_gravity",
+                            "spell:teleport"
+                        ]
+                    },
+                    {
+                        "level": 8,
+                        "spells": [
+                            "spell:demiplane",
+                            "spell:dominate_monster",
+                            "spell:earthquake",
+                            "spell:incendiary_cloud",
+                            "spell:power_word_stun",
+                            "spell:sunburst"
+                        ]
+                    },
+                    {
+                        "level": 9,
+                        "spells": [
+                            "spell:gate",
+                            "spell:meteor_swarm",
+                            "spell:power_word_kill",
+                            "spell:time_stop",
+                            "spell:wish"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "id": "feature:innate_sorcery",
+            "title": "Innate Sorcery",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 1 }
+        },
+        {
+            "id": "feature:font_of_magic",
+            "title": "Font of Magic",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:metamagic",
+            "title": "Metamagic",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 },
+            "data": {
+                "metamagic_options": [
+                    {
+                        "id": "metamagic:careful_spell",
+                        "name": "Careful Spell",
+                        "cost": 1,
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "metamagic:distant_spell",
+                        "name": "Distant Spell",
+                        "cost": 1,
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "metamagic:empowered_spell",
+                        "name": "Empowered Spell",
+                        "cost": 1,
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "metamagic:extended_spell",
+                        "name": "Extended Spell",
+                        "cost": 1,
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "metamagic:heightened_spell",
+                        "name": "Heightened Spell",
+                        "cost": 1,
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "metamagic:quickened_spell",
+                        "name": "Quickened Spell",
+                        "cost": 1,
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "metamagic:seeking_spell",
+                        "name": "Seeking Spell",
+                        "cost": 1,
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "metamagic:subtle_spell",
+                        "name": "Subtle Spell",
+                        "cost": 1,
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "metamagic:transmuted_spell",
+                        "name": "Transmuted Spell",
+                        "cost": 1,
+                        "description": "TODO"
+                    },
+                    {
+                        "id": "metamagic:twinned_spell",
+                        "name": "Twinned Spell",
+                        "cost": 1,
+                        "description": "TODO"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "feature:sorcerer_subclass",
+            "title": "Sorcerer Subclass",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 2 }
+        },
+        {
+            "id": "feature:ability_score_improvement",
+            "title": "Ability Score Improvement",
+            "description": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can't increase an ability score above 20.",
+            "requirements": { "type": "class_level", "level": [4, 8, 12, 16] }
+        },
+        {
+            "id": "feature:sorcerous_restoration",
+            "title": "Sorcerous Restoration",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 5 }
+        },
+        {
+            "id": "feature:sorcery_incarnate",
+            "title": "Sorcery Incarnate",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 7 }
+        },
+        {
+            "id": "feature:epic_boon",
+            "title": "Epic Boon",
+            "description": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+            "requirements": [
+                { "type": "class_level", "level": 19 },
+                { "type": "player_level", "level": 19 }
+            ]
+        },
+        {
+            "id": "feature:arcane_apotheosis",
+            "title": "Arcane Apotheosis",
+            "description": "TODO",
+            "requirements": { "type": "class_level", "level": 20 }
+        }
+    ]
+}

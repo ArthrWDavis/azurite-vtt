@@ -5,57 +5,15 @@
     "default": {
         "id": "feat:new_feat",
         "name": "New Feat",
-        "version": "dungeons_and_dragons:5.5e",
         "type": "general",
-        "prerequisites": [
-            {
-                "level": 4
-            }
-        ],
+        "prerequisites": [{ "level": 4 }],
         "benefits": {}
     },
-    "required": [
-        "id",
-        "name",
-        "version",
-        "type",
-        "prerequisites",
-        "benefits"
-    ],
+    "required": ["id", "name", "type", "prerequisites", "benefits"],
     "properties": {
-        "id": {
-            "description": "The id of the feat.",
-            "type": "string",
-            "minLength": 1,
-            "default": "feat:new_feat",
-            "pattern": "^feat:.+$"
-        },
-        "name": {
-            "description": "The name of the feat.",
-            "type": "string",
-            "minLength": 1,
-            "default": "New Feat",
-            "pattern": "^[a-zA-Z0-9 ']+$"
-        },
-        "version": {
-            "description": "The version of the game this feat exists in.",
-            "type": "string",
-            "minLength": 1,
-            "default": "dungeons_and_dragons:5.5e",
-            "pattern": "^.+:.+$"
-        },
-        "type": {
-            "description": "The type of feat.",
-            "type": "string",
-            "minLength": 1,
-            "default": "general",
-            "enum": [
-                "general",
-                "origin",
-                "fighting_style",
-                "epic_boon"
-            ]
-        },
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "feat_type": { "$ref": "#/$defs/feat_type" },
         "prerequisites": {
             "type": "array",
             "uniqueItems": true,
@@ -98,9 +56,7 @@
                                 "type": "string",
                                 "minLength": 1,
                                 "anyOf": [
-                                    {
-                                        "pattern": "^ability:.+$"
-                                    },
+                                    { "pattern": "^ability:.+$" },
                                     {
                                         "enum": [
                                             "ability:strength",
@@ -134,10 +90,7 @@
             "patternProperties": {
                 ".*": {
                     "type": "object",
-                    "required": [
-                        "title",
-                        "description"
-                    ],
+                    "required": ["title", "description"],
                     "properties": {
                         "title": {
                             "description": "The title of the benefit.",
@@ -152,6 +105,25 @@
                     }
                 }
             }
+        }
+    },
+    "$defs": {
+        "id": {
+            "description": "The id of the feat.",
+            "default": "feat:new_feat",
+            "pattern": "^feat:.+$",
+            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+        },
+        "name": {
+            "description": "The name of the feat.",
+            "default": "New Feat",
+            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+        },
+        "feat_type": {
+            "description": "The type of feat.",
+            "default": "general",
+            "enum": ["general", "origin", "fighting_style", "epic_boon"],
+            "allOf": [{ "$ref": "./_common/strings/snake_case.json" }]
         }
     }
 }

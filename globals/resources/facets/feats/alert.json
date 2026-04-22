@@ -1,7 +1,6 @@
 {
     "id": "feat:alert",
     "name": "Alert",
-    "version": "dungeons_and_dragons:5.5e",
     "type": "origin",
     "prerequisites": {},
     "benefits": {

@@ -1,21 +1,14 @@
 {
     "id": "armor:padded_armor",
     "name": "Padded Armor",
-    "version": "dungeons_and_dragons:5.5e",
     "category": "light",
     "armor_class": {
         "base": 11,
-        "bonus": {
-            "type": "ability_modifier",
-            "ability": "ability:dexterity"
-        }
+        "bonus": { "type": "ability_modifier", "ability": "ability:dexterity" }
     },
     "requirements": [],
     "skill_interactions": [
-        {
-            "skill": "skill:stealth",
-            "interaction": "interaction:disadvantage"
-        }
+        { "skill": "skill:stealth", "interaction": "interaction:disadvantage" }
     ],
     "weight": 8,
     "cost": 5
