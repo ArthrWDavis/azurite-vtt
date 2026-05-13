@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bkqo2qjeel3w"]
+
+[ext_resource type="PackedScene" uid="uid://u7tlxuafjmqf" path="res://scenes/widgets/2d_token.tscn" id="1_a7r6y"]
+[ext_resource type="PackedScene" uid="uid://goqxsu1dem3n" path="res://scenes/widgets/3d_trackpad.tscn" id="1_kp7cy"]
+[ext_resource type="Shader" uid="uid://6epmw8oshpad" path="res://assets/shaders/SpriteShader.gdshader" id="2_ms1mx"]
+[ext_resource type="Texture2D" uid="uid://myrnmk2psn4i" path="res://assets/textures/brebus.png" id="3_rexpn"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rexpn"]
+subdivide_width = 1
+subdivide_depth = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kp7cy"]
+render_priority = 0
+shader = ExtResource("2_ms1mx")
+shader_parameter/sprite = ExtResource("3_rexpn")
+
+[sub_resource type="Environment" id="Environment_errlg"]
+background_mode = 1
+background_color = Color(0.06136909, 0.0613691, 0.06136909, 1)
+
+[node name="Test" type="Node3D" unique_id=264831431]
+
+[node name="3dTrackpad" parent="." unique_id=1504962882 instance=ExtResource("1_kp7cy")]
+
+[node name="User" type="Node3D" parent="." unique_id=1867200143]
+
+[node name="Camera3D" type="Camera3D" parent="User" unique_id=1809570278]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)
+projection = 1
+size = 20.0
+
+[node name="Env" type="Node3D" parent="." unique_id=85966788]
+
+[node name="Map" type="MeshInstance3D" parent="Env" unique_id=1288033431]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("PlaneMesh_rexpn")
+surface_material_override/0 = SubResource("ShaderMaterial_kp7cy")
+
+[node name="Tokens" type="Node3D" parent="Env" unique_id=1827202489]
+
+[node name="2D Token" parent="Env/Tokens" unique_id=1753538114 instance=ExtResource("1_a7r6y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -7)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1737123905]
+environment = SubResource("Environment_errlg")
+
+[node name="Skylight" type="DirectionalLight3D" parent="." unique_id=486776765]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+sky_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=808322054]

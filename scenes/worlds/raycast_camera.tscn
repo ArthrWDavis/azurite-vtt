@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dj3oqwfg8rpu2"]
+
+[ext_resource type="Script" uid="uid://wfyqbteysc4j" path="res://scenes/worlds/raycast_camera.gd" id="1_doghe"]
+
+[node name="RaycastCamera" type="Camera3D" unique_id=2061123642]
+projection = 1
+size = 20.0
+script = ExtResource("1_doghe")
+
+[node name="MouseCast" type="RayCast3D" parent="." unique_id=929720181]
+target_position = Vector3(0, 0, 1)
+debug_shape_custom_color = Color(1, 0, 0, 1)

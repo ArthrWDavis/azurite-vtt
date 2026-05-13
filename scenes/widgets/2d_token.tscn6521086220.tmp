@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://u7tlxuafjmqf"]
+
+[ext_resource type="Script" uid="uid://dnlbnnau8f5ue" path="res://scenes/widgets/2d_token.gd" id="1_0iq48"]
+[ext_resource type="Shader" uid="uid://6epmw8oshpad" path="res://assets/shaders/SpriteShader.gdshader" id="2_0iq48"]
+[ext_resource type="Texture2D" uid="uid://dw72xbamw5nsr" path="res://assets/textures/Tudyris(3).jpg" id="3_0pcg2"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qyes5"]
+height = 0.20000002
+radius = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0pcg2"]
+render_priority = 0
+shader = ExtResource("2_0iq48")
+shader_parameter/sprite = ExtResource("3_0pcg2")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cuchb"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0iq48"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:scale")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[node name="2D Token" type="Node3D" unique_id=1753538114 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_0iq48")
+texture = ExtResource("3_0pcg2")
+sprite = NodePath("Sprite")
+
+[node name="Selection" type="Area3D" parent="." unique_id=1694774758]
+
+[node name="Collider" type="CollisionShape3D" parent="Selection" unique_id=1727426721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10000004, 0)
+shape = SubResource("CylinderShape3D_qyes5")
+
+[node name="Sprite" type="MeshInstance3D" parent="." unique_id=60969497]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_0pcg2")
+mesh = SubResource("PlaneMesh_cuchb")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2054633649]
+replication_config = SubResource("SceneReplicationConfig_0iq48")
+
+[connection signal="input_event" from="Selection" to="." method="_on_selection_input_event"]

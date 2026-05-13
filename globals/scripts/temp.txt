@@ -1,0 +1,1 @@
+Global scripts (classes, autoloads, persistents, etc.)
