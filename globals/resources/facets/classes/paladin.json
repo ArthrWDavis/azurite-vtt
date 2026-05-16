@@ -1,6 +1,6 @@
 {
-    "id": "class:new_class",
-    "name": "New Class",
+    "id": "class:paladin",
+    "name": "Paladin",
     "core_traits": {
         "primary_ability": ["ability:strength", "ability:charisma"],
         "hit_dice": "1d10",

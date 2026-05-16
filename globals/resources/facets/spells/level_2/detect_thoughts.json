@@ -1,6 +1,6 @@
 {
-    "id": "spell:charm_person",
-    "name": "Charm Person",
+    "id": "spell:detect_thoughts",
+    "name": "Detect Thoughts",
     "level": 2,
     "casting_time": { "value": 1, "unit": "action" },
     "range": { "unit": "self" },

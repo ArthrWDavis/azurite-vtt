@@ -1,6 +1,6 @@
 {
-    "id": "class:new_class",
-    "name": "New Class",
+    "id": "class:ranger",
+    "name": "Ranger",
     "core_traits": {
         "primary_ability": ["ability:dexterity", "ability:wisdom"],
         "hit_dice": "1d10",

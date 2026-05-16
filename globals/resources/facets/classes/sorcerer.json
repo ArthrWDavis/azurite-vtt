@@ -1,6 +1,6 @@
 {
-    "id": "class:new_class",
-    "name": "New Class",
+    "id": "class:sorcerer",
+    "name": "Sorcerer",
     "core_traits": {
         "primary_ability": ["ability:charisma"],
         "hit_dice": "1d6",

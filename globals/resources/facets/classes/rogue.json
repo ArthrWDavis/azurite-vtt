@@ -1,6 +1,6 @@
 {
-    "id": "class:new_class",
-    "name": "New Class",
+    "id": "class:rogue",
+    "name": "Rogue",
     "core_traits": {
         "primary_ability": ["ability:dexterity"],
         "hit_dice": "1d8",
