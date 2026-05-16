@@ -38,9 +38,7 @@ func _on_input_event(_camera: Node, event: InputEvent, event_position: Vector3, 
 	
 	if event is InputEventMouseMotion:
 		# Broadcast Mouse Motion
-		print("Mouse is at: ", event_position)
 		mouse.emit(event_position)
 	elif event.is_action_pressed("left_click"):
 		# Broadcast Left Click
-		print("Clicked Trackpad")
 		clicked.emit()

@@ -1,4 +1,5 @@
 # Authored by Dawn2Dusk
+# Deprecated (never finished, different solution found)
 
 extends Camera3D
 

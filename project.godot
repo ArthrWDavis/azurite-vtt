@@ -18,6 +18,11 @@ config/custom_user_dir_name="AzuriteVTT"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SaveSystem="*uid://vpwq41bfetw3"
+Lobby="*uid://clxnx40udut45"
+
 [display]
 
 window/size/viewport_width=1920
