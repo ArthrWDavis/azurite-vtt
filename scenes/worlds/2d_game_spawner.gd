@@ -21,5 +21,6 @@ func spawn_player(id: int) -> void:
 	var auto_token: Node = token_2d.instantiate()
 	auto_token.player_owner = id
 	auto_token.position = Vector3(randf_range(-10,10), 0.6, randf_range(-10,10))
+	auto_token.name = str(id)
 	
-	get_node(spawn_path).call_deferred("add_child", auto_token)
+	get_node(spawn_path).call_deferred("add_child", auto_token, true)
