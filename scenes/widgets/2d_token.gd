@@ -6,6 +6,10 @@ extends Token
 @export var sprite: MeshInstance3D
 @export var trackpad: Trackpad
 
+
+#func _enter_tree() -> void:
+	#set_multiplayer_authority(player_owner)
+
 func _init() -> void:
 	if texture and sprite:
 		sprite.material_override.set_shader_parameter("sprite", texture)
@@ -14,7 +18,6 @@ func _ready() -> void:
 	#print(player_owner)
 	trackpad = get_tree().get_first_node_in_group("Trackpad")
 	position.y = 0.6
-	set_multiplayer_authority(player_owner)
 	print(get_multiplayer_authority())
 	
 
