@@ -36,6 +36,12 @@ func _ready():
 	player_info.name = SaveSystem.player_data.get("username")
 
 
+func forward_port(port = PORT):
+	if !upnp:
+		thread = Thread.new()
+		thread.start(_upnp_setup.bind(port))
+
+
 func _upnp_setup(server_port):
 	upnp = UPNP.new()
 	var err = upnp.discover()
