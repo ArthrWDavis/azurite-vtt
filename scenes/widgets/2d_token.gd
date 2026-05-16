@@ -11,10 +11,11 @@ func _init() -> void:
 		sprite.material_override.set_shader_parameter("sprite", texture)
 
 func _ready() -> void:
-	print(player_owner)
+	#print(player_owner)
 	trackpad = get_tree().get_first_node_in_group("Trackpad")
 	position.y = 0.6
 	set_multiplayer_authority(player_owner)
+	print(get_multiplayer_authority())
 	
 
 @warning_ignore("unused_parameter")
@@ -22,7 +23,9 @@ func _on_selection_input_event(camera: Node, event: InputEvent, event_position: 
 	# Determine which mouse button was clicked.
 	if Input.is_action_just_pressed("left_click"):
 		print("Token Left Clicked")
-		if !is_multiplayer_authority(): return
+		#if !is_multiplayer_authority(): 
+			#print("Is not the owner")
+			#return
 		# Toggle whether the token is moving
 		if moving:
 			# Disables movement, and removes from trackpad listener list
