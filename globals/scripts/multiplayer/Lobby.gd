@@ -1,3 +1,4 @@
+# Authored by Dawn2Dusk
 extends Node
 
 # Autoload named Lobby
@@ -5,6 +6,7 @@ extends Node
 # These signals can be connected to by a UI lobby scene or the game scene.
 signal player_connected(peer_id, player_info)
 signal player_disconnected(peer_id)
+signal player_spawned(peer_id)
 signal server_disconnected
 signal upnp_completed(error)
 
@@ -139,3 +141,7 @@ func _on_server_disconnected():
 	remove_multiplayer_peer()
 	players.clear()
 	server_disconnected.emit()
+
+
+func _enter_tree() -> void:
+	player_spawned.emit(multiplayer.get_unique_id())

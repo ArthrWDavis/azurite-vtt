@@ -1,3 +1,4 @@
+# Authored by Dawn2Dusk
 extends Node
 
 @export var game_scene: String = "res://scenes/worlds/game.tscn"
