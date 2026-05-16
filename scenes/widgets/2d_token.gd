@@ -11,6 +11,7 @@ func _init() -> void:
 		sprite.material_override.set_shader_parameter("sprite", texture)
 
 func _ready() -> void:
+	print(player_owner)
 	trackpad = get_tree().get_first_node_in_group("Trackpad")
 	position.y = 0.6
 	set_multiplayer_authority(player_owner)

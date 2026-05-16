@@ -3,8 +3,8 @@
 extends Node3D
 class_name Token
 
+@export var player_owner: int
 var moving: bool = false
-var player_owner
 
 func _ready() -> void:
 	pass
