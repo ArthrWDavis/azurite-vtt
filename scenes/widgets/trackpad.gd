@@ -1,7 +1,5 @@
 # Authored by Dawn2Dusk
-
-extends Node3D
-class_name Trackpad
+class_name Trackpad extends Node3D
 
 signal mouse(position: Vector3)
 signal clicked

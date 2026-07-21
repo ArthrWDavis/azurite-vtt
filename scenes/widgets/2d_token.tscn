@@ -24,13 +24,13 @@ properties/0/spawn = true
 properties/0/replication_mode = 1
 properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
-properties/1/replication_mode = 1
+properties/1/replication_mode = 2
 properties/2/path = NodePath(".:scale")
 properties/2/spawn = true
-properties/2/replication_mode = 1
+properties/2/replication_mode = 2
 properties/3/path = NodePath(".:player_owner")
 properties/3/spawn = true
-properties/3/replication_mode = 1
+properties/3/replication_mode = 2
 
 [node name="2D Token" type="Node3D" unique_id=1753538114 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_0iq48")
@@ -52,3 +52,5 @@ mesh = SubResource("PlaneMesh_cuchb")
 replication_config = SubResource("SceneReplicationConfig_0iq48")
 
 [connection signal="input_event" from="Selection" to="." method="_on_selection_input_event"]
+[connection signal="synchronized" from="MultiplayerSynchronizer" to="." method="_on_multiplayer_synchronizer_synchronized"]
+[connection signal="tree_entered" from="MultiplayerSynchronizer" to="." method="_on_multiplayer_synchronizer_tree_entered"]

@@ -144,4 +144,5 @@ func _on_server_disconnected():
 
 
 func _enter_tree() -> void:
+	print("Player entered tree")
 	player_spawned.emit(multiplayer.get_unique_id())
