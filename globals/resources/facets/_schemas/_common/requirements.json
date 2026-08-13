@@ -56,16 +56,16 @@
                 },
                 "min": {
                     "description": "The minimum value of the requirement.",
-                    "$ref": "../_common/numbers/nonnegative_int.json"
+                    "$ref": "../_common/_numbers.json#/$defs/nonnegative_int"
                 },
                 "level": {
                     "description": "The level of the requirement.",
                     "anyOf": [
-                        { "$ref": "../_common/numbers/positive_int.json" },
+                        { "$ref": "../_common/_numbers.json#/$defs/positive_int" },
                         {
                             "type": "array",
                             "items": {
-                                "$ref": "../_common/numbers/positive_int.json"
+                                "$ref": "../_common/_numbers.json#/$defs/positive_int"
                             }
                         }
                     ]

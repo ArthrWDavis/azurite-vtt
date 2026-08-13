@@ -44,7 +44,7 @@ func load_facets(base_path: String = "res://globals/resources/facets/") -> void:
 
 ## Gets a facet from the [member FacetLoader.facets] dictionary.
 func get_facet(type: String, id: String) -> FacetResource:
-    # If the type or ID si empty, inform and return empty Facet
+    # If the type or ID is empty, inform and return empty Facet
     if type.is_empty() or id.is_empty():
         print("type or id is empty")
 
@@ -52,6 +52,7 @@ func get_facet(type: String, id: String) -> FacetResource:
     if facets.has(type) and facets[type].has(id):
         return facets[type][id]
 
+    push_error("Failed to find facet of type %s with id %s" % [type, id])
     return FacetResource.new()
 
 ## Gets all facets of a type from the [member FacetLoader.facets] dictionary.

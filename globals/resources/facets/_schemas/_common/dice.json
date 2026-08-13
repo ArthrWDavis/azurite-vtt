@@ -1,5 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "string",
+    "minLength": 1,
     "anyOf": [
         { "$ref": "#/$defs/dice" },
         { "type": "array", "items": { "$ref": "#/$defs/dice" } }
@@ -8,25 +10,32 @@
         "dice": {
             "anyOf": [
                 {
-                    "type": "string",
                     "description": "The dice to roll. Must be in the format `NdS`, where `N` is the number of dice and `S` is the number of sides.",
-                    "minLength": 1,
                     "examples": ["1d4", "1d6", "1d8", "1d10", "1d12", "1d20"],
                     "default": "1d4",
                     "pattern": "^\\d+d\\d+$"
                 },
                 {
                     "type": "object",
+                    "description": "The dice to roll.",
                     "additionalProperties": false,
                     "required": ["sides", "count"],
                     "properties": {
                         "sides": {
                             "description": "The number of sides of the dice.",
-                            "$ref": "../numbers/positive_int.json"
+                            "allOf": [
+                                {
+                                    "$ref": "../numbers.json#/$defs/positive_int"
+                                }
+                            ]
                         },
                         "count": {
                             "description": "The number of dice.",
-                            "$ref": "../numbers/positive_int.json"
+                            "allOf": [
+                                {
+                                    "$ref": "../numbers.json#/$defs/positive_int"
+                                }
+                            ]
                         }
                     }
                 }

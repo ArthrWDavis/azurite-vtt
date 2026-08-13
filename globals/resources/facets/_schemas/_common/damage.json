@@ -20,7 +20,7 @@
                 },
                 "dice": {
                     "description": "The damage dice.",
-                    "$ref": "../_common/strings/dice.json"
+                    "$ref": "../_common/dice.json"
                 }
             }
         }

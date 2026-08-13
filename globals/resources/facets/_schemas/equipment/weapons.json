@@ -116,11 +116,11 @@
                             },
                             "dice": {
                                 "description": "The weapon property's damage dice.",
-                                "$ref": "../_common/strings/dice.json"
+                                "$ref": "../_common/dice.json"
                             },
                             "range": {
                                 "description": "The weapon property's range.",
-                                "$ref": "../_common/numbers/range.json"
+                                "$ref": "../_common/_numbers.json#/$defs/nonnegative_to_nonnegative"
                             }
                         }
                     }

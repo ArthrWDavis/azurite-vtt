@@ -97,7 +97,7 @@
                 },
                 "hit_dice": {
                     "description": "The hit dice of the class.",
-                    "$ref": "./_common/strings/dice.json"
+                    "$ref": "./_common/_strings.json#/$defs/dice"
                 },
                 "saving_throws": {
                     "type": "array",
@@ -129,7 +129,7 @@
                                 "max": {
                                     "description": "The maximum number of skills this class can start with. Defaults to 2 if omitted.",
                                     "default": 2,
-                                    "$ref": "./_common/numbers/positive_int.json"
+                                    "$ref": "./_common/_numbers.json#/$defs/positive_int"
                                 },
                                 "options": {
                                     "type": "array",
@@ -148,7 +148,7 @@
                                 "enum": ["weapons:simple", "weapons:martial"],
                                 "allOf": [
                                     {
-                                        "$ref": "./_common/strings/namespace.json"
+                                        "$ref": "./_common/_strings.json#/$defs/namespace"
                                     }
                                 ]
                             }
@@ -159,7 +159,7 @@
                             "items": {
                                 "allOf": [
                                     {
-                                        "$ref": "./_common/strings/namespace.json"
+                                        "$ref": "./_common/_strings.json#/$defs/namespace"
                                     }
                                 ]
                             }
@@ -176,7 +176,7 @@
                                 ],
                                 "allOf": [
                                     {
-                                        "$ref": "./_common/strings/namespace.json"
+                                        "$ref": "./_common/_strings.json#/$defs/namespace"
                                     }
                                 ]
                             }
@@ -197,7 +197,7 @@
                             "anyOf": [
                                 {
                                     "description": "The ID of this item.",
-                                    "$ref": "./_common/strings/namespace.json"
+                                    "$ref": "./_common/_strings.json#/$defs/namespace"
                                 },
                                 {
                                     "type": "object",
@@ -207,11 +207,11 @@
                                     "properties": {
                                         "id": {
                                             "description": "The ID of this item.",
-                                            "$ref": "./_common/strings/namespace.json"
+                                            "$ref": "./_common/_strings.json#/$defs/namespace"
                                         },
                                         "amount": {
                                             "description": "The amount of this item to include.",
-                                            "$ref": "./_common/numbers/positive_int.json"
+                                            "$ref": "./_common/_numbers.json#/$defs/positive_int"
                                         },
                                         "contents": {
                                             "type": "array",
@@ -277,7 +277,7 @@
             ],
             "default": "class:barbarian",
             "pattern": "^class:[a-z0-9_]+$",
-            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
         },
         "name": {
             "examples": [
@@ -295,7 +295,7 @@
                 "Wizard"
             ],
             "default": "New Class",
-            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/natural_case" }]
         }
     }
 }

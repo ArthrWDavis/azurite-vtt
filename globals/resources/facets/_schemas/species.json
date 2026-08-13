@@ -35,7 +35,7 @@
                 "species:tiefling"
             ],
             "pattern": "^species:[a-z0-9_]+$",
-            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
         },
         "name": {
             "description": "The name of the species.",
@@ -50,7 +50,7 @@
                 "Orc",
                 "Tiefling"
             ],
-            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/natural_case" }]
         },
         "creature_type": {
             "description": "The creature type of the species.",
@@ -59,7 +59,7 @@
                 "creature_type:monstrosity",
                 "creature_type:undead"
             ],
-            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
         },
         "size": {
             "type": "object",
@@ -78,13 +78,13 @@
                         "size:huge",
                         "size:gargantuan"
                     ],
-                    "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+                    "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
                 },
                 "height": {
                     "description": "The height of this species in feet.",
                     "allOf": [
                         {
-                            "$ref": "./_common/numbers/range.json#/$defs/pos_int_pos_int"
+                            "$ref": "./_common/_numbers.json#/$defs/positive_to_positive"
                         }
                     ]
                 }
@@ -97,23 +97,23 @@
             "properties": {
                 "burrowing": {
                     "description": "The burrowing speed of this species.",
-                    "$ref": "./_common/numbers/nonnegative_int.json"
+                    "$ref": "./_common/_numbers.json#/$defs/nonnegative_int"
                 },
                 "climbing": {
                     "description": "The climbing speed of this species.",
-                    "$ref": "./_common/numbers/nonnegative_int.json"
+                    "$ref": "./_common/_numbers.json#/$defs/nonnegative_int"
                 },
                 "flying": {
                     "description": "The flying speed of this species.",
-                    "$ref": "./_common/numbers/nonnegative_int.json"
+                    "$ref": "./_common/_numbers.json#/$defs/nonnegative_int"
                 },
                 "swimming": {
                     "description": "The swimming speed of this species.",
-                    "$ref": "./_common/numbers/nonnegative_int.json"
+                    "$ref": "./_common/_numbers.json#/$defs/nonnegative_int"
                 },
                 "walking": {
                     "description": "The walking speed of this species.",
-                    "$ref": "./_common/numbers/nonnegative_int.json"
+                    "$ref": "./_common/_numbers.json#/$defs/nonnegative_int"
                 }
             }
         },

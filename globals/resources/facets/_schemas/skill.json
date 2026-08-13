@@ -44,7 +44,7 @@
             ],
             "default": "skill:acrobatics",
             "pattern": "^skill:[a-z0-9_]+$",
-            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
         },
         "name": {
             "examples": [
@@ -68,7 +68,7 @@
                 "Survival"
             ],
             "default": "Acrobatics",
-            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/natural_case" }]
         }
     }
 }

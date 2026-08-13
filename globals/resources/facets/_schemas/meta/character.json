@@ -3,37 +3,78 @@
     "type": "object",
     "additionalProperties": false,
     "required": [
-        "character_name",
+        "$schema",
         "player_name",
-        "class",
-        "level",
+        "character_name",
+        "classes",
+        "background",
         "ability_scores",
+        "level",
         "experience_points",
         "heroic_inspiration"
     ],
     "properties": {
         "$schema": true,
-        "character_name": {
-            "description": "The name of the character.",
-            "allOf": [{ "$ref": "../_common/strings/natural_case.json" }]
-        },
         "player_name": {
             "description": "The name of the player.",
             "type": "string",
             "minLength": 1
         },
-        "class": {
-            "description": "This character's class.",
-            "$ref": "../class.json#/$defs/id"
+        "character_name": {
+            "description": "The name of the character.",
+            "allOf": [{ "$ref": "../_common/_strings.json#/$defs/natural_case" }]
+        },
+        "classes": {
+            "description": "This character's classes.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+                "description": "One of this character's classes.",
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["class", "level"],
+                "properties": {
+                    "class": {
+                        "description": "The ID of this class.",
+                        "allOf": [{ "$ref": "../class.json#/$defs/id" }]
+                    },
+                    "subclass": {
+                        "description": "The ID of this class's subclass.",
+                        "allOf": [{ "$ref": "../subclass.json#/$defs/id" }]
+                    },
+                    "level": {
+                        "description": "The level of this class.",
+                        "allOf": [
+                            { "$ref": "../_common/_numbers.json#/$defs/positive_int" }
+                        ]
+                    }
+                }
+            }
+        },
+        "background": {
+            "description": "This character's background.",
+            "allOf": [{ "$ref": "../background.json#/$defs/id" }]
+        },
+        "ability_scores": {
+            "description": "This character's ability scores.",
+            "type": "object",
+            "additionalProperties": false,
+            "patternProperties": {
+                "^ability:[a-z0-9_]+": {
+                    "description": "The score for this ability.",
+                    "allOf": [
+                        { "$ref": "../_common/_numbers.json#/$defs/positive_int" }
+                    ]
+                }
+            }
         },
         "level": {
             "description": "This character's level.",
-            "$ref": "../_common/numbers/positive_int.json"
+            "allOf": [{ "$ref": "../_common/_numbers.json#/$defs/positive_int" }]
         },
-        "ability_scores": true,
         "experience_points": {
             "anyOf": [
-                { "$ref": "../_common/numbers/nonnegative_int.json" },
+                { "$ref": "../_common/_numbers.json#/$defs/nonnegative_int" },
                 { "type": "string", "enum": ["Milestone"] }
             ]
         },

@@ -15,17 +15,17 @@
             "required": ["id", "title", "description"],
             "properties": {
                 "id": {
-                    "description": "The id of the feature.",
-                    "pattern": "^feature:.+$",
-                    "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+                    "description": "The ID of the feature.",
+                    "pattern": "^feature:[a-z0-9_]+$",
+                    "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
                 },
                 "title": {
                     "description": "The title of the feature.",
-                    "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+                    "allOf": [{ "$ref": "./_common/_strings.json#/$defs/natural_case" }]
                 },
                 "description": {
                     "description": "The description of the feature.",
-                    "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+                    "allOf": [{ "$ref": "./_common/_strings.json#/$defs/natural_case" }]
                 },
                 "requirements": {
                     "description": "The requirements of the feature.",

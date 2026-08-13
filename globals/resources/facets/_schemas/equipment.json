@@ -94,8 +94,8 @@
                 "id": {
                     "description": "The ID of the armor.",
                     "default": "armor:new_armor",
-                    "pattern": "^armor:.+$",
-                    "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+                    "pattern": "^armor:[a-z0-9_]+$",
+                    "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
                 },
                 "name": {
                     "description": "The name of the armor.",
@@ -116,7 +116,7 @@
                     "properties": {
                         "base": {
                             "description": "The base armor class of the armor.",
-                            "$ref": "./_common/numbers/nonnegative_int.json"
+                            "$ref": "./_common/_numbers.json#/$defs/nonnegative_int"
                         },
                         "bonus": {
                             "description": "The bonus armor class of the armor.",
@@ -137,7 +137,7 @@
                                 },
                                 "max_bonus": {
                                     "description": "The maximum bonus armor class.",
-                                    "$ref": "./_common/numbers/nonnegative_int.json"
+                                    "$ref": "./_common/_numbers.json#/$defs/nonnegative_int"
                                 }
                             }
                         }
@@ -169,11 +169,11 @@
                 },
                 "weight": {
                     "description": "The weight of the armor.",
-                    "$ref": "./_common/numbers/nonnegative_int.json"
+                    "$ref": "./_common/_numbers.json#/$defs/nonnegative_int"
                 },
                 "cost": {
                     "description": "The cost of the armor.",
-                    "$ref": "./_common/numbers/nonnegative_int.json"
+                    "$ref": "./_common/_numbers.json#/$defs/nonnegative_int"
                 }
             }
         },
@@ -233,12 +233,12 @@
             "properties": {
                 "id": {
                     "default": "weapon:new_weapon",
-                    "pattern": "^weapon:.+$",
-                    "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+                    "pattern": "^weapon:[a-z0-9_]+$",
+                    "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
                 },
                 "name": {
                     "default": "New Weapon",
-                    "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+                    "allOf": [{ "$ref": "./_common/_strings.json#/$defs/natural_case" }]
                 },
                 "type": {
                     "description": "The type of weapon. Must be one of \"simple\" or \"martial\".",
@@ -296,13 +296,13 @@
                                     },
                                     "dice": {
                                         "description": "The weapon property's damage dice.",
-                                        "$ref": "./_common/strings/dice.json"
+                                        "$ref": "./_common/_strings.json#/$defs/dice"
                                     },
                                     "range": {
                                         "description": "The weapon property's range.",
                                         "allOf": [
                                             {
-                                                "$ref": "./_common/numbers/range.json#/$defs/zero_zero"
+                                                "$ref": "./_common/_numbers.json#/$defs/zero_to_zero"
                                             }
                                         ]
                                     }
@@ -320,8 +320,8 @@
                         }
                     ]
                 },
-                "weight": { "$ref": "./_common/numbers/nonnegative_int.json" },
-                "cost": { "$ref": "./_common/numbers/nonnegative_int.json" }
+                "weight": { "$ref": "./_common/_numbers.json#/$defs/nonnegative_int" },
+                "cost": { "$ref": "./_common/_numbers.json#/$defs/nonnegative_int" }
             }
         },
         "weapon_mastery": {
@@ -336,8 +336,8 @@
                 "weapon_mastery:topple",
                 "weapon_mastery:vex"
             ],
-            "pattern": "^weapon_mastery:.+$",
-            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+            "pattern": "^weapon_mastery:[a-z0-9_]+$",
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
         },
         "weapon_property": {
             "description": "The property or properties of the weapon.",
@@ -353,8 +353,8 @@
                 "weapon_property:two_handed",
                 "weapon_property:versatile"
             ],
-            "pattern": "^weapon_property:.+$",
-            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+            "pattern": "^weapon_property:[a-z0-9_]+$",
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
         }
     }
 }

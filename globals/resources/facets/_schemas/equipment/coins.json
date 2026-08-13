@@ -5,11 +5,11 @@
     "required": ["id", "name", "value", "weight", "abbreviation"],
     "properties": {
         "id": {
-            "description": "The id of the coin.",
+            "description": "The ID of the coin.",
             "type": "string",
             "minLength": 1,
             "default": "coin:new_coin",
-            "pattern": "^coin:.+$"
+            "pattern": "^coin:[a-z0-9_]+$"
         },
         "name": {
             "description": "The name of the coin.",

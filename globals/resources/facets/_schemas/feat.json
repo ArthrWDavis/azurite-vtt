@@ -56,7 +56,7 @@
                                 "type": "string",
                                 "minLength": 1,
                                 "anyOf": [
-                                    { "pattern": "^ability:.+$" },
+                                    { "pattern": "^ability:[a-z0-9_]+$" },
                                     {
                                         "enum": [
                                             "ability:strength",
@@ -111,19 +111,19 @@
         "id": {
             "description": "The ID of the feat.",
             "default": "feat:new_feat",
-            "pattern": "^feat:.+$",
-            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+            "pattern": "^feat:[a-z0-9_]+$",
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
         },
         "name": {
             "description": "The name of the feat.",
             "default": "New Feat",
-            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/natural_case" }]
         },
         "feat_type": {
             "description": "The type of feat.",
             "default": "general",
             "enum": ["general", "origin", "fighting_style", "epic_boon"],
-            "allOf": [{ "$ref": "./_common/strings/snake_case.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/snake_case" }]
         }
     }
 }

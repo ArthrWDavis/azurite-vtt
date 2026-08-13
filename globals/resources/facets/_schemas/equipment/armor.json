@@ -103,7 +103,7 @@
             "properties": {
                 "base": {
                     "description": "The base armor class of the armor.",
-                    "$ref": "../_common/numbers/nonnegative_int.json"
+                    "$ref": "../_common/_numbers.json#/$defs/nonnegative_int"
                 },
                 "bonus": {
                     "description": "The bonus armor class of the armor.",
@@ -124,7 +124,7 @@
                         },
                         "max_bonus": {
                             "description": "The maximum bonus armor class.",
-                            "$ref": "../_common/numbers/nonnegative_int.json"
+                            "$ref": "../_common/_numbers.json#/$defs/nonnegative_int"
                         }
                     }
                 }
@@ -160,19 +160,19 @@
         },
         "weight": {
             "description": "The weight of the armor.",
-            "$ref": "../_common/numbers/nonnegative_int.json"
+            "$ref": "../_common/_numbers.json#/$defs/nonnegative_int"
         },
         "cost": {
             "description": "The cost of the armor.",
-            "$ref": "../_common/numbers/nonnegative_int.json"
+            "$ref": "../_common/_numbers.json#/$defs/nonnegative_int"
         }
     },
     "$defs": {
         "id": {
             "description": "The ID of the armor.",
             "default": "armor:new_armor",
-            "pattern": "^armor:.+$",
-            "allOf": [{ "$ref": "../_common/strings/namespace.json" }]
+            "pattern": "^armor:[a-z0-9_]+$",
+            "allOf": [{ "$ref": "../_common/_strings.json#/$defs/namespace" }]
         }
     }
 }

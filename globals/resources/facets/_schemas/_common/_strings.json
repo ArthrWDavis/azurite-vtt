@@ -1,0 +1,28 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "string",
+    "minLength": 1,
+    "anyOf": [
+        { "$ref": "#/$defs/dice" },
+        { "$ref": "#/$defs/namespace" },
+        { "$ref": "#/$defs/natural_case" },
+        { "$ref": "#/$defs/snake_case" },
+        {
+            "type": "array",
+            "items": {
+                "anyOf": [
+                    { "$ref": "#/$defs/dice" },
+                    { "$ref": "#/$defs/namespace" },
+                    { "$ref": "#/$defs/natural_case" },
+                    { "$ref": "#/$defs/snake_case" }
+                ]
+            }
+        }
+    ],
+    "$defs": {
+        "dice": { "$ref": "./dice.json#/$defs/dice" },
+        "natural_case": { "pattern": "^.+$" },
+        "namespace": { "pattern": "^[^:]+:[^:]+$" },
+        "snake_case": { "pattern": "^[a-z0-9_]+$" }
+    }
+}

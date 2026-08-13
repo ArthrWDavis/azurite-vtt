@@ -5,7 +5,7 @@
     "required": ["id", "name", "class", "subclass_features"],
     "properties": {
         "id": {
-            "description": "The id of the subclass.",
+            "description": "The ID of the subclass.",
             "$ref": "#/$defs/id"
         },
         "name": {
@@ -39,7 +39,7 @@
             ],
             "default": "subclass:path_of_the_berserker",
             "pattern": "^subclass:[a-z0-9_]+$",
-            "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
         },
         "name": {
             "examples": [
@@ -57,7 +57,7 @@
                 "Warrior of the Open Hand"
             ],
             "default": "Path of the Berserker",
-            "allOf": [{ "$ref": "./_common/strings/natural_case.json" }]
+            "allOf": [{ "$ref": "./_common/_strings.json#/$defs/natural_case" }]
         }
     }
 }

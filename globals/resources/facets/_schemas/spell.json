@@ -8,7 +8,7 @@
             "type": "string",
             "minLength": 1,
             "default": "spell:new_spell",
-            "pattern": "^spell:.+$"
+            "pattern": "^spell:[a-z0-9_]+$"
         },
         "name": {
             "description": "The name of the spell.",
@@ -30,7 +30,7 @@
             "properties": {
                 "value": {
                     "description": "The value of the casting time.",
-                    "allOf": [{ "$ref": "./_common/numbers/positive_int.json" }]
+                    "allOf": [{ "$ref": "./_common/_numbers.json#/$defs/positive_int" }]
                 },
                 "unit": {
                     "description": "The unit of the casting time.",
@@ -86,7 +86,7 @@
                             "description": "The value of the duration.",
                             "allOf": [
                                 {
-                                    "$ref": "./_common/numbers/positive_int.json"
+                                    "$ref": "./_common/_numbers.json#/$defs/positive_int"
                                 }
                             ]
                         },
@@ -178,11 +178,11 @@
             "properties": {
                 "value": {
                     "description": "The value of the material component.",
-                    "allOf": [{ "$ref": "./_common/numbers/positive_int.json" }]
+                    "allOf": [{ "$ref": "./_common/_numbers.json#/$defs/positive_int" }]
                 },
                 "material": {
                     "description": "The ID of the material used.",
-                    "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
+                    "allOf": [{ "$ref": "./_common/_strings.json#/$defs/namespace" }]
                 },
                 "consumed": {
                     "type": "boolean",
