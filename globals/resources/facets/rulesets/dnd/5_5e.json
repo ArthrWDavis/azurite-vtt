@@ -3,20 +3,33 @@
     "name": "Dungeons and Dragons 5.5e",
     "rules": [
         {
-            "id": "rule:attack",
-            "formula": "1d20",
-            "against": "@character.armor_class"
+            "id": "rule:attack_roll",
+            "formula": "1d20 >= @target.armor_class"
         },
-        { "id": "rule:damage", "formula": "@damage" },
+        {
+            "id": "rule:hit_points_max",
+            "formula": "sum(@character.classes.level * (@character.ability:constitution.modifier + ceil(@character.classes.hit_die.average())))"
+        },
+        {
+            "id": "rule:proficiency_bonus",
+            "formula": "floor((@character.level - 1) / 4) + 2"
+        },
+        {
+            "id": "rule:armor_class",
+            "formula": "@character.ability:dexterity.modifier + 10"
+        },
+        {
+            "id": "rule:damage",
+            "formula": "floor(@attack.damage / (@target.resistant_to(@attack.damage_type) ? 2 : 1) * (@target.vulnerable_to(@attack.damage_type) ? 2 : 1))"
+        },
         {
             "id": "rule:initiative",
-            "formula": "@character.ability:dex.modifier + 1d20"
+            "formula": "@character.ability:dexterity.modifier + 1d20"
         },
         { "id": "rule:movement", "formula": "@character.speed:walking" },
         {
             "id": "rule:skill_check",
-            "formula": "1d20 + @skill.modifier",
-            "against": "@dc?"
+            "formula": "1d20 + @skill.modifier >= @dc?"
         }
     ]
 }
