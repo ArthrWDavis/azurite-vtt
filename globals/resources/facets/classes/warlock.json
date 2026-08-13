@@ -20,7 +20,7 @@
             },
             "weapons": ["weapons:simple"],
             "tools": [],
-            "armor": ["armor:light_armor"]
+            "armor": ["armors:light_armor"]
         },
         "starting_equipment": [
             [

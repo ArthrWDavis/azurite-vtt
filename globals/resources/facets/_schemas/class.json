@@ -49,7 +49,7 @@
     },
     "required": ["id", "name", "core_traits", "features"],
     "properties": {
-        "id": { "description": "The id of the class.", "$ref": "#/$defs/id" },
+        "id": { "description": "The ID of the class.", "$ref": "#/$defs/id" },
         "name": {
             "description": "The name of the class.",
             "$ref": "#/$defs/name"
@@ -169,10 +169,10 @@
                             "uniqueItems": true,
                             "items": {
                                 "enum": [
-                                    "armor:light_armor",
-                                    "armor:medium_armor",
-                                    "armor:heavy_armor",
-                                    "armor:shields"
+                                    "armors:light_armor",
+                                    "armors:medium_armor",
+                                    "armors:heavy_armor",
+                                    "armors:shields"
                                 ],
                                 "allOf": [
                                     {

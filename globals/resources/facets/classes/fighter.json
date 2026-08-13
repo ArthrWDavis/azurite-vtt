@@ -23,10 +23,10 @@
             "weapons": ["weapons:simple", "weapons:martial"],
             "tools": [],
             "armor": [
-                "armor:light_armor",
-                "armor:medium_armor",
-                "armor:heavy_armor",
-                "armor:shields"
+                "armors:light_armor",
+                "armors:medium_armor",
+                "armors:heavy_armor",
+                "armors:shields"
             ]
         },
         "starting_equipment": [

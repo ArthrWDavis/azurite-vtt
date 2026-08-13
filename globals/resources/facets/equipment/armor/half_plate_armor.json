@@ -1,7 +1,7 @@
 {
     "id": "armor:scale_mail",
     "name": "Scale Mail",
-    "category": "medium",
+    "category": "armors:medium",
     "armor_class": {
         "base": 15,
         "bonus": {

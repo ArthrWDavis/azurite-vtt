@@ -9,7 +9,7 @@
                 {
                     "id": "armor:padded_armor",
                     "name": "Padded Armor",
-                    "category": "light",
+                    "category": "armors:light",
                     "armor_class": {
                         "base": 11,
                         "bonus": {
@@ -30,7 +30,7 @@
                 {
                     "id": "armor:hide_armor",
                     "name": "Hide Armor",
-                    "category": "medium",
+                    "category": "armors:medium",
                     "armor_class": {
                         "base": 12,
                         "bonus": {
@@ -47,7 +47,7 @@
                 {
                     "id": "armor:chain_mail",
                     "name": "Chain Mail",
-                    "category": "heavy",
+                    "category": "armors:heavy",
                     "armor_class": { "base": 16 },
                     "requirements": [
                         {
@@ -69,7 +69,7 @@
             "default": {
                 "id": "armor:new_armor",
                 "name": "New Armor",
-                "category": "light",
+                "category": "armors:light",
                 "armor_class": {
                     "base": 11,
                     "bonus": {
@@ -92,7 +92,7 @@
             ],
             "properties": {
                 "id": {
-                    "description": "The id of the armor.",
+                    "description": "The ID of the armor.",
                     "default": "armor:new_armor",
                     "pattern": "^armor:.+$",
                     "allOf": [{ "$ref": "./_common/strings/namespace.json" }]
@@ -106,8 +106,8 @@
                 },
                 "category": {
                     "description": "The category of armor.",
-                    "default": "light",
-                    "enum": ["light", "medium", "heavy"]
+                    "default": "armors:light",
+                    "enum": ["armors:light", "armors:medium", "armors:heavy"]
                 },
                 "armor_class": {
                     "description": "The armor class of the armor.",

@@ -1,7 +1,7 @@
 {
     "id": "armor:ring_mail",
     "name": "Ring Mail",
-    "category": "heavy",
+    "category": "armors:heavy",
     "armor_class": { "base": 14 },
     "requirements": [],
     "skill_interactions": [

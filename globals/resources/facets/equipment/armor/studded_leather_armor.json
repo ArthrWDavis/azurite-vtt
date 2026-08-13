@@ -1,7 +1,7 @@
 {
     "id": "armor:studded_leather_armor",
     "name": "Studded Leather Armor",
-    "category": "light",
+    "category": "armors:light",
     "armor_class": {
         "base": 12,
         "bonus": { "type": "ability_modifier", "ability": "ability:dexterity" }

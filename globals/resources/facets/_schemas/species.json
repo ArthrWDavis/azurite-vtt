@@ -22,7 +22,7 @@
     },
     "$defs": {
         "id": {
-            "description": "The id of the species.",
+            "description": "The ID of the species.",
             "examples": [
                 "species:dragonborn",
                 "species:dwarf",

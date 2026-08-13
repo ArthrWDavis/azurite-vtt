@@ -109,7 +109,7 @@
     },
     "$defs": {
         "id": {
-            "description": "The id of the feat.",
+            "description": "The ID of the feat.",
             "default": "feat:new_feat",
             "pattern": "^feat:.+$",
             "allOf": [{ "$ref": "./_common/strings/namespace.json" }]

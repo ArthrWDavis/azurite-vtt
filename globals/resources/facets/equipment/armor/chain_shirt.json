@@ -1,7 +1,7 @@
 {
     "id": "armor:chain_shirt",
     "name": "Chain Shirt",
-    "category": "medium",
+    "category": "armors:medium",
     "armor_class": {
         "base": 13,
         "bonus": {

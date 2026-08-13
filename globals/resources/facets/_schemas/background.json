@@ -12,7 +12,7 @@
     },
     "$defs": {
         "id": {
-            "description": "The id of the background.",
+            "description": "The ID of the background.",
             "examples": [
                 "background:acolyte",
                 "background:criminal",

@@ -1,7 +1,7 @@
 {
     "id": "armor:chain_mail",
     "name": "Chain Mail",
-    "category": "heavy",
+    "category": "armors:heavy",
     "armor_class": { "base": 16 },
     "requirements": [
         { "type": "ability_score", "ability": "ability:strength", "min": 13 }

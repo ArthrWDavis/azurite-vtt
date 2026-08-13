@@ -1,7 +1,7 @@
 {
     "id": "armor:hide_armor",
     "name": "Hide Armor",
-    "category": "medium",
+    "category": "armors:medium",
     "armor_class": {
         "base": 12,
         "bonus": {

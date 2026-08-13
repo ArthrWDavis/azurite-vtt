@@ -4,7 +4,7 @@
     "additionalProperties": false,
     "properties": {
         "id": {
-            "description": "The id of the spell.",
+            "description": "The ID of the spell.",
             "type": "string",
             "minLength": 1,
             "default": "spell:new_spell",

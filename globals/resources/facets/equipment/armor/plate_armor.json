@@ -1,7 +1,7 @@
 {
     "id": "armor:splint_armor",
     "name": "Splint Armor",
-    "category": "heavy",
+    "category": "armors:heavy",
     "armor_class": { "base": 18 },
     "requirements": [
         { "type": "ability_score", "ability": "ability:strength", "min": 15 }

@@ -6,7 +6,7 @@
         {
             "id": "armor:padded_armor",
             "name": "Padded Armor",
-            "category": "light",
+            "category": "armors:light",
             "armor_class": {
                 "base": 11,
                 "bonus": {
@@ -27,7 +27,7 @@
         {
             "id": "armor:hide_armor",
             "name": "Hide Armor",
-            "category": "medium",
+            "category": "armors:medium",
             "armor_class": {
                 "base": 12,
                 "bonus": {
@@ -44,7 +44,7 @@
         {
             "id": "armor:chain_mail",
             "name": "Chain Mail",
-            "category": "heavy",
+            "category": "armors:heavy",
             "armor_class": { "base": 16 },
             "requirements": [
                 {
@@ -66,7 +66,7 @@
     "default": {
         "id": "armor:new_armor",
         "name": "New Armor",
-        "category": "light",
+        "category": "armors:light",
         "armor_class": {
             "base": 11,
             "bonus": {
@@ -169,7 +169,7 @@
     },
     "$defs": {
         "id": {
-            "description": "The id of the armor.",
+            "description": "The ID of the armor.",
             "default": "armor:new_armor",
             "pattern": "^armor:.+$",
             "allOf": [{ "$ref": "../_common/strings/namespace.json" }]

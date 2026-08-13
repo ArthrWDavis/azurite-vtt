@@ -2,7 +2,7 @@
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"type": "array",
 	"uniqueItems": true,
-	"minItems": 1.0,
+	"minItems": 1,
 	"items": {
 		"$ref": "#/$defs/starting_equipment_option"
 	},
@@ -11,7 +11,7 @@
 			"type": "array",
 			"description": "A starting equipment option.",
 			"uniqueItems": true,
-			"minItems": 1.0,
+			"minItems": 1,
 			"items": {
 				"$ref": "../equipment.json#/$defs/equipment"
 			}
