@@ -2,9 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bgq5scgvofc1b" path="res://scenes/menu/multiplayer.gd" id="1_nl8w3"]
 
+[sub_resource type="Theme" id="Theme_g4v7s"]
+CheckBox/constants/align_to_largest_stylebox = 8
+CheckBox/constants/icon_max_width = 32
+
 [node name="MainMenu" type="Node2D" unique_id=1001747551]
 
 [node name="Multiplayer" type="Node" parent="." unique_id=2103098708]
+process_mode = 3
 script = ExtResource("1_nl8w3")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Multiplayer" unique_id=101349673]
@@ -16,6 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="PlayerName" type="Control" parent="Multiplayer/CanvasLayer/Connection" unique_id=311169271]
 anchors_preset = 0
@@ -41,7 +47,7 @@ custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 placeholder_text = "Enter Username..."
 alignment = 1
-max_length = 12
+max_length = 20
 emoji_menu_enabled = false
 
 [node name="HostButton" type="Control" parent="Multiplayer/CanvasLayer/Connection" unique_id=437995116]
@@ -189,6 +195,7 @@ grow_vertical = 2
 text = "Forward Port"
 
 [node name="StartButton" type="Control" parent="Multiplayer/CanvasLayer/Connection" unique_id=1579839433]
+visible = false
 anchors_preset = 0
 offset_left = 200.0
 offset_top = 700.0
@@ -203,6 +210,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Start Game"
+
+[node name="MenuToggle" type="Control" parent="Multiplayer/CanvasLayer" unique_id=483920499]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MenuCheck" type="CheckBox" parent="Multiplayer/CanvasLayer/MenuToggle" unique_id=2012018395]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_g4v7s")
+button_pressed = true
+icon_alignment = 1
+expand_icon = true
 
 [connection signal="text_changed" from="Multiplayer/CanvasLayer/Connection/PlayerName/Info/LineEdit" to="Multiplayer" method="_on_line_edit_text_changed"]
 [connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/HostButton/HostButton" to="Multiplayer" method="_on_host_button_pressed"]

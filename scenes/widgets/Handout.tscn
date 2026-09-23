@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://diwkna22vfoi6"]
+
+[ext_resource type="Script" uid="uid://cygxtushxxdvs" path="res://scenes/widgets/graphical_handout.gd" id="1_d8hov"]
+[ext_resource type="Script" uid="uid://d1pu0iehwgvbh" path="res://globals/scripts/resources/handout.gd" id="2_hw62l"]
+[ext_resource type="Resource" uid="uid://cmvybfl8thrv4" path="res://globals/scripts/resources/handouts/election_results.tres" id="3_02hfu"]
+[ext_resource type="Resource" uid="uid://dkl68bw85dat3" path="res://globals/scripts/resources/handouts/journal_1.tres" id="3_dlsd6"]
+[ext_resource type="Resource" uid="uid://dknaeh6kbqyb4" path="res://globals/scripts/resources/handouts/autopsy.tres" id="3_xtgts"]
+[ext_resource type="Resource" uid="uid://bqcypqovi4qhd" path="res://globals/scripts/resources/handouts/book_division.tres" id="4_0y1a1"]
+[ext_resource type="Resource" uid="uid://cpui323ao21d5" path="res://globals/scripts/resources/handouts/journal_2.tres" id="4_02hfu"]
+[ext_resource type="Resource" uid="uid://8l6sc58v6sty" path="res://globals/scripts/resources/handouts/book_outerplanes.tres" id="5_6ge6n"]
+[ext_resource type="Resource" uid="uid://cc7djb0hmypeo" path="res://globals/scripts/resources/handouts/journal_3.tres" id="5_as7tm"]
+[ext_resource type="Resource" uid="uid://cfrjt14kt60ve" path="res://globals/scripts/resources/handouts/journal_4.tres" id="6_112o4"]
+[ext_resource type="Resource" uid="uid://cqtxefqqrh0mf" path="res://globals/scripts/resources/handouts/book_demons.tres" id="6_fmrsr"]
+[ext_resource type="Resource" uid="uid://dnj83u34qf38g" path="res://globals/scripts/resources/handouts/journal_5.tres" id="7_j67c5"]
+[ext_resource type="Resource" uid="uid://mmhop67r7utn" path="res://globals/scripts/resources/handouts/book_servants.tres" id="7_xk5u3"]
+[ext_resource type="Resource" uid="uid://30t76k8smv5b" path="res://globals/scripts/resources/handouts/veran_letter.tres" id="13_2eeax"]
+[ext_resource type="Resource" uid="uid://qqffdcekn6xg" path="res://globals/scripts/resources/handouts/scraps.tres" id="14_qpy2o"]
+
+[sub_resource type="Animation" id="Animation_y1a4f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(710, 1200)]
+}
+
+[sub_resource type="Animation" id="Animation_hnqn2"]
+resource_name = "popup"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Display:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(710, 1200), Vector2(710, 190)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5044j"]
+_data = {
+&"RESET": SubResource("Animation_y1a4f"),
+&"popup": SubResource("Animation_hnqn2")
+}
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_dlsd6"]
+properties/0/path = NodePath(".:active_handout")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="Handout" type="Control" unique_id=659972238]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_d8hov")
+handouts = Array[ExtResource("2_hw62l")]([ExtResource("3_02hfu"), ExtResource("3_dlsd6"), ExtResource("4_02hfu"), ExtResource("5_as7tm"), ExtResource("6_112o4"), ExtResource("7_j67c5"), ExtResource("3_xtgts"), ExtResource("4_0y1a1"), ExtResource("5_6ge6n"), ExtResource("6_fmrsr"), ExtResource("7_xk5u3"), ExtResource("13_2eeax"), ExtResource("14_qpy2o")])
+
+[node name="Display" type="Control" parent="." unique_id=2087203873]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 660.0
+offset_right = 400.0
+offset_bottom = 1510.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Handout" type="TextureRect" parent="Display" unique_id=1670366944]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DM" type="Control" parent="Display" unique_id=844824419]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -40.0
+grow_horizontal = 2
+
+[node name="Box" type="HBoxContainer" parent="Display/DM" unique_id=1249464440]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="RichTextLabel" parent="Display/DM/Box" unique_id=1157402415]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Text"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="Display/DM/Box" unique_id=1154314229]
+visible = false
+layout_mode = 2
+text = "0"
+placeholder_text = "0"
+alignment = 1
+max_length = 3
+flat = true
+
+[node name="Dropdown" type="OptionButton" parent="Display/DM/Box" unique_id=504249361]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Indicator" type="ColorRect" parent="Display/DM/Box" unique_id=197541609]
+visible = false
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+color = Color(0, 0.6392157, 0, 1)
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=757502866]
+libraries/ = SubResource("AnimationLibrary_5044j")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=483510740]
+replication_config = SubResource("SceneReplicationConfig_dlsd6")
+
+[connection signal="text_changed" from="Display/DM/Box/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="item_selected" from="Display/DM/Box/Dropdown" to="." method="_on_dropdown_item_selected"]
+[connection signal="animation_finished" from="Animator" to="." method="_on_animator_animation_finished"]

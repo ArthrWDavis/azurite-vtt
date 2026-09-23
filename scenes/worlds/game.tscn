@@ -2,29 +2,57 @@
 
 [ext_resource type="PackedScene" uid="uid://goqxsu1dem3n" path="res://scenes/widgets/3d_trackpad.tscn" id="1_pah46"]
 [ext_resource type="Shader" uid="uid://6epmw8oshpad" path="res://assets/shaders/SpriteShader.gdshader" id="2_d4ef8"]
-[ext_resource type="Texture2D" uid="uid://dvaux2lojin50" path="res://assets/textures/MapTemplate.png" id="3_a0dhw"]
+[ext_resource type="Script" uid="uid://1xqxdyau5oik" path="res://globals/scripts/scenes/user.gd" id="2_g6d5q"]
+[ext_resource type="Script" uid="uid://6676v0xnvdod" path="res://globals/scripts/scenes/map.gd" id="4_3ba8r"]
 [ext_resource type="PackedScene" uid="uid://u7tlxuafjmqf" path="res://scenes/widgets/2d_token.tscn" id="4_dek03"]
 [ext_resource type="Script" uid="uid://dme1jmfesp4ei" path="res://scenes/worlds/2d_game_spawner.gd" id="4_pah46"]
+[ext_resource type="PackedScene" uid="uid://ckqg7so08d4wf" path="res://scenes/menu/main_menu.tscn" id="6_a0dhw"]
+[ext_resource type="Script" uid="uid://dxeyhocj3dnga" path="res://globals/scripts/scenes/scene_manager.gd" id="7_dek03"]
+[ext_resource type="PackedScene" uid="uid://crm5hlwexgdgy" path="res://assets/banks/scenes/0_blank_scene.tscn" id="8_7dmtp"]
+[ext_resource type="Resource" uid="uid://cyttexi5dqatw" path="res://assets/banks/tokens/player_tokens.tres" id="9_3jpnm"]
+[ext_resource type="Script" uid="uid://dc8gm80sj565o" path="res://globals/scripts/scenes/music_manager.gd" id="10_kv6o6"]
+[ext_resource type="PackedScene" uid="uid://hdssca5nv68k" path="res://scenes/widgets/pointer.tscn" id="24_s1ddw"]
+[ext_resource type="PackedScene" uid="uid://diwkna22vfoi6" path="res://scenes/widgets/Handout.tscn" id="25_k1ob1"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i4uej"]
+load_path = "res://.godot/imported/Courtyard_Catacombs.png-b7061de13c1342babeb8c45d42bc2c85.s3tc.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7dmtp"]
+render_priority = 0
+shader = ExtResource("2_d4ef8")
+shader_parameter/sprite = SubResource("CompressedTexture2D_i4uej")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_rexpn"]
 subdivide_width = 1
 subdivide_depth = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kp7cy"]
-render_priority = 0
-shader = ExtResource("2_d4ef8")
-shader_parameter/sprite = ExtResource("3_a0dhw")
-
 [sub_resource type="Environment" id="Environment_errlg"]
 background_mode = 1
 background_color = Color(0.06136909, 0.0613691, 0.06136909, 1)
+background_energy_multiplier = 0.0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_7dmtp"]
+properties/0/path = NodePath(".:active_scene")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath("../MusicManager:active_song")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath("../MusicManager/AudioPlayer:playing")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:light_toggle")
+properties/3/spawn = true
+properties/3/replication_mode = 1
 
 [node name="Game" type="Node3D" unique_id=264831431]
 
 [node name="3dTrackpad" parent="." unique_id=1504962882 instance=ExtResource("1_pah46")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="User" type="Node3D" parent="." unique_id=1867200143]
+[node name="User" type="RigidBody3D" parent="." unique_id=671176335]
+gravity_scale = 0.0
+script = ExtResource("2_g6d5q")
 
 [node name="Camera3D" type="Camera3D" parent="User" unique_id=1809570278]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)
@@ -35,10 +63,21 @@ size = 20.0
 
 [node name="Map" type="MeshInstance3D" parent="Env" unique_id=1288033431]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_7dmtp")
+gi_mode = 0
 mesh = SubResource("PlaneMesh_rexpn")
-surface_material_override/0 = SubResource("ShaderMaterial_kp7cy")
+script = ExtResource("4_3ba8r")
 
 [node name="Tokens" type="Node3D" parent="Env" unique_id=1827202489]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="Env" unique_id=691373266 node_paths=PackedStringArray("controller")]
+_spawnable_scenes = PackedStringArray("uid://u7tlxuafjmqf", "uid://hdssca5nv68k")
+spawn_path = NodePath("../Tokens")
+script = ExtResource("4_pah46")
+token_2d = ExtResource("4_dek03")
+pointer = ExtResource("24_s1ddw")
+controller = NodePath("../../SceneController")
+players = ExtResource("9_3jpnm")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1737123905]
 environment = SubResource("Environment_errlg")
@@ -49,8 +88,52 @@ sky_mode = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=808322054]
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=691373266]
-_spawnable_scenes = PackedStringArray("uid://u7tlxuafjmqf")
-spawn_path = NodePath("../Env/Tokens")
-script = ExtResource("4_pah46")
-token_2d = ExtResource("4_dek03")
+[node name="MainMenu" parent="." unique_id=1001747551 instance=ExtResource("6_a0dhw")]
+
+[node name="SceneController" type="Node" parent="." unique_id=186096633 node_paths=PackedStringArray("map_sprite", "world_light", "scenes")]
+script = ExtResource("7_dek03")
+map_sprite = NodePath("../Env/Map")
+world_light = NodePath("../Skylight")
+scenes = [NodePath("0_BlankScene")]
+
+[node name="0_BlankScene" parent="SceneController" unique_id=347182890 instance=ExtResource("8_7dmtp")]
+visible = false
+
+[node name="MusicManager" type="Node" parent="." unique_id=1774945275 node_paths=PackedStringArray("player")]
+script = ExtResource("10_kv6o6")
+player = NodePath("AudioPlayer")
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="MusicManager" unique_id=177582337]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="MusicManager" unique_id=803409813]
+
+[node name="Volume" type="Control" parent="MusicManager/CanvasLayer" unique_id=1764824929]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -320.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="VolumeSlider" type="VSlider" parent="MusicManager/CanvasLayer/Volume" unique_id=1385596365]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 10.0
+
+[node name="Handout" parent="MusicManager/CanvasLayer" unique_id=659972238 instance=ExtResource("25_k1ob1")]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=955483895]
+root_path = NodePath("../SceneController")
+replication_config = SubResource("SceneReplicationConfig_7dmtp")
+
+[connection signal="value_changed" from="MusicManager/CanvasLayer/Volume/VolumeSlider" to="MusicManager" method="_on_volume_slider_value_changed"]

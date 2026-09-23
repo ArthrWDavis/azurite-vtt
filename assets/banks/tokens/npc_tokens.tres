@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="Bank" format=3 uid="uid://b7yykm5x4lfl3"]
+
+[ext_resource type="Script" uid="uid://cix60vqejodn1" path="res://globals/scripts/classes/Bank.gd" id="1_u2k7b"]
+
+[resource]
+script = ExtResource("1_u2k7b")

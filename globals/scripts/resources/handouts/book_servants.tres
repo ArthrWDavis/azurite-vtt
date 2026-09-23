@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Handout" format=3 uid="uid://mmhop67r7utn"]
+
+[ext_resource type="Script" uid="uid://d1pu0iehwgvbh" path="res://globals/scripts/resources/handout.gd" id="1_jptk2"]
+[ext_resource type="Texture2D" uid="uid://bq8eksy38l5o4" path="res://assets/textures/handouts/campaign/Book_Servants.png" id="2_jptk2"]
+
+[resource]
+script = ExtResource("1_jptk2")
+texture = ExtResource("2_jptk2")
+title = "Servants (Book)"
+metadata/_custom_type_script = "uid://d1pu0iehwgvbh"

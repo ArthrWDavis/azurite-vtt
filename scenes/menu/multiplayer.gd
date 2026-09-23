@@ -1,69 +1,90 @@
-# Authored by Dawn2Dusk
+### Authored by Dawn2Dusk
 extends Node
 
-@export var game_scene: String = "res://scenes/worlds/game.tscn"
+#@export var game_scene: String = "res://scenes/worlds/game.tscn"
 
+## Scene Nodes
 @onready var ip: LineEdit = $CanvasLayer/Connection/IP/Info/LineEdit
 @onready var port: LineEdit = $CanvasLayer/Connection/Port/Info/LineEdit
 @onready var output_log: RichTextLabel = $CanvasLayer/Connection/DebugOutput/RichTextLabel
 
+var menu_toggled: bool = true # If the menu is displayed
+
+## Connect signals for server
 func _ready() -> void:
 	Lobby.connect("player_connected", joined)
 	Lobby.connect("player_disconnected", leave)
 	Lobby.connect("server_disconnected", server_ended)
 	Lobby.connect("upnp_completed", port_foward)
-	$CanvasLayer/Connection/PlayerName/Info/LineEdit.text = Lobby.player_info.name
+	$CanvasLayer/Connection/PlayerName/Info/LineEdit.text = SaveSystem.get_username()
 
+## Line edit to set player's name in 'player_info'
 func _on_line_edit_text_changed(new_text: String) -> void:
 	Lobby.player_info.name = new_text
+	Lobby.player_info.color = Vector3(randi() % 256, randi() % 256, randi() % 256)
+	SaveSystem.set_username(new_text)
 
-
+## Creates a server and sets this player as the Host
 func _on_host_button_pressed() -> void:
 	Lobby.create_game(int(port.text))
 	output_log.text = str("Creating server at ", ip.text, " with port ", port.text)
 	print("Creating server at ", ip.text, " with port ", port.text)
 
-
+## Joins a server on the given IP/Port as a player/guest
 func _on_join_button_pressed() -> void:
 	Lobby.join_game(ip.text, int(port.text))
 	output_log.text = str("Joining server at ", ip.text, " with port ", port.text)
 	print("Joining server at ", ip.text, " with port ", port.text)
 
-
+## Exits the server if a Player, closes the server if Host
 func _on_leave_button_pressed() -> void:
 	Lobby.remove_multiplayer_peer(int(port.text))
 	output_log.text = str("Disconnected from server.")
 	print("Disconnected from server.")
 
-
+## Debug display
 @rpc("call_local", "reliable")
 func joined(peer_id, player_info):
 	output_log.text = str(player_info.name, " joined the server with id ", peer_id)
 	print(player_info.name, " joined the server with id ", peer_id)
 
-
+## Debug display
 @rpc("call_local", "reliable")
 func leave(peer_id):
 	output_log.text = str(peer_id, " left the server.")
 	print(peer_id, " left the server.")
 
-
+## Debug display
 @rpc("call_local", "reliable")
 func server_ended():
 	output_log.text = str("Server Disconnected")
 	print("Server Disconnected")
 
-
+## Debug display
 func port_foward(error):
 	output_log.text = str(error)
 	print("Forwarding Port")
 
-
+## Uses UPNP to open the server to the internet
 func _on_forward_button_pressed() -> void:
 	Lobby.forward_port(int(port.text))
 	print("Forwarding port")
 
+## Deprecated - sends players to a different scene
+#func _on_start_game_button_pressed() -> void:
+	#print(multiplayer.get_peers())
+	#Lobby.load_game.rpc(game_scene)
 
-func _on_start_game_button_pressed() -> void:
-	print(multiplayer.get_peers())
-	Lobby.load_game.rpc(game_scene)
+## Toggles the activation of the menu
+func toggle_menu(toggle: bool):
+	$CanvasLayer/Connection.visible = toggle
+	menu_toggled = toggle
+	$CanvasLayer/Connection/HostButton/HostButton.disabled = !toggle
+	$CanvasLayer/Connection/JoinButton/JoinButton.disabled = !toggle
+	$CanvasLayer/Connection/LeaveButton/LeaveButton.disabled = !toggle
+	$CanvasLayer/Connection/ForwardButton/ForwardButton.disabled = !toggle
+
+## Input: Filters by the menu toggle (TODO: Make line edits consume keyboard inputs)
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("menu") and !$CanvasLayer/Connection/PlayerName/Info/LineEdit.is_editing():
+		toggle_menu(!menu_toggled)

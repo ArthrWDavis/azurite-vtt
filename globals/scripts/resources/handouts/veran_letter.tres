@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Handout" format=3 uid="uid://30t76k8smv5b"]
+
+[ext_resource type="Script" uid="uid://d1pu0iehwgvbh" path="res://globals/scripts/resources/handout.gd" id="1_lva8g"]
+[ext_resource type="Texture2D" uid="uid://db0qp1e2t0dnp" path="res://assets/textures/handouts/campaign/VeranLetter.png" id="2_7hq78"]
+
+[resource]
+script = ExtResource("1_lva8g")
+texture = ExtResource("2_7hq78")
+title = "Veran Letter"
+metadata/_custom_type_script = "uid://d1pu0iehwgvbh"

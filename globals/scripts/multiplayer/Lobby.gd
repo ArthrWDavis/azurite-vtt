@@ -1,9 +1,9 @@
-# Authored by Dawn2Dusk
+### Edits by Dawn2Dusk
 extends Node
 
 # Autoload named Lobby
 
-# These signals can be connected to by a UI lobby scene or the game scene.
+## These signals can be connected to by a UI lobby scene or the game scene.
 signal player_connected(peer_id, player_info)
 signal player_disconnected(peer_id)
 signal player_spawned(peer_id)
@@ -14,15 +14,18 @@ const PORT = 7000
 const DEFAULT_SERVER_IP = "127.0.0.1" # IPv4 localhost
 const MAX_CONNECTIONS = 20
 
-# This will contain player info for every player,
-# with the keys being each player's unique IDs.
+## This will contain player info for every player,
+## with the keys being each player's unique IDs.
 var players = {}
 
-# This is the local player info. This should be modified locally
-# before the connection is made. It will be passed to every other peer.
-# For example, the value of "name" can be set to something the player
-# entered in a UI scene.
-var player_info = {"name": "Name"}
+## This is the local player info. This should be modified locally
+## before the connection is made. It will be passed to every other peer.
+## For example, the value of "name" can be set to something the player
+## entered in a UI scene.
+var player_info = {
+	"name": "Name",
+	"color": Vector3(0,0,0)
+	}
 
 var players_loaded = 0
 
@@ -35,7 +38,7 @@ func _ready():
 	multiplayer.connected_to_server.connect(_on_connected_ok)
 	multiplayer.connection_failed.connect(_on_connected_fail)
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
-	player_info.name = SaveSystem.player_data.get("username")
+	#player_info.name = SaveSystem.player_data.get("username")
 
 
 func forward_port(port = PORT):
@@ -60,22 +63,23 @@ func _upnp_setup(server_port):
 
 
 func _exit_tree() -> void:
-	thread.wait_to_finish()
+	if thread:
+		thread.wait_to_finish()
 
 
 func join_game(address = "", port: int = PORT):
 	if address.is_empty():
 		address = DEFAULT_SERVER_IP
-	var peer = ENetMultiplayerPeer.new()
-	var error = peer.create_client(address, port)
+	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	var error: Error = peer.create_client(address, port)
 	if error:
 		return error
 	multiplayer.multiplayer_peer = peer
 
 
 func create_game(port: int = PORT):
-	var peer = ENetMultiplayerPeer.new()
-	var error = peer.create_server(port, MAX_CONNECTIONS)
+	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
+	var error: Error = peer.create_server(port, MAX_CONNECTIONS)
 	if error:
 		return error
 	multiplayer.multiplayer_peer = peer
@@ -92,14 +96,14 @@ func remove_multiplayer_peer(port: int = PORT):
 		upnp.delete_port_mapping(port)
 
 
-# When the server decides to start the game from a UI scene,
-# do Lobby.load_game.rpc(filepath)
+## When the server decides to start the game from a UI scene,
+## do Lobby.load_game.rpc(filepath)
 @rpc("call_local", "reliable")
 func load_game(game_scene_path):
 	get_tree().change_scene_to_file(game_scene_path)
 
 
-# Every peer will call this when they have loaded the game scene.
+## Every peer will call this when they have loaded the game scene.
 @rpc("any_peer", "call_local", "reliable")
 func player_loaded():
 	if multiplayer.is_server():
@@ -109,8 +113,8 @@ func player_loaded():
 			players_loaded = 0
 
 
-# When a peer connects, send them my player info.
-# This allows transfer of all desired data for each player, not only the unique ID.
+## When a peer connects, send them my player info.
+## This allows transfer of all desired data for each player, not only the unique ID.
 func _on_player_connected(id):
 	_register_player.rpc_id(id, player_info)
 

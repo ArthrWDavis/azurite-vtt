@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Handout" format=3 uid="uid://dkl68bw85dat3"]
+
+[ext_resource type="Script" uid="uid://d1pu0iehwgvbh" path="res://globals/scripts/resources/handout.gd" id="1_i4bid"]
+[ext_resource type="Texture2D" uid="uid://dhflni05qkjna" path="res://assets/textures/handouts/campaign/Journal_1.png" id="2_cghk8"]
+
+[resource]
+script = ExtResource("1_i4bid")
+texture = ExtResource("2_cghk8")
+title = "Journal 1"
+metadata/_custom_type_script = "uid://d1pu0iehwgvbh"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Handout" format=3 uid="uid://8l6sc58v6sty"]
+
+[ext_resource type="Script" uid="uid://d1pu0iehwgvbh" path="res://globals/scripts/resources/handout.gd" id="1_xbcnw"]
+[ext_resource type="Texture2D" uid="uid://jo3bv3biv74c" path="res://assets/textures/handouts/campaign/Book_OuterPlanes.png" id="2_xbcnw"]
+
+[resource]
+script = ExtResource("1_xbcnw")
+texture = ExtResource("2_xbcnw")
+title = "Outer Planes (Book)"
+metadata/_custom_type_script = "uid://d1pu0iehwgvbh"
