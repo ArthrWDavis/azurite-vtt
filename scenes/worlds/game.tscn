@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://1xqxdyau5oik" path="res://globals/scripts/scenes/user.gd" id="2_g6d5q"]
 [ext_resource type="Script" uid="uid://6676v0xnvdod" path="res://globals/scripts/scenes/map.gd" id="4_3ba8r"]
 [ext_resource type="PackedScene" uid="uid://u7tlxuafjmqf" path="res://scenes/widgets/2d_token.tscn" id="4_dek03"]
+[ext_resource type="Texture2D" uid="uid://t6c6hfdud2or" path="res://assets/textures/maps/Temp.png" id="4_oe4fx"]
 [ext_resource type="Script" uid="uid://dme1jmfesp4ei" path="res://scenes/worlds/2d_game_spawner.gd" id="4_pah46"]
 [ext_resource type="PackedScene" uid="uid://ckqg7so08d4wf" path="res://scenes/menu/main_menu.tscn" id="6_a0dhw"]
 [ext_resource type="Script" uid="uid://dxeyhocj3dnga" path="res://globals/scripts/scenes/scene_manager.gd" id="7_dek03"]
@@ -14,13 +15,10 @@
 [ext_resource type="PackedScene" uid="uid://hdssca5nv68k" path="res://scenes/widgets/pointer.tscn" id="24_s1ddw"]
 [ext_resource type="PackedScene" uid="uid://diwkna22vfoi6" path="res://scenes/widgets/Handout.tscn" id="25_k1ob1"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i4uej"]
-load_path = "res://.godot/imported/Courtyard_Catacombs.png-b7061de13c1342babeb8c45d42bc2c85.s3tc.ctex"
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7dmtp"]
 render_priority = 0
 shader = ExtResource("2_d4ef8")
-shader_parameter/sprite = SubResource("CompressedTexture2D_i4uej")
+shader_parameter/sprite = ExtResource("4_oe4fx")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_rexpn"]
 subdivide_width = 1

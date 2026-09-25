@@ -4,8 +4,8 @@ extends Node
 #@export var game_scene: String = "res://scenes/worlds/game.tscn"
 
 ## Scene Nodes
-@onready var ip: LineEdit = $CanvasLayer/Connection/IP/Info/LineEdit
-@onready var port: LineEdit = $CanvasLayer/Connection/Port/Info/LineEdit
+@onready var ip: LineEdit = $CanvasLayer/Connection/Middle/VBox/IP/Info/LineEdit
+@onready var port: LineEdit = $CanvasLayer/Connection/Middle/VBox/Port/Info/LineEdit
 @onready var output_log: RichTextLabel = $CanvasLayer/Connection/DebugOutput/RichTextLabel
 
 var menu_toggled: bool = true # If the menu is displayed
@@ -16,7 +16,7 @@ func _ready() -> void:
 	Lobby.connect("player_disconnected", leave)
 	Lobby.connect("server_disconnected", server_ended)
 	Lobby.connect("upnp_completed", port_foward)
-	$CanvasLayer/Connection/PlayerName/Info/LineEdit.text = SaveSystem.get_username()
+	$CanvasLayer/Connection/Middle/VBox/PlayerName/Info/LineEdit.text = SaveSystem.get_username() if SaveSystem.get_username() else ""
 
 ## Line edit to set player's name in 'player_info'
 func _on_line_edit_text_changed(new_text: String) -> void:
@@ -79,12 +79,16 @@ func _on_forward_button_pressed() -> void:
 func toggle_menu(toggle: bool):
 	$CanvasLayer/Connection.visible = toggle
 	menu_toggled = toggle
-	$CanvasLayer/Connection/HostButton/HostButton.disabled = !toggle
-	$CanvasLayer/Connection/JoinButton/JoinButton.disabled = !toggle
-	$CanvasLayer/Connection/LeaveButton/LeaveButton.disabled = !toggle
-	$CanvasLayer/Connection/ForwardButton/ForwardButton.disabled = !toggle
+	$CanvasLayer/Connection/Middle/VBox/HostButton/HostButton.disabled = !toggle
+	$CanvasLayer/Connection/Middle/VBox/JoinButton/JoinButton.disabled = !toggle
+	$CanvasLayer/Connection/Middle/VBox/LeaveButton/LeaveButton.disabled = !toggle
+	$CanvasLayer/Connection/Middle/VBox/ForwardButton/ForwardButton.disabled = !toggle
 
-## Input: Filters by the menu toggle (TODO: Make line edits consume keyboard inputs)
-func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("menu") and !$CanvasLayer/Connection/PlayerName/Info/LineEdit.is_editing():
-		toggle_menu(!menu_toggled)
+## Input: Filters by the menu toggle (TODO: Turn off other inputs when the menu is open)
+#func _input(_event: InputEvent) -> void:
+	#if Input.is_action_just_pressed("menu") and !$CanvasLayer/Connection/PlayerName/Info/LineEdit.is_editing():
+		#toggle_menu(!menu_toggled)
+
+## Connected to the toggle button, toggles the menu
+func _menu_toggle() -> void:
+	toggle_menu(!menu_toggled)
