@@ -64,6 +64,15 @@ offset_bottom = 350.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ColorRect" type="ColorRect" parent="Multiplayer/CanvasLayer/Connection/Middle" unique_id=587302855]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11159352, 0.08947598, 0.22265124, 0.22352941)
+
 [node name="VBox" type="VBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle" unique_id=2135307611]
 layout_mode = 1
 anchors_preset = 15
@@ -73,7 +82,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Title" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=869739752]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 
 [node name="AzuriteText" type="RichTextLabel" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/Title" unique_id=609641532]
@@ -86,7 +95,7 @@ grow_vertical = 2
 theme = ExtResource("2_247la")
 text = "Azurite"
 horizontal_alignment = 1
-vertical_alignment = 1
+vertical_alignment = 2
 
 [node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=821862495]
 custom_minimum_size = Vector2(0, 20)
@@ -122,7 +131,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/PlayerName/Info" unique_id=912951505]
-custom_minimum_size = Vector2(30, 0)
+custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
@@ -131,72 +140,8 @@ custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 placeholder_text = "Enter Username..."
-alignment = 1
 max_length = 20
 emoji_menu_enabled = false
-
-[node name="HostButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=437995116]
-custom_minimum_size = Vector2(0, 60)
-layout_mode = 2
-theme = ExtResource("3_kiqgm")
-
-[node name="HostButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/HostButton" unique_id=293161500]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -65.0
-offset_top = -20.0
-offset_right = 65.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("3_kiqgm")
-text = "Host Server"
-
-[node name="JoinButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=653421811]
-custom_minimum_size = Vector2(0, 60)
-layout_mode = 2
-theme = ExtResource("3_kiqgm")
-
-[node name="JoinButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/JoinButton" unique_id=1788144984]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -65.0
-offset_top = -20.0
-offset_right = 65.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("3_kiqgm")
-text = "Join Game"
-
-[node name="LeaveButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=165684881]
-custom_minimum_size = Vector2(0, 60)
-layout_mode = 2
-theme = ExtResource("3_kiqgm")
-
-[node name="LeaveButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/LeaveButton" unique_id=1027732538]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -65.0
-offset_top = -20.0
-offset_right = 65.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("3_kiqgm")
-text = "Leave Game"
 
 [node name="IP" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=1512141201]
 custom_minimum_size = Vector2(0, 60)
@@ -227,7 +172,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/IP/Info" unique_id=481078559]
-custom_minimum_size = Vector2(30, 0)
+custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
@@ -236,7 +181,7 @@ custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 text = "127.0.0.1"
-alignment = 1
+placeholder_text = "Enter Server IP..."
 emoji_menu_enabled = false
 
 [node name="Port" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=1266154284]
@@ -268,7 +213,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/Port/Info" unique_id=1168785507]
-custom_minimum_size = Vector2(30, 0)
+custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
@@ -277,15 +222,24 @@ custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 text = "7000"
-alignment = 1
+placeholder_text = "Enter Server Port..."
 emoji_menu_enabled = false
 
-[node name="ForwardButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=61852378]
-custom_minimum_size = Vector2(0, 60)
+[node name="Spacer2" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=1505990986]
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
-[node name="ForwardButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/ForwardButton" unique_id=2101329879]
+[node name="HostButtons" type="HBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=876271398]
+layout_mode = 2
+alignment = 1
+
+[node name="HostButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/HostButtons" unique_id=437995116]
+custom_minimum_size = Vector2(130, 60)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="HostButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/HostButtons/HostButton" unique_id=293161500]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -298,8 +252,129 @@ offset_right = 65.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Creates a new server with the currently entered IP."
+theme = ExtResource("3_kiqgm")
+text = "Host Server"
+
+[node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/HostButtons" unique_id=1755915060]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="ForwardButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/HostButtons" unique_id=61852378]
+custom_minimum_size = Vector2(130, 60)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="ForwardButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/HostButtons/ForwardButton" unique_id=2101329879]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -20.0
+offset_right = 65.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Only works if hosting a server.
+Uses UPNP to open the server to the internet with the entered Port."
 theme = ExtResource("3_kiqgm")
 text = "Forward Port"
+
+[node name="Spacer3" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=266324202]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="ConnectButtons" type="HBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=2082291887]
+layout_mode = 2
+alignment = 1
+
+[node name="JoinButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/ConnectButtons" unique_id=653421811]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="JoinButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/ConnectButtons/JoinButton" unique_id=1788144984]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -20.0
+offset_right = 65.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Attempt to join a server at the address of the given IP and Port."
+theme = ExtResource("3_kiqgm")
+text = "Join Game"
+
+[node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/ConnectButtons" unique_id=296013426]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="LeaveButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/ConnectButtons" unique_id=165684881]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="LeaveButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/ConnectButtons/LeaveButton" unique_id=1027732538]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -20.0
+offset_right = 65.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Leave the server you are currently in.
+If hosting, the server will end, disconnecting all clients."
+theme = ExtResource("3_kiqgm")
+text = "Leave Game"
+
+[node name="Spacer4" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=791226812]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="PlayerList" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=918041573]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="PlayerList" type="MenuButton" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/PlayerList" unique_id=44273984]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -15.0
+offset_right = 75.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "The list of currently joined players."
+theme = ExtResource("3_kiqgm")
+text = "Player List"
+flat = false
+icon_alignment = 1
+item_count = 1
+popup/item_0/text = "DEFAULT"
+popup/item_0/id = 0
+popup/item_0/disabled = true
 
 [node name="MenuToggle" type="Control" parent="Multiplayer/CanvasLayer" unique_id=483920499]
 layout_mode = 3
@@ -318,12 +393,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_kiqgm")
-toggle_mode = true
-button_pressed = true
 
 [connection signal="text_changed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/PlayerName/Info/LineEdit" to="Multiplayer" method="_on_line_edit_text_changed"]
-[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/HostButton/HostButton" to="Multiplayer" method="_on_host_button_pressed"]
-[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/JoinButton/JoinButton" to="Multiplayer" method="_on_join_button_pressed"]
-[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/LeaveButton/LeaveButton" to="Multiplayer" method="_on_leave_button_pressed"]
-[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/ForwardButton/ForwardButton" to="Multiplayer" method="_on_forward_button_pressed"]
+[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/HostButtons/HostButton/HostButton" to="Multiplayer" method="_on_host_button_pressed"]
+[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/HostButtons/ForwardButton/ForwardButton" to="Multiplayer" method="_on_forward_button_pressed"]
+[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/ConnectButtons/JoinButton/JoinButton" to="Multiplayer" method="_on_join_button_pressed"]
+[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/ConnectButtons/LeaveButton/LeaveButton" to="Multiplayer" method="_on_leave_button_pressed"]
 [connection signal="pressed" from="Multiplayer/CanvasLayer/MenuToggle/ToggleButton" to="Multiplayer" method="_menu_toggle"]

@@ -1,3 +1,4 @@
+### Original Script pulled from docs.godotengine.org
 ### Edits by Dawn2Dusk
 extends Node
 

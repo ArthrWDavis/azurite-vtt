@@ -7,6 +7,7 @@ extends Node
 @onready var ip: LineEdit = $CanvasLayer/Connection/Middle/VBox/IP/Info/LineEdit
 @onready var port: LineEdit = $CanvasLayer/Connection/Middle/VBox/Port/Info/LineEdit
 @onready var output_log: RichTextLabel = $CanvasLayer/Connection/DebugOutput/RichTextLabel
+@onready var player_list: MenuButton = $CanvasLayer/Connection/Middle/VBox/PlayerList/PlayerList
 
 var menu_toggled: bool = true # If the menu is displayed
 
@@ -17,12 +18,14 @@ func _ready() -> void:
 	Lobby.connect("server_disconnected", server_ended)
 	Lobby.connect("upnp_completed", port_foward)
 	$CanvasLayer/Connection/Middle/VBox/PlayerName/Info/LineEdit.text = SaveSystem.get_username() if SaveSystem.get_username() else ""
+	player_list.get_popup().set_item_text(0, Lobby.player_info.name)
 
 ## Line edit to set player's name in 'player_info'
 func _on_line_edit_text_changed(new_text: String) -> void:
 	Lobby.player_info.name = new_text
 	Lobby.player_info.color = Vector3(randi() % 256, randi() % 256, randi() % 256)
 	SaveSystem.set_username(new_text)
+	player_list.get_popup().set_item_text(0, Lobby.player_info.name)
 
 ## Creates a server and sets this player as the Host
 func _on_host_button_pressed() -> void:
@@ -47,18 +50,26 @@ func _on_leave_button_pressed() -> void:
 func joined(peer_id, player_info):
 	output_log.text = str(player_info.name, " joined the server with id ", peer_id)
 	print(player_info.name, " joined the server with id ", peer_id)
+	if peer_id == multiplayer.get_unique_id():
+		player_list.get_popup().set_item_text(0, player_info.name)
+	else:
+		player_list.get_popup().add_item(player_info.name, peer_id)
 
 ## Debug display
 @rpc("call_local", "reliable")
 func leave(peer_id):
 	output_log.text = str(peer_id, " left the server.")
 	print(peer_id, " left the server.")
+	if peer_id != multiplayer.get_unique_id():
+		player_list.get_popup().remove_item(player_list.get_popup().get_item_index(peer_id))
 
 ## Debug display
 @rpc("call_local", "reliable")
 func server_ended():
 	output_log.text = str("Server Disconnected")
 	print("Server Disconnected")
+	player_list.get_popup().clear(true)
+	player_list.get_popup().add_item(Lobby.player_info.get("name"))
 
 ## Debug display
 func port_foward(error):
@@ -79,15 +90,15 @@ func _on_forward_button_pressed() -> void:
 func toggle_menu(toggle: bool):
 	$CanvasLayer/Connection.visible = toggle
 	menu_toggled = toggle
-	$CanvasLayer/Connection/Middle/VBox/HostButton/HostButton.disabled = !toggle
-	$CanvasLayer/Connection/Middle/VBox/JoinButton/JoinButton.disabled = !toggle
-	$CanvasLayer/Connection/Middle/VBox/LeaveButton/LeaveButton.disabled = !toggle
-	$CanvasLayer/Connection/Middle/VBox/ForwardButton/ForwardButton.disabled = !toggle
+	$CanvasLayer/Connection/Middle/VBox/HostButtons/HostButton/HostButton.disabled = !toggle
+	$CanvasLayer/Connection/Middle/VBox/HostButtons/ForwardButton/ForwardButton.disabled = !toggle
+	$CanvasLayer/Connection/Middle/VBox/ConnectButtons/JoinButton/JoinButton.disabled = !toggle
+	$CanvasLayer/Connection/Middle/VBox/ConnectButtons/LeaveButton/LeaveButton.disabled = !toggle
 
 ## Input: Filters by the menu toggle (TODO: Turn off other inputs when the menu is open)
-#func _input(_event: InputEvent) -> void:
-	#if Input.is_action_just_pressed("menu") and !$CanvasLayer/Connection/PlayerName/Info/LineEdit.is_editing():
-		#toggle_menu(!menu_toggled)
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("menu") and !$CanvasLayer/Connection/Middle/VBox/PlayerName/Info/LineEdit.is_editing():
+		toggle_menu(!menu_toggled)
 
 ## Connected to the toggle button, toggles the menu
 func _menu_toggle() -> void:
