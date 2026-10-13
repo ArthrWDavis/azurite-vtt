@@ -61,7 +61,8 @@ func delete_pointer(peer_id: int):
 
 ## Detects inputs: filters by hotkeys (set in Project/Project Settings/Input Map)
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("create") and multiplayer.is_server():
+	if Globals.in_menu or !Globals.is_dm: return
+	if Input.is_action_just_pressed("create"):
 		if Input.is_action_pressed("shift"):
 			## SHIFT - Creates Player
 			## Claimable by players, light on by default, uses res://assets/banks/tokens/player_tokens.tres

@@ -1,8 +1,6 @@
 ### Authored by Dawn2Dusk
 extends Node
 
-#@export var game_scene: String = "res://scenes/worlds/game.tscn"
-
 ## Scene Nodes
 @onready var ip: LineEdit = $CanvasLayer/Connection/Middle/VBox/IP/Info/LineEdit
 @onready var port: LineEdit = $CanvasLayer/Connection/Middle/VBox/Port/Info/LineEdit
@@ -13,6 +11,7 @@ var menu_toggled: bool = true # If the menu is displayed
 
 ## Connect signals for server
 func _ready() -> void:
+	Globals.in_menu = menu_toggled
 	Lobby.connect("player_connected", joined)
 	Lobby.connect("player_disconnected", leave)
 	Lobby.connect("server_disconnected", server_ended)
@@ -30,6 +29,7 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 ## Creates a server and sets this player as the Host
 func _on_host_button_pressed() -> void:
 	Lobby.create_game(int(port.text))
+	Globals.is_dm = true
 	output_log.text = str("Creating server at ", ip.text, " with port ", port.text)
 	print("Creating server at ", ip.text, " with port ", port.text)
 
@@ -42,6 +42,7 @@ func _on_join_button_pressed() -> void:
 ## Exits the server if a Player, closes the server if Host
 func _on_leave_button_pressed() -> void:
 	Lobby.remove_multiplayer_peer(int(port.text))
+	Globals.is_dm = false
 	output_log.text = str("Disconnected from server.")
 	print("Disconnected from server.")
 
@@ -88,12 +89,15 @@ func _on_forward_button_pressed() -> void:
 
 ## Toggles the activation of the menu
 func toggle_menu(toggle: bool):
+	Globals.in_menu = toggle
 	$CanvasLayer/Connection.visible = toggle
 	menu_toggled = toggle
 	$CanvasLayer/Connection/Middle/VBox/HostButtons/HostButton/HostButton.disabled = !toggle
 	$CanvasLayer/Connection/Middle/VBox/HostButtons/ForwardButton/ForwardButton.disabled = !toggle
 	$CanvasLayer/Connection/Middle/VBox/ConnectButtons/JoinButton/JoinButton.disabled = !toggle
 	$CanvasLayer/Connection/Middle/VBox/ConnectButtons/LeaveButton/LeaveButton.disabled = !toggle
+	$CanvasLayer/MenuToggle/Menu_Icon.visible = !toggle
+	$CanvasLayer/MenuToggle/Close_Icon.visible = toggle
 
 ## Input: Filters by the menu toggle (TODO: Turn off other inputs when the menu is open)
 func _input(_event: InputEvent) -> void:

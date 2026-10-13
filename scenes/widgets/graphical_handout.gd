@@ -29,7 +29,7 @@ func _ready() -> void:
 
 ## Input events: Pops up on handout, filters by hotkeys (set in Project/Project Settings/Input Map)
 func _input(_event: InputEvent) -> void:
-	if !multiplayer.is_server(): return
+	if !Globals.is_dm or Globals.in_menu: return
 	
 	if Input.is_action_just_pressed("handout"):
 		if !dm.visible and multiplayer.is_server(): dm.visible = true

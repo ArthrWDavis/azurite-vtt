@@ -40,7 +40,7 @@ func remove_listener():
 ## Detects inputs: filters by hotkeys (set in Project/Project Settings/Input Map)
 ## Emits "clicked" on left click released
 func _on_input_event(_camera: Node, event: InputEvent, event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
-	if !sharing: return # Isn't broadcasting, exit
+	if !sharing or Globals.in_menu: return # Isn't broadcasting, exit
 	
 	if event is InputEventMouseMotion:
 		## Broadcast Mouse Motion

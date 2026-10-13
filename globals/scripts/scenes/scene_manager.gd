@@ -57,7 +57,7 @@ func change_map_texture(index: int):
 ## Detects inputs: filters by hotkeys (set in Project/Project Settings/Input Map)
 ## Switchboard for changing the scene
 func _input(_event: InputEvent) -> void:
-	if multiplayer.is_server():
+	if Globals.is_dm and !Globals.in_menu:
 		if Input.is_action_just_pressed("num"):
 			## Replicated scene change
 			if Input.is_action_pressed("shift"):

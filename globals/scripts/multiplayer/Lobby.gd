@@ -91,10 +91,14 @@ func create_game(port: int = PORT):
 
 func remove_multiplayer_peer(port: int = PORT):
 	if !multiplayer: return
+	if multiplayer.is_server() and upnp != null:
+		for peer: int in multiplayer.get_peers():
+			multiplayer.multiplayer_peer.disconnect_peer(peer)
+		upnp.delete_port_mapping(port)
+	
+	multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	players.clear()
-	if multiplayer.is_server() and upnp != null:
-		upnp.delete_port_mapping(port)
 
 
 ## When the server decides to start the game from a UI scene,

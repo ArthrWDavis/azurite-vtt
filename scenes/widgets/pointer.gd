@@ -46,7 +46,7 @@ func relocate(new_loc: Vector3):
 ## Detects inputs: filters by hotkeys (set in Project/Project Settings/Input Map)
 ## Toggles visibility and status as a trackpad listener
 func _input(event: InputEvent) -> void:
-	if multiplayer.get_unique_id() != player_owner: return # Early out if not owner
+	if multiplayer.get_unique_id() != player_owner or Globals.in_menu: return # Early out if not owner
 	
 	if event.is_action_pressed("point"):
 		## Activate the laser pointer

@@ -12,6 +12,8 @@ var speed_mult: float = 1
 ## Every physics tick
 ## Uses inputs to determine movement
 func _physics_process(delta: float) -> void:
+	if Globals.in_menu: return
+	
 	## If moving faster
 	speed_mult = FAST_SPEED if Input.is_action_pressed("shift") else 1.0
 	

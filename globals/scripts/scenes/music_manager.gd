@@ -19,7 +19,7 @@ func _ready() -> void:
 ## Detects inputs: filters by hotkeys (set in Project/Project Settings/Input Map)
 ## Switchboard for music
 func _input(_event: InputEvent) -> void:
-	if multiplayer.is_server():
+	if Globals.is_dm and !Globals.in_menu:
 		## Switches music based on given key (0-9 + shift/alt)
 		if Input.is_action_just_pressed("num") and Input.is_action_pressed("control"):
 			if Input.is_physical_key_pressed(KEY_0):

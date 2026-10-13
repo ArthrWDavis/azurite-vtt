@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bgq5scgvofc1b" path="res://scenes/menu/multiplayer.gd" id="1_nl8w3"]
 [ext_resource type="Theme" uid="uid://ds7ja6w310vcy" path="res://assets/themes/azurite_title.tres" id="2_247la"]
 [ext_resource type="Theme" uid="uid://dyp0gmy4gaket" path="res://assets/themes/azurite_body.tres" id="3_kiqgm"]
+[ext_resource type="Texture2D" uid="uid://me37b12ux74v" path="res://assets/textures/ui/Menu.png" id="4_kiqgm"]
+[ext_resource type="Texture2D" uid="uid://c4is8sjx678sx" path="res://assets/textures/ui/X.png" id="5_hj162"]
 
 [node name="MainMenu" type="Node2D" unique_id=1001747551]
 
@@ -393,6 +395,27 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_kiqgm")
+
+[node name="Menu_Icon" type="TextureRect" parent="Multiplayer/CanvasLayer/MenuToggle" unique_id=1042692450]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 36.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("4_kiqgm")
+expand_mode = 1
+
+[node name="Close_Icon" type="TextureRect" parent="Multiplayer/CanvasLayer/MenuToggle" unique_id=1482763380]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 36.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("5_hj162")
+expand_mode = 1
 
 [connection signal="text_changed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/PlayerName/Info/LineEdit" to="Multiplayer" method="_on_line_edit_text_changed"]
 [connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/HostButtons/HostButton/HostButton" to="Multiplayer" method="_on_host_button_pressed"]

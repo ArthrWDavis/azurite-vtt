@@ -26,16 +26,16 @@ var sprite: MeshInstance3D
 ## Visibility and Access
 var initialized: bool = false
 var show_all: bool = false
-@export var hidden: bool = false ##S - Utilized for scenes. If true, will not be revealed to players no matter what (the DM has an override)
-@export var locked: bool = false ##S - Toggles if players can move this token
-@export var is_player: bool = true ##S - Toggles if players have access to the token
+@export var hidden: bool = false # S - Utilized for scenes. If true, will not be revealed to players no matter what (the DM has an override)
+@export var locked: bool = false # S - Toggles if players can move this token
+@export var is_player: bool = true # S - Toggles if players have access to the token
 
 ## Local trackers
 @export_category("Processing")
 @export var trackpad: Trackpad
 var token_bank: Bank
-@export var token_index: int = 0 #S
-@export var marker: bool = false #S
+@export var token_index: int = 0 # S
+@export var marker: bool = false # S
 var token_cooldown: bool = false
 
 func _enter_tree() -> void:
@@ -170,7 +170,7 @@ func update_texture(forward: bool = true):
 @warning_ignore("unused_parameter") ## Handles input events: filters by hotkeys (set in Project/Project Settings/Input Map)
 func _on_selection_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	## Determine which mouse button was clicked
-	if locked and !multiplayer.is_server(): return
+	if (locked and !Globals.is_dm) or Globals.in_menu: return
 	
 	## Left: Assume Owner (shift), Clone (ctrl), Move (blank)
 	if Input.is_action_just_pressed("left_click"):

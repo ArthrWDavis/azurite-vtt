@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://6676v0xnvdod" path="res://globals/scripts/scenes/map.gd" id="4_3ba8r"]
 [ext_resource type="PackedScene" uid="uid://u7tlxuafjmqf" path="res://scenes/widgets/2d_token.tscn" id="4_dek03"]
 [ext_resource type="Texture2D" uid="uid://t6c6hfdud2or" path="res://assets/textures/maps/Temp.png" id="4_oe4fx"]
-[ext_resource type="Script" uid="uid://dme1jmfesp4ei" path="res://scenes/worlds/2d_game_spawner.gd" id="4_pah46"]
+[ext_resource type="Script" uid="uid://dme1jmfesp4ei" path="res://globals/scripts/scenes/2d_game_spawner.gd" id="4_pah46"]
 [ext_resource type="PackedScene" uid="uid://ckqg7so08d4wf" path="res://scenes/menu/main_menu.tscn" id="6_a0dhw"]
 [ext_resource type="Script" uid="uid://dxeyhocj3dnga" path="res://globals/scripts/scenes/scene_manager.gd" id="7_dek03"]
 [ext_resource type="PackedScene" uid="uid://crm5hlwexgdgy" path="res://assets/banks/scenes/0_blank_scene.tscn" id="8_7dmtp"]
