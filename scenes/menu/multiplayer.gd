@@ -7,6 +7,8 @@ extends Node
 @onready var output_log: RichTextLabel = $CanvasLayer/Connection/DebugOutput/RichTextLabel
 @onready var player_list: MenuButton = $CanvasLayer/Connection/Middle/VBox/PlayerList/PlayerList
 
+@export var toggled_buttons: Array[Button]
+
 var menu_toggled: bool = true # If the menu is displayed
 
 ## Connect signals for server
@@ -92,10 +94,8 @@ func toggle_menu(toggle: bool):
 	Globals.in_menu = toggle
 	$CanvasLayer/Connection.visible = toggle
 	menu_toggled = toggle
-	$CanvasLayer/Connection/Middle/VBox/HostButtons/HostButton/HostButton.disabled = !toggle
-	$CanvasLayer/Connection/Middle/VBox/HostButtons/ForwardButton/ForwardButton.disabled = !toggle
-	$CanvasLayer/Connection/Middle/VBox/ConnectButtons/JoinButton/JoinButton.disabled = !toggle
-	$CanvasLayer/Connection/Middle/VBox/ConnectButtons/LeaveButton/LeaveButton.disabled = !toggle
+	for button: Button in toggled_buttons:
+		button.disabled = !toggle
 	$CanvasLayer/MenuToggle/Menu_Icon.visible = !toggle
 	$CanvasLayer/MenuToggle/Close_Icon.visible = toggle
 

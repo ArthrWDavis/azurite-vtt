@@ -61,6 +61,40 @@ border_color = Color(0.2059342, 0.15497655, 0.29408845, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hyo8p"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.6806, 0.71795, 0.83, 0.039215688)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1u0y"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.44640002, 0.48979998, 0.62, 0.5882353)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33x8s"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.44099998, 0.48825, 0.63, 0.50980395)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5s0fj"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+bg_color = Color(0.5472, 0.59040004, 0.72, 0.6666667)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [resource]
 Button/colors/font_color = Color(0.8627451, 0.8627451, 0.8627451, 1)
 Button/styles/hover = SubResource("StyleBoxFlat_6h0si")
@@ -80,3 +114,7 @@ PopupMenu/colors/font_disabled_color = Color(0.8627451, 0.8627451, 0.8627451, 1)
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_hyo8p")
 PopupMenu/styles/separator = SubResource("StyleBoxEmpty_hyo8p")
 RichTextLabel/colors/default_color = Color(0.8638137, 0.86381376, 0.8638137, 1)
+TabContainer/styles/panel = SubResource("StyleBoxFlat_yf5fn")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_p1u0y")
+TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_33x8s")
+TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_5s0fj")
