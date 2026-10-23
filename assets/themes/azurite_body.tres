@@ -62,7 +62,7 @@ border_color = Color(0.2059342, 0.15497655, 0.29408845, 1)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hyo8p"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
-bg_color = Color(0.6806, 0.71795, 0.83, 0.039215688)
+bg_color = Color(0.6806, 0.71546, 0.83, 0.078431375)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8

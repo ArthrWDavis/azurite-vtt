@@ -2,10 +2,14 @@
 extends Node
 
 ## Scene Nodes
-@onready var ip: LineEdit = $CanvasLayer/Connection/Middle/VBox/IP/Info/LineEdit
+@onready var server_ip: LineEdit = $CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/IP/LineEdit
+@onready var host_password: LineEdit = $CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Password/LineEdit
+@onready var join_code: LineEdit = $CanvasLayer/Connection/Middle/VBox/TabContainer/IP/JoinCode/LineEdit
+@onready var guest_password: LineEdit = $CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Password/LineEdit
 @onready var port: LineEdit = $CanvasLayer/Connection/Middle/VBox/Port/Info/LineEdit
 @onready var output_log: RichTextLabel = $CanvasLayer/Connection/DebugOutput/RichTextLabel
 @onready var player_list: MenuButton = $CanvasLayer/Connection/Middle/VBox/PlayerList/PlayerList
+@onready var new_code: RichTextLabel = $CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/GeneratedCode/NewCode
 
 @export var toggled_buttons: Array[Button]
 
@@ -30,16 +34,22 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 
 ## Creates a server and sets this player as the Host
 func _on_host_button_pressed() -> void:
+	new_code.text = NetworkCodec.encode(server_ip.text, host_password.text)
+	if server_ip.text.is_empty():
+		return
 	Lobby.create_game(int(port.text))
 	Globals.is_dm = true
-	output_log.text = str("Creating server at ", ip.text, " with port ", port.text)
-	print("Creating server at ", ip.text, " with port ", port.text)
+	output_log.text = str("Creating server at ", server_ip.text, " with port ", port.text)
+	print("Creating server at ", server_ip.text, " with port ", port.text)
 
 ## Joins a server on the given IP/Port as a player/guest
 func _on_join_button_pressed() -> void:
-	Lobby.join_game(ip.text, int(port.text))
-	output_log.text = str("Joining server at ", ip.text, " with port ", port.text)
-	print("Joining server at ", ip.text, " with port ", port.text)
+	var ip: String = NetworkCodec.decode(join_code.text, guest_password.text)
+	print(ip)
+	if !ip.is_valid_ip_address(): return
+	Lobby.join_game(ip, int(port.text))
+	output_log.text = str("Joining server at ", join_code.text, " with port ", port.text)
+	print("Joining server at ", join_code.text, " with port ", port.text)
 
 ## Exits the server if a Player, closes the server if Host
 func _on_leave_button_pressed() -> void:
@@ -107,3 +117,7 @@ func _input(_event: InputEvent) -> void:
 ## Connected to the toggle button, toggles the menu
 func _menu_toggle() -> void:
 	toggle_menu(!menu_toggled)
+
+## Copy the server code to clipboard
+func _on_clipboard_pressed() -> void:
+	DisplayServer.clipboard_set(new_code.text)

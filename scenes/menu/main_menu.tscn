@@ -11,7 +11,7 @@
 [node name="Multiplayer" type="Node" parent="." unique_id=2103098708 node_paths=PackedStringArray("toggled_buttons")]
 process_mode = 3
 script = ExtResource("1_nl8w3")
-toggled_buttons = [NodePath("CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/HostButton/HostButton"), NodePath("CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/ForwardButton/ForwardButton"), NodePath("CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Info/JoinButton/JoinButton"), NodePath("CanvasLayer/Connection/Middle/VBox/LeaveButton/LeaveButton")]
+toggled_buttons = [NodePath("CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Buttons/HostButton/HostButton"), NodePath("CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Buttons/ForwardButton/ForwardButton"), NodePath("CanvasLayer/Connection/Middle/VBox/TabContainer/IP/JoinButton/JoinButton"), NodePath("CanvasLayer/Connection/Middle/VBox/LeaveButton/LeaveButton")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Multiplayer" unique_id=101349673]
 
@@ -25,12 +25,18 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="DebugOutput" type="Control" parent="Multiplayer/CanvasLayer/Connection" unique_id=1570612406]
-visible = false
-anchors_preset = 0
-offset_left = 1150.0
-offset_top = 100.0
-offset_right = 1750.0
-offset_bottom = 140.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -90.0
+offset_right = 300.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="ColorRect" type="ColorRect" parent="Multiplayer/CanvasLayer/Connection/DebugOutput" unique_id=570766134]
 layout_mode = 1
@@ -196,23 +202,81 @@ theme = ExtResource("3_kiqgm")
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 tab_alignment = 1
-current_tab = 1
+current_tab = 0
 tab_0/title = "Host Game"
 tab_1/title = "Join Game"
 
-[node name="HostButtons" type="HBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer" unique_id=876271398]
-visible = false
+[node name="HostButtons" type="VBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer" unique_id=131528565]
 layout_mode = 2
 alignment = 1
 metadata/_tab_index = 0
 metadata/_tab_name = "Host Game"
 
-[node name="HostButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons" unique_id=437995116]
+[node name="IP" type="HBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons" unique_id=133483922]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+alignment = 1
+
+[node name="Label" type="RichTextLabel" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/IP" unique_id=1680152114]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+tooltip_text = "Find your IP at icanhazip.com"
+theme = ExtResource("3_kiqgm")
+text = "Server IP:"
+context_menu_enabled = true
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/IP" unique_id=738390851]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="LineEdit" type="LineEdit" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/IP" unique_id=941786564]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+placeholder_text = "Enter IP..."
+emoji_menu_enabled = false
+
+[node name="Password" type="HBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons" unique_id=807581651]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+alignment = 1
+
+[node name="Label" type="RichTextLabel" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Password" unique_id=1114731789]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+text = "Password:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Password" unique_id=368004230]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="LineEdit" type="LineEdit" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Password" unique_id=661743463]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+placeholder_text = "Enter Password..."
+max_length = 24
+emoji_menu_enabled = false
+
+[node name="Buttons" type="HBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons" unique_id=1933562843]
+layout_mode = 2
+alignment = 1
+
+[node name="HostButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Buttons" unique_id=437995116]
 custom_minimum_size = Vector2(130, 60)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
-[node name="HostButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/HostButton" unique_id=293161500]
+[node name="HostButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Buttons/HostButton" unique_id=293161500]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -229,17 +293,17 @@ tooltip_text = "Creates a new server with the currently entered IP."
 theme = ExtResource("3_kiqgm")
 text = "Host Server"
 
-[node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons" unique_id=1755915060]
+[node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Buttons" unique_id=1755915060]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
-[node name="ForwardButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons" unique_id=61852378]
+[node name="ForwardButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Buttons" unique_id=61852378]
 custom_minimum_size = Vector2(130, 60)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
-[node name="ForwardButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/ForwardButton" unique_id=2101329879]
+[node name="ForwardButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Buttons/ForwardButton" unique_id=2101329879]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -257,30 +321,44 @@ Uses UPNP to open the server to the internet with the entered Port."
 theme = ExtResource("3_kiqgm")
 text = "Forward Port"
 
-[node name="IP" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer" unique_id=1512141201]
+[node name="GeneratedCode" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons" unique_id=1640485182]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="NewCode" type="RichTextLabel" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/GeneratedCode" unique_id=522059366]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "(Host Server to Generate Join Code)"
+context_menu_enabled = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Clipboard" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/GeneratedCode" unique_id=885187953]
+layout_mode = 0
+offset_left = 391.0
+offset_top = 5.0
+offset_right = 412.0
+offset_bottom = 27.0
+
+[node name="IP" type="VBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer" unique_id=398997500]
+visible = false
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 metadata/_tab_index = 1
 metadata/_tab_name = "Join Game"
 
-[node name="Info" type="HBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP" unique_id=1609241854]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = -30.0
-offset_right = 240.0
-offset_bottom = 30.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="JoinCode" type="HBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP" unique_id=1609241854]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
 theme = ExtResource("3_kiqgm")
 alignment = 1
 
-[node name="Label" type="RichTextLabel" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Info" unique_id=1260977901]
+[node name="Label" type="RichTextLabel" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/JoinCode" unique_id=1260977901]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
@@ -288,30 +366,55 @@ text = "Join Code:"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Info" unique_id=481078559]
+[node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/JoinCode" unique_id=481078559]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
-[node name="LineEdit" type="LineEdit" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Info" unique_id=2135179534]
+[node name="LineEdit" type="LineEdit" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/JoinCode" unique_id=2135179534]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
-text = "127.0.0.1"
-placeholder_text = "Enter Server IP..."
+placeholder_text = "Enter Join Code..."
 emoji_menu_enabled = false
 
-[node name="Spacer2" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Info" unique_id=1162821172]
-custom_minimum_size = Vector2(30, 0)
+[node name="Password" type="HBoxContainer" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP" unique_id=965900095]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+alignment = 1
+
+[node name="Label" type="RichTextLabel" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Password" unique_id=1675186005]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+text = "Password:"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Password" unique_id=297356179]
+custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
-[node name="JoinButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Info" unique_id=653421811]
-custom_minimum_size = Vector2(60, 60)
+[node name="LineEdit" type="LineEdit" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Password" unique_id=987592823]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+placeholder_text = "Enter Password..."
+emoji_menu_enabled = false
+
+[node name="Spacer" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP" unique_id=898788341]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
-[node name="JoinButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Info/JoinButton" unique_id=1788144984]
+[node name="JoinButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP" unique_id=653421811]
+custom_minimum_size = Vector2(60, 40)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="JoinButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/JoinButton" unique_id=1788144984]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -424,8 +527,9 @@ texture = ExtResource("5_hj162")
 expand_mode = 1
 
 [connection signal="text_changed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/PlayerName/Info/LineEdit" to="Multiplayer" method="_on_line_edit_text_changed"]
-[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/HostButton/HostButton" to="Multiplayer" method="_on_host_button_pressed"]
-[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/ForwardButton/ForwardButton" to="Multiplayer" method="_on_forward_button_pressed"]
-[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/Info/JoinButton/JoinButton" to="Multiplayer" method="_on_join_button_pressed"]
+[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Buttons/HostButton/HostButton" to="Multiplayer" method="_on_host_button_pressed"]
+[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/Buttons/ForwardButton/ForwardButton" to="Multiplayer" method="_on_forward_button_pressed"]
+[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/GeneratedCode/Clipboard" to="Multiplayer" method="_on_clipboard_pressed"]
+[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/JoinButton/JoinButton" to="Multiplayer" method="_on_join_button_pressed"]
 [connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/LeaveButton/LeaveButton" to="Multiplayer" method="_on_leave_button_pressed"]
 [connection signal="pressed" from="Multiplayer/CanvasLayer/MenuToggle/ToggleButton" to="Multiplayer" method="_menu_toggle"]
