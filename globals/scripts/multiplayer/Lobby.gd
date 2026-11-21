@@ -69,11 +69,14 @@ func _exit_tree() -> void:
 
 
 func join_game(address = "", port: int = PORT):
+	print("In Join Game: ", address, ", ", port)
 	if address.is_empty():
 		address = DEFAULT_SERVER_IP
 	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	var error: Error = peer.create_client(address, port)
+	print("Creating client: ", error)
 	if error:
+		print("Failed to join server: ", error)
 		return error
 	multiplayer.multiplayer_peer = peer
 
@@ -81,7 +84,9 @@ func join_game(address = "", port: int = PORT):
 func create_game(port: int = PORT):
 	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	var error: Error = peer.create_server(port, MAX_CONNECTIONS)
+	print("Created peer: ", peer, " | Success: ", error)
 	if error:
+		print("Failed to create server: ", error)
 		return error
 	multiplayer.multiplayer_peer = peer
 
@@ -90,6 +95,7 @@ func create_game(port: int = PORT):
 
 
 func remove_multiplayer_peer(port: int = PORT):
+	print("Removing peer.")
 	if !multiplayer: return
 	if multiplayer.is_server() and upnp != null:
 		for peer: int in multiplayer.get_peers():

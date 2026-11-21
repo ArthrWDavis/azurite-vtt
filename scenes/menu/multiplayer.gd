@@ -34,9 +34,9 @@ func _on_line_edit_text_changed(new_text: String) -> void:
 
 ## Creates a server and sets this player as the Host
 func _on_host_button_pressed() -> void:
-	new_code.text = NetworkCodec.encode(server_ip.text, host_password.text)
-	if server_ip.text.is_empty():
-		return
+	#new_code.text = NetworkCodec.encode(server_ip.text, host_password.text)
+	#if server_ip.text.is_empty():
+		#return
 	Lobby.create_game(int(port.text))
 	Globals.is_dm = true
 	output_log.text = str("Creating server at ", server_ip.text, " with port ", port.text)
@@ -44,10 +44,10 @@ func _on_host_button_pressed() -> void:
 
 ## Joins a server on the given IP/Port as a player/guest
 func _on_join_button_pressed() -> void:
-	var ip: String = NetworkCodec.decode(join_code.text, guest_password.text)
-	print(ip)
-	if !ip.is_valid_ip_address(): return
-	Lobby.join_game(ip, int(port.text))
+	#var ip: String = NetworkCodec.decode(join_code.text, guest_password.text)
+	#print(ip)
+	#if !ip.is_valid_ip_address(): return
+	Lobby.join_game(join_code.text, int(port.text))
 	output_log.text = str("Joining server at ", join_code.text, " with port ", port.text)
 	print("Joining server at ", join_code.text, " with port ", port.text)
 
