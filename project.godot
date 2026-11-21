@@ -29,6 +29,7 @@ Lobby="*uid://clxnx40udut45"
 FacetLoader="uid://b2t3mkj2ocgw6"
 Buffer="*uid://bn37c6ywco6qj"
 Globals="*uid://21tqb54ofiic"
+AssetLoader="*uid://b14x1q5u0ifin"
 
 [display]
 

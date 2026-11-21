@@ -8,6 +8,13 @@ class_name Scene extends Node3D
 
 var scene_active: bool = false
 
+## Constructor: Used to make a new map when reading in images
+func _init(new_map: Image = null, new_map_size: Vector2 = Vector2(1, 1)):
+	if map:
+		map = ImageTexture.create_from_image(new_map)
+	map_size = new_map_size
+
+
 @rpc("any_peer","call_local","reliable") ## Activates this scene
 func enable(replicate: bool = true):
 	print(multiplayer.get_unique_id(), " is enabling the scene with tokens ", assigned_tokens)
