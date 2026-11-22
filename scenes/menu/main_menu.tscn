@@ -291,7 +291,7 @@ offset_right = 65.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-tooltip_text = "Creates a new server with the currently entered IP."
+tooltip_text = "Hosts a server on this client, assigning the host as the GM."
 theme = ExtResource("3_kiqgm")
 text = "Host Server"
 
@@ -319,7 +319,8 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 tooltip_text = "Only works if hosting a server.
-Uses UPNP to open the server to the internet with the entered Port."
+Uses UPNP to open the server to the internet with the entered Port.
+Find your public IP at icanhazip.com"
 theme = ExtResource("3_kiqgm")
 text = "Forward Port"
 
@@ -464,6 +465,33 @@ custom_minimum_size = Vector2(150, 20)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 
+[node name="ImportButton" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=1098124484]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
+[node name="ImportButton" type="Button" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox/ImportButton" unique_id=956383664]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -20.0
+offset_right = 65.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Attempts to load assets saved with the executable."
+theme = ExtResource("3_kiqgm")
+text = "Re-Import"
+
+[node name="Spacer4" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=479704922]
+custom_minimum_size = Vector2(150, 20)
+layout_mode = 2
+theme = ExtResource("3_kiqgm")
+
 [node name="PlayerList" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=918041573]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -537,4 +565,5 @@ expand_mode = 1
 [connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/HostButtons/GeneratedCode/Clipboard" to="Multiplayer" method="_on_clipboard_pressed"]
 [connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/TabContainer/IP/JoinButton/JoinButton" to="Multiplayer" method="_on_join_button_pressed"]
 [connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/LeaveButton/LeaveButton" to="Multiplayer" method="_on_leave_button_pressed"]
+[connection signal="pressed" from="Multiplayer/CanvasLayer/Connection/Middle/VBox/ImportButton/ImportButton" to="Multiplayer" method="_on_import_button_pressed"]
 [connection signal="pressed" from="Multiplayer/CanvasLayer/MenuToggle/ToggleButton" to="Multiplayer" method="_menu_toggle"]

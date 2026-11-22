@@ -121,3 +121,7 @@ func _menu_toggle() -> void:
 ## Copy the server code to clipboard
 func _on_clipboard_pressed() -> void:
 	DisplayServer.clipboard_set(new_code.text)
+
+## Runs the import functions
+func _on_import_button_pressed() -> void:
+	AssetLoader.import_assets()

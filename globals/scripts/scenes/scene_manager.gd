@@ -1,18 +1,23 @@
 ### Authored by Dawn2Dusk
 class_name SceneManager extends Node
 
+const MAP_FACTOR: float = 2000
+
 @export var map_sprite: Map
 @export var world_light: DirectionalLight3D
 @export var scenes: Array[Scene]
 @export var active_scene: int = 0
 @export var light_toggle: bool = false
+@export var map_scene: PackedScene
 var local_scene: int = 0
 var global_lock: bool = false
+var created_scenes: Array[Scene]
 
 ## Connects signals
 func _ready() -> void:
 	print("Scene manager instanced")
 	Lobby.connect("player_connected", resync)
+	AssetLoader.connect("assets_imported", create_new_maps)
 
 ## Ensures all players have proper scene active on join
 func resync(_peer_id, _player_info):
@@ -133,3 +138,37 @@ func add_token(token: Token):
 ## Check if local and active scenes align
 func local_is_active() -> bool:
 	return local_scene == active_scene
+
+## Make new scenes once assets have been imported
+func create_new_maps():
+	if created_scenes.size() > 0:
+		print("Clearing existing maps.")
+		clear_imported_maps()
+	
+	if !AssetLoader.asset_manifest.get("maps"): 
+		print("No maps were imported.")
+		return
+	
+	print("Instancing new maps.")
+	for map in AssetLoader.active_maps:
+		var map_scale := Vector2((map.get_width()/MAP_FACTOR), (map.get_height()/MAP_FACTOR))
+		var new_scene: Scene = map_scene.instantiate()
+		new_scene.map = map
+		new_scene.map_size = map_scale
+		print("New scene made: ", new_scene, " | Scale: ", map_scale)
+		created_scenes.append(new_scene)
+		scenes.append(new_scene)
+		self.call_deferred("add_child", new_scene, true)
+	
+	return
+
+## Deletes all maps that were created from imported assets
+func clear_imported_maps():
+	change_scene(0)
+	
+	for scene in created_scenes:
+		scenes.erase(scene)
+		scene.queue_free()
+	
+	created_scenes.clear()
+	return

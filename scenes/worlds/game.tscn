@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://crm5hlwexgdgy" path="res://assets/banks/scenes/0_blank_scene.tscn" id="8_7dmtp"]
 [ext_resource type="Resource" uid="uid://cyttexi5dqatw" path="res://assets/banks/tokens/player_tokens.tres" id="9_3jpnm"]
 [ext_resource type="Script" uid="uid://dc8gm80sj565o" path="res://globals/scripts/scenes/music_manager.gd" id="10_kv6o6"]
+[ext_resource type="PackedScene" uid="uid://okn5g7mq77rf" path="res://assets/banks/scenes/instance_scene.tscn" id="12_u5s7t"]
 [ext_resource type="PackedScene" uid="uid://hdssca5nv68k" path="res://scenes/widgets/pointer.tscn" id="24_s1ddw"]
 [ext_resource type="PackedScene" uid="uid://diwkna22vfoi6" path="res://scenes/widgets/Handout.tscn" id="25_k1ob1"]
 
@@ -93,6 +94,7 @@ script = ExtResource("7_dek03")
 map_sprite = NodePath("../Env/Map")
 world_light = NodePath("../Skylight")
 scenes = [NodePath("0_BlankScene")]
+map_scene = ExtResource("12_u5s7t")
 
 [node name="0_BlankScene" parent="SceneController" unique_id=347182890 instance=ExtResource("8_7dmtp")]
 visible = false
