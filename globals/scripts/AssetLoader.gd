@@ -1,3 +1,12 @@
+# Notes for the future: making this entire import process more memory efficient would be preferred-
+# performance could be slower that way, but not to a degree that matters I believe
+# Idea: Save all imports as paths, and only have them loaded into memory when called
+# Map Integration: SceneResource has map_scale and map_file. When switching to the scene, Image.load_from_file(map_file)
+# Token Integration: token_bank is PackedStringArray. When switching do Image.load_from_file(token_bank[token_index])
+# Handout Integration: Handout has title and image_file. When switching do Image.load_from_file(handouts[index].image_file)
+# Audio Integration: Reference the method for import used by Eclipse Mixer
+# Question? Would there need to be a dedicated time to do a memory flush for the unused loaded files?
+# Or are they freed automatically when unused?
 extends Node
 
 signal assets_reset()
@@ -14,28 +23,27 @@ var default_manifest: Dictionary[String, bool] = {
 
 ## Importing Utils
 var local_path: String
+var alt_path := "E:/Testing"
 
 ## Imported Assets
-var active_maps: Array[ImageTexture]
+var active_maps: Array[SceneResource]
 var active_audio: Array[AudioStreamMP3]
-var active_tokens: Array[ImageTexture]
+var active_player_tokens: Array[ImageTexture]
+var active_npc_tokens: Array[ImageTexture]
 var active_handouts: Array[Handout]
-
-# Find manifest.json
-# create new active_manifest based on stored values
-# for each active manifest value, run the appropriate intake function
-# indicate success or failure of process
 
 
 func _ready() -> void:
-	local_path = OS.get_executable_path().get_base_dir()
+	#local_path = OS.get_executable_path().get_base_dir()
+	local_path = alt_path
 
 ## Routing function to import all required assets
 func import_assets():
 	# reset active values
 	active_maps.clear()
 	active_audio.clear()
-	active_tokens.clear()
+	active_player_tokens.clear()
+	active_npc_tokens.clear()
 	active_handouts.clear()
 	
 	# read manifest values
@@ -98,17 +106,70 @@ func access_manifest():
 
 
 func import_maps() -> bool:
-	active_maps = load_images("maps")
+	# check that directory exists
+	if !DirAccess.dir_exists_absolute(local_path.path_join("maps")): 
+		push_error("Map directory does not exist.")
+		return false
+	
+	# open maps.json
+	var map_path := local_path.path_join("maps")
+	if FileAccess.file_exists(map_path.path_join("maps.json")):
+		# open maps.json
+		var file := FileAccess.open(map_path.path_join("maps.json"), FileAccess.READ)
+		var result: Error = FileAccess.get_open_error()
+		if result != OK:
+			push_error("Failed to access maps.json")
+			return false
+		
+		# parse maps.json
+		var json := JSON.new()
+		var error := json.parse(file.get_as_text())
+		if error != OK:
+			push_error("Failed to parse maps.json")
+			return false
+		
+		# read the maps saved in maps.json
+		var map_data = json.data
+		if typeof(map_data) == TYPE_ARRAY:
+			for map in map_data:
+				if typeof(map) == TYPE_DICTIONARY:
+					# create new SceneResource
+					# import map image
+					var image := Image.load_from_file(map_path.path_join(map.get("image")))
+					var tex := ImageTexture.create_from_image(image)
+					# import map scale
+					var map_scale := Vector2(map.get("size_x"), map.get("size_y"))
+					# create resource
+					var new_map := SceneResource.new(tex, map_scale)
+					active_maps.append(new_map)
+				else:
+					push_warning("List element of maps.json is the wrong type.")
+					continue
+		else:
+			push_warning("maps.json is not a list")
+	
 	print(active_maps)
 	return active_maps.size() > 0
 
 
 func import_tokens() -> bool:
-	active_tokens = load_images("tokens")
-	return active_tokens.size() > 0
+	# check that directory exists
+	if !DirAccess.dir_exists_absolute(local_path.path_join("tokens")): 
+		push_error("Token directory does not exist.")
+		return false
+	
+	# import tokens
+	if DirAccess.dir_exists_absolute(local_path.path_join("tokens/players")): active_player_tokens = load_images("tokens/players")
+	if DirAccess.dir_exists_absolute(local_path.path_join("tokens/npcs")): active_npc_tokens = load_images("tokens/npcs")
+	return active_player_tokens.size() > 0 or active_npc_tokens.size() > 0
 
 
 func import_handouts() -> bool:
+	# check that directory exists
+	if !DirAccess.dir_exists_absolute(local_path.path_join("handouts")): 
+		push_error("Handout directory does not exist.")
+		return false
+	
 	# access the handouts folder
 	var new_path := local_path.path_join("handouts")
 	var dir := open_directory(new_path)
@@ -130,6 +191,11 @@ func import_handouts() -> bool:
 
 
 func import_audio() -> bool:
+	# check that directory exists
+	if !DirAccess.dir_exists_absolute(local_path.path_join("audio")): 
+		push_error("Audio directory does not exist.")
+		return false
+	
 	# access the audio folder
 	var new_path := local_path.path_join("audio")
 	var dir := open_directory(new_path)

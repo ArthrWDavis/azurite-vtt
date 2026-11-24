@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://okn5g7mq77rf"]
 
 [ext_resource type="Script" uid="uid://cnym38cws73n6" path="res://globals/scripts/scenes/scene.gd" id="1_jd5kg"]
-[ext_resource type="Texture2D" uid="uid://b0lkvw6q6o1ol" path="res://icon.svg" id="2_jd5kg"]
+[ext_resource type="Resource" uid="uid://cra047cm0piwx" path="res://assets/banks/scenes/default_scene.tres" id="2_jd5kg"]
 
-[node name="BlankScene" type="Node3D" unique_id=347182890]
+[node name="InstanceScene" type="Node3D" unique_id=347182890]
 script = ExtResource("1_jd5kg")
 map = ExtResource("2_jd5kg")

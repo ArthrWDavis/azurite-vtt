@@ -57,7 +57,7 @@ func change_scene(index: int, replicate: bool = true):
 @rpc("any_peer","call_local","reliable") ## Update the map display
 func change_map_texture(index: int):
 	#map_sprite.material_override.set_shader_parameter("sprite", scenes[index].map)
-	map_sprite.update_map(scenes[index].map, scenes[index].map_size)
+	map_sprite.update_map(scenes[index].map.texture, scenes[index].map.map_scale)
 
 ## Detects inputs: filters by hotkeys (set in Project/Project Settings/Input Map)
 ## Switchboard for changing the scene
@@ -151,11 +151,9 @@ func create_new_maps():
 	
 	print("Instancing new maps.")
 	for map in AssetLoader.active_maps:
-		var map_scale := Vector2((map.get_width()/MAP_FACTOR), (map.get_height()/MAP_FACTOR))
 		var new_scene: Scene = map_scene.instantiate()
 		new_scene.map = map
-		new_scene.map_size = map_scale
-		print("New scene made: ", new_scene, " | Scale: ", map_scale)
+		print("New scene made: ", new_scene, " | Scale: ", map.map_scale)
 		created_scenes.append(new_scene)
 		scenes.append(new_scene)
 		self.call_deferred("add_child", new_scene, true)

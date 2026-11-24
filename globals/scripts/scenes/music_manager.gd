@@ -5,7 +5,7 @@ class_name MusicManager extends Node
 @onready var volume_slider: VSlider = $CanvasLayer/Volume/VolumeSlider
 
 ## Music players
-@export var songs: Array[AudioStream]
+@export var songs: Array[AudioStreamMP3]
 @export var player: AudioStreamPlayer
 
 ## Trackers
@@ -15,6 +15,7 @@ var playing: bool = false
 ## Sets audio to be functional
 func _ready() -> void:
 	AudioServer.set_bus_volume_linear(0, volume_slider.value/100)
+	AssetLoader.connect("assets_imported", import_music)
 
 ## Detects inputs: filters by hotkeys (set in Project/Project Settings/Input Map)
 ## Switchboard for music
@@ -45,7 +46,25 @@ func _input(_event: InputEvent) -> void:
 		elif Input.is_action_pressed("alt"):
 			if Input.is_physical_key_pressed(KEY_1):
 				change_music.rpc(10)
-	
+			if Input.is_physical_key_pressed(KEY_2):
+				change_music.rpc(11)
+			if Input.is_physical_key_pressed(KEY_3):
+				change_music.rpc(12)
+			if Input.is_physical_key_pressed(KEY_4):
+				change_music.rpc(13)
+			if Input.is_physical_key_pressed(KEY_5):
+				change_music.rpc(14)
+			if Input.is_physical_key_pressed(KEY_6):
+				change_music.rpc(15)
+			if Input.is_physical_key_pressed(KEY_7):
+				change_music.rpc(16)
+			if Input.is_physical_key_pressed(KEY_8):
+				change_music.rpc(17)
+			if Input.is_physical_key_pressed(KEY_9):
+				change_music.rpc(18)
+			if Input.is_physical_key_pressed(KEY_0):
+				change_music.rpc(19)
+
 
 @rpc("any_peer","call_local","reliable") ## Stops the currently playing music and changes it out for new index
 func change_music(index: int):
@@ -77,3 +96,8 @@ func change_music(index: int):
 func _on_volume_slider_value_changed(value: float) -> void:
 	var percent = value/100
 	AudioServer.set_bus_volume_linear(0, percent)
+
+
+func import_music():
+	songs.clear()
+	songs = AssetLoader.active_audio

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://crm5hlwexgdgy"]
 
 [ext_resource type="Script" uid="uid://cnym38cws73n6" path="res://globals/scripts/scenes/scene.gd" id="1_e8rgc"]
-[ext_resource type="Texture2D" uid="uid://t6c6hfdud2or" path="res://assets/textures/maps/Temp.png" id="2_60hg0"]
+[ext_resource type="Resource" uid="uid://cra047cm0piwx" path="res://assets/banks/scenes/default_scene.tres" id="2_60hg0"]
 
 [node name="BlankScene" type="Node3D" unique_id=347182890]
 script = ExtResource("1_e8rgc")

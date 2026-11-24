@@ -33,7 +33,7 @@ var show_all: bool = false
 ## Local trackers
 @export_category("Processing")
 @export var trackpad: Trackpad
-var token_bank: Bank
+var token_bank: Array[ImageTexture]
 @export var token_index: int = 0 # S
 @export var marker: bool = false # S
 var token_cooldown: bool = false
@@ -76,7 +76,8 @@ func setup_token():
 	print("Setup Token! Owner is ", player_owner, " | Token display is ", token_index)
 	set_up = true
 	
-	token_bank = load(player_bank) if is_player else load(npc_bank)
+	## Setup token image loading
+	token_bank = AssetLoader.active_player_tokens if is_player else AssetLoader.active_npc_tokens
 	sprite = sprite_unlit if is_player or marker else sprite_lit
 	light.visible = (is_player or marker)
 	
@@ -87,7 +88,7 @@ func setup_token():
 		selected.visible = false
 	
 	## Set initial rendering
-	texture = token_bank.items[token_index]
+	texture = token_bank[token_index]
 	sprite.material_override.set_shader_parameter("sprite", texture)
 	call_deferred("change_visibility", show_all)
 	if multiplayer.is_server(): # Override for DM
@@ -155,15 +156,17 @@ func toggle_light():
 
 @rpc("any_peer", "call_local", "reliable") ## Changes what sprite this token displays (pulls from bank)
 func update_texture(forward: bool = true):
+	if token_bank.size() == 0: return
+	
 	## Move to another index
 	token_index = token_index + 1 if forward else token_index - 1
-	if token_index >= token_bank.items.size():
+	if token_index >= token_bank.size():
 		token_index = 0 # loop to beginning
 	elif token_index < 0:
-		token_index = token_bank.items.size() - 1 # loop to end
+		token_index = token_bank.size() - 1 # loop to end
 	
 	## Set new texture
-	texture = token_bank.items[token_index]
+	texture = token_bank[token_index]
 	sprite.material_override.set_shader_parameter("sprite", texture)
 
 

@@ -20,6 +20,7 @@ var local: bool = false
 
 ## Setup
 func _ready() -> void:
+	AssetLoader.connect("assets_imported", import_handouts)
 	title.text = ""
 	handout.texture = default
 	
@@ -85,3 +86,10 @@ func _on_animator_animation_finished(_anim_name: StringName) -> void:
 func _on_dropdown_item_selected(index: int) -> void:
 	active_handout = index
 	change_display.rpc(index)
+
+func import_handouts():
+	handouts.clear()
+	handouts = AssetLoader.active_handouts
+	for item: Handout in handouts:
+		dropdown.add_item(item.title)
+	hide()
