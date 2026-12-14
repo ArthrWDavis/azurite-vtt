@@ -190,7 +190,7 @@ custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 theme = ExtResource("3_kiqgm")
 text = "7000"
-placeholder_text = "Enter Server Port..."
+placeholder_text = "Enter Server's Port..."
 emoji_menu_enabled = false
 
 [node name="Spacer2" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=1505990986]
