@@ -23,7 +23,6 @@ var default_manifest: Dictionary[String, bool] = {
 
 ## Importing Utils
 var local_path: String
-var alt_path := "E:/Testing"
 
 ## Imported Assets
 var active_maps: Array[SceneResource]
@@ -34,8 +33,7 @@ var active_handouts: Array[Handout]
 
 
 func _ready() -> void:
-	#local_path = OS.get_executable_path().get_base_dir()
-	local_path = alt_path
+	local_path = OS.get_executable_path().get_base_dir()
 
 ## Routing function to import all required assets
 func import_assets():
