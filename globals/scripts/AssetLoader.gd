@@ -107,12 +107,12 @@ func access_manifest():
 
 func import_maps() -> bool:
 	# check that directory exists
-	if !DirAccess.dir_exists_absolute(local_path.path_join("maps")): 
+	if !DirAccess.dir_exists_absolute(local_path.path_join("assets/maps")): 
 		push_error("Map directory does not exist.")
 		return false
 	
 	# open maps.json
-	var map_path := local_path.path_join("maps")
+	var map_path := local_path.path_join("assets/maps")
 	if FileAccess.file_exists(map_path.path_join("maps.json")):
 		# open maps.json
 		var file := FileAccess.open(map_path.path_join("maps.json"), FileAccess.READ)
@@ -154,24 +154,24 @@ func import_maps() -> bool:
 
 func import_tokens() -> bool:
 	# check that directory exists
-	if !DirAccess.dir_exists_absolute(local_path.path_join("tokens")): 
+	if !DirAccess.dir_exists_absolute(local_path.path_join("assets/tokens")): 
 		push_error("Token directory does not exist.")
 		return false
 	
 	# import tokens
-	if DirAccess.dir_exists_absolute(local_path.path_join("tokens/players")): active_player_tokens = load_images("tokens/players")
-	if DirAccess.dir_exists_absolute(local_path.path_join("tokens/npcs")): active_npc_tokens = load_images("tokens/npcs")
+	if DirAccess.dir_exists_absolute(local_path.path_join("assets/tokens/players")): active_player_tokens = load_images("assets/tokens/players")
+	if DirAccess.dir_exists_absolute(local_path.path_join("assets/tokens/npcs")): active_npc_tokens = load_images("assets/tokens/npcs")
 	return active_player_tokens.size() > 0 or active_npc_tokens.size() > 0
 
 
 func import_handouts() -> bool:
 	# check that directory exists
-	if !DirAccess.dir_exists_absolute(local_path.path_join("handouts")): 
+	if !DirAccess.dir_exists_absolute(local_path.path_join("assets/handouts")): 
 		push_error("Handout directory does not exist.")
 		return false
 	
 	# access the handouts folder
-	var new_path := local_path.path_join("handouts")
+	var new_path := local_path.path_join("assets/handouts")
 	var dir := open_directory(new_path)
 	if dir == null: return false
 	
@@ -192,12 +192,12 @@ func import_handouts() -> bool:
 
 func import_audio() -> bool:
 	# check that directory exists
-	if !DirAccess.dir_exists_absolute(local_path.path_join("audio")): 
+	if !DirAccess.dir_exists_absolute(local_path.path_join("assets/audio")): 
 		push_error("Audio directory does not exist.")
 		return false
 	
 	# access the audio folder
-	var new_path := local_path.path_join("audio")
+	var new_path := local_path.path_join("assets/audio")
 	var dir := open_directory(new_path)
 	if dir == null: return false
 	
