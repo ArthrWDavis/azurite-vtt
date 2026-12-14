@@ -1,10 +1,6 @@
 [gd_resource type="Resource" script_class="Bank" format=3 uid="uid://b7yykm5x4lfl3"]
 
-[ext_resource type="Texture2D" uid="uid://bokhxphotmc7p" path="res://assets/textures/tokens/npcs/Bandit_Token.png" id="1_ci8jx"]
 [ext_resource type="Script" uid="uid://cix60vqejodn1" path="res://globals/scripts/classes/Bank.gd" id="1_u2k7b"]
-[ext_resource type="Texture2D" uid="uid://6o8nrqxartjf" path="res://assets/textures/tokens/npcs/BanditCaptain_Token.png" id="2_k8r67"]
-[ext_resource type="Texture2D" uid="uid://bjd8bjp7eolqy" path="res://assets/textures/tokens/npcs/Soldier_Token.png" id="3_k8r67"]
 
 [resource]
 script = ExtResource("1_u2k7b")
-items = Array[Texture]([ExtResource("1_ci8jx"), ExtResource("2_k8r67"), ExtResource("3_k8r67")])
