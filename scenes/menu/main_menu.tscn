@@ -485,7 +485,7 @@ grow_horizontal = 2
 grow_vertical = 2
 tooltip_text = "Attempts to load assets saved with the executable."
 theme = ExtResource("3_kiqgm")
-text = "Re-Import"
+text = "Import"
 
 [node name="Spacer4" type="Control" parent="Multiplayer/CanvasLayer/Connection/Middle/VBox" unique_id=479704922]
 custom_minimum_size = Vector2(150, 20)
