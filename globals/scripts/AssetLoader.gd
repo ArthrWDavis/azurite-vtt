@@ -127,7 +127,7 @@ func import_maps() -> bool:
 			return false
 		
 		# read the maps saved in maps.json
-		var map_data = json.data
+		var map_data = json.data.get("maps")
 		if typeof(map_data) == TYPE_ARRAY:
 			for map in map_data:
 				if typeof(map) == TYPE_DICTIONARY:
@@ -136,7 +136,7 @@ func import_maps() -> bool:
 					var image := Image.load_from_file(map_path.path_join(map.get("image")))
 					var tex := ImageTexture.create_from_image(image)
 					# import map scale
-					var map_scale := Vector2(map.get("size_x"), map.get("size_y"))
+					var map_scale := Vector2(map.get("scaleX"), map.get("scaleY"))
 					# create resource
 					var new_map := SceneResource.new(tex, map_scale)
 					active_maps.append(new_map)
