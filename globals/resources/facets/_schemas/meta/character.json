@@ -68,10 +68,6 @@
                 }
             }
         },
-        "level": {
-            "description": "This character's level.",
-            "allOf": [{ "$ref": "../_common/_numbers.json#/$defs/positive_int" }]
-        },
         "experience_points": {
             "anyOf": [
                 { "$ref": "../_common/_numbers.json#/$defs/nonnegative_int" },
