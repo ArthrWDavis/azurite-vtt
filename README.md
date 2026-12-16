@@ -10,6 +10,19 @@ Welcome to Azurite, a custom-built, open source VTT!
 
 This branch (bentrow) is the first functional build of Azurite, complete with a functional token and scene system, as well as support for audio and handouts. The Facets system has been deprecated in this build because it is unused.
 
+## Installing
+
+Download the proper package from the Releases page.
+Extract this folder so that you see the following:
+	Azurite
+	├── assets
+	├── azurite.exe (or other executable)
+	└── manifest.json
+
+### Importing Assets
+
+Imported assets must be uploaded to their correct location inside the assets folder. To ensure Azurite opens them, their instance in manifest.json must also be set to 'true'.
+
 ## Controls
 ### GM ONLY
 #### Scene Select
