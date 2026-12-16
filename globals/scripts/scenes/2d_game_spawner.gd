@@ -65,25 +65,25 @@ func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("create"):
 		if Input.is_action_pressed("shift"):
 			## SHIFT - Creates Player
-			## Claimable by players, light on by default, uses res://assets/banks/tokens/player_tokens.tres
+			## Claimable by players, light on by default, uses AssetLoader.active_player_tokens
 			print("Making a player")
 			spawn_player(1)
 		elif Input.is_action_pressed("control"):
 			## CONTROL - Creates NPC
-			## Not claimable, light off by default, uses res://assets/banks/tokens/npc_tokens.tres
+			## Not claimable, light off by default, uses AssetLoader.active_npc_tokens
 			print("Making an NPC")
 			spawn_npc(false)
 		elif Input.is_action_pressed("alt"):
 			## ALT - Creates light
-			## Not claimable, light on by default, uses res://assets/banks/tokens/npc_tokens.tres
+			## Not claimable, light on by default, uses AssetLoader.active_npc_tokens
 			print("Making a light")
 			spawn_npc(true)
 		elif Input.is_action_pressed("lock"):
 			## G (key) - Creates all players
-			## Uses res://assets/banks/tokens/npc_tokens.tres to summon players
+			## Uses AssetLoader.active_player_tokens to summon players
 			print("Spawning all players")
 			if !players: return
-			for i in range(players.items.size()):
+			for i in range(AssetLoader.active_player_tokens.size()):
 				spawn_player(1, i)
 
 
