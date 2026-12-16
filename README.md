@@ -14,10 +14,10 @@ This branch (bentrow) is the first functional build of Azurite, complete with a 
 
 Download the proper package from the Releases page.
 Extract this folder so that you see the following:
-	Azurite
-	├── assets
-	├── azurite.exe (or other executable)
-	└── manifest.json
+Azurite
+├── assets
+├── azurite.exe (or other executable)
+└── manifest.json
 
 ### Importing Assets
 
