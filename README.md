@@ -33,12 +33,18 @@ Imported assets must be uploaded to their correct location inside the assets fol
 #### Music Select
 - Number: Control/Alt + 0-9
 
-#### Tokens
+#### Tokens (keyboard)
 - Shift + G: Lock Tokens
 - Shift + P: Create Player Token
 - Control + P: Create NPC Token
 - Alt + P: Create Marker
 - P + G: Create All Player Tokens
+#### Tokens (mouse)
+- Control + Left-Click: Clone Token
+- Right-Click: Next Token Sprite
+- Shift + Right-Click: Toggle Visibility
+- Control + Right-Click: Delete Token
+- Alt + Right-Click: Toggle Light
 
 #### General
 - F: Light (Hold Control to activate light for all Users)
