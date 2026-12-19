@@ -16,7 +16,7 @@ run/main_scene="uid://bkqo2qjeel3w"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="AzuriteVTT"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="uid://b0lkvw6q6o1ol"
+config/icon="uid://pn6k5nsrf77o"
 
 [audio]
 
