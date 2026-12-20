@@ -2,7 +2,8 @@
 Thank you for your interest in contributing to this project! Included in this file is a project-specific style guide.
 This file will be updated with more information when applicable.
 
-## Branches: main vs. bentrow
+## Branches
+### main vs. bentrow
 The bentrow branch is the currently released branch, and is being actively maintained. This branch will NOT be merged with main, as a full re-write of the program is planned to improve Azurite's foundation, address the underlying issues, and prepare the program for future features and development. A roadmap will be posted at some point in the future that lists out what this rewrite will contain. While this version is being built, the bentrow branch will be the one that is maintained, but no new features are planned.
 
 ### Branches Breakdown
