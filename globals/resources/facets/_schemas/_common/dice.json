@@ -25,7 +25,7 @@
                             "description": "The number of sides of the dice.",
                             "allOf": [
                                 {
-                                    "$ref": "../numbers.json#/$defs/positive_int"
+                                    "$ref": "./_numbers.json#/$defs/positive_int"
                                 }
                             ]
                         },
@@ -33,7 +33,7 @@
                             "description": "The number of dice.",
                             "allOf": [
                                 {
-                                    "$ref": "../numbers.json#/$defs/positive_int"
+                                    "$ref": "./_numbers.json#/$defs/positive_int"
                                 }
                             ]
                         }
